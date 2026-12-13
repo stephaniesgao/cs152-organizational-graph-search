@@ -8,16 +8,12 @@ Our own search code never calls it, so agreeing with it is real evidence.
 All randomness is seeded, so every test is deterministic.
 """
 
-import os
 import random
-import sys
 
 import networkx as nx
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from graph import (  # noqa: E402
+from graph import (
     CLEARANCE_NAMES,
     EXAMPLE_QUERIES,
     NODE_TYPES,
@@ -30,7 +26,7 @@ from graph import (  # noqa: E402
     path_cost,
     subgraph_for_clearance,
 )
-from search import (  # noqa: E402
+from search import (
     astar,
     choose_landmarks,
     compute_landmark_distances,
