@@ -1,0 +1,5 @@
+clearance,instances,reachable_fraction,unreachable_fraction,unauthorized_fraction,mean_optimal_length,astar_h0_median_expanded,astar_landmark_median_expanded,astar_h0_median_runtime,astar_landmark_median_runtime,landmark_median_preprocessing,rrt_trials_on_reachable,rrt_success_rate,rrt_median_iterations,rrt_median_tree_size,rrt_median_bfs_visits,rrt_median_runtime,median_ratio,mean_ratio,fraction_rrt_optimal
+0,8,0.375,0.0,0.625,4,6,5,1.6750000000009813e-05,1.987500000000253e-05,0.00019783300000009163,90,1.0,7.0,6.0,22.0,9.181299999999615e-05,1.0,1.0,1.0
+1,8,0.625,0.125,0.25,2.6,11,4,3.3624999999981586e-05,1.650000000003038e-05,0.0003034589999999504,150,1.0,7.0,7.0,38.5,0.00012718750000001444,1.0,1.0708,0.825
+2,8,0.75,0.0,0.25,2.3333,11.5,2.5,3.6489750000007204e-05,1.571825000004634e-05,0.0004857080000000291,180,1.0,7.0,7.5,51.5,0.0001521875000000672,1.0,1.1311,0.7733
+3,8,1.0,0.0,0.0,2.5,12.0,2.5,3.839575000000317e-05,1.676024999999748e-05,0.0005850419999999801,240,1.0,9.0,9.0,59.0,0.00017587500000004752,1.0,1.0786,0.8333
