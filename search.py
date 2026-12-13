@@ -86,6 +86,8 @@ def astar(graph, start, goal, user_clearance, heuristic=None):
         nodes_expanded += 1
         # Step 4: neighbor expansion - only neighbors the user may access.
         for neighbor in authorized_neighbors(graph, node, user_clearance):
+            # Never reopening closed nodes is safe because our heuristics
+            # (h = 0 and landmarks) are consistent.
             if neighbor in closed:
                 continue
             # Step 5: cost update - keep the cheaper way of reaching neighbor.
@@ -161,7 +163,8 @@ def make_landmark_heuristic(landmark_distances, goal):
     Admissible: the distances were computed in the SAME authorized subgraph that
     A* searches. In that undirected graph with nonnegative costs the triangle
     inequality gives d(L,goal) <= d(L,n) + d(n,goal) and d(L,n) <= d(L,goal) + d(goal,n),
-    so |d(L,goal) - d(L,n)| <= d(n,goal): h never overestimates. The same argument
+    so |d(L,goal) - d(L,n)| <= d(n,goal): h never overestimates. (Distances are
+    hop counts, so this assumes every edge weight is at least 1; ours are all 1.) The same argument
     with any neighbor m gives h(n) <= cost(n,m) + h(m), so h is also consistent.
     Landmarks computed at a HIGHER clearance (a bigger graph) are still admissible
     for a lower-clearance user, just weaker: they lower-bound the full-graph distance,
@@ -182,29 +185,43 @@ def make_landmark_heuristic(landmark_distances, goal):
 
 # ------------------------------------------------------- graph-adapted RRT
 
-def nearest_and_steer(graph, tree_parents, sample, user_clearance):
+def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     """Find the tree node nearest to sample and the one-edge step toward sample.
 
-    BFS outward from the sample reaches nodes in order of hop distance, so the
-    first tree node it reaches is the nearest one. The node it was reached from
-    (its BFS predecessor) is its neighbor one hop closer to the sample: that is
-    the steering step. Returns (nearest, new_node, nodes_visited).
+    BFS outward from the sample, one distance level at a time, reaches nodes in
+    order of hop distance, so the first level containing tree nodes holds the
+    nearest ones. Hop distances are small integers, so several tree nodes are
+    often equally near; we pick one at random (rng) instead of always the
+    alphabetically first, which would bias growth toward early names.
+    The node a tree node was reached from (its BFS predecessor) is its neighbor
+    one hop closer to the sample: that is the steering step.
+    Returns (nearest, new_node, nodes_visited).
     """
     if sample in tree_parents:
         return sample, None, 0
     came_from = {sample: None}
-    queue = deque([sample])
+    current_level = [sample]
     nodes_visited = 0
-    while queue:
-        node = queue.popleft()
-        nodes_visited += 1
-        for neighbor in authorized_neighbors(graph, node, user_clearance):
-            if neighbor in came_from:
-                continue
-            came_from[neighbor] = node
-            if neighbor in tree_parents:
-                return neighbor, node, nodes_visited
-            queue.append(neighbor)
+    while current_level:
+        next_level = []
+        nearest_candidates = []
+        for node in current_level:
+            nodes_visited += 1
+            for neighbor in authorized_neighbors(graph, node, user_clearance):
+                if neighbor in came_from:
+                    continue
+                came_from[neighbor] = node
+                if neighbor in tree_parents:
+                    nearest_candidates.append(neighbor)
+                else:
+                    next_level.append(neighbor)
+        if nearest_candidates:
+            if rng is None:
+                nearest = nearest_candidates[0]
+            else:
+                nearest = rng.choice(nearest_candidates)
+            return nearest, came_from[nearest], nodes_visited
+        current_level = next_level
     # No tree node reachable: sample is in another authorized component.
     return None, None, nodes_visited
 
@@ -236,13 +253,15 @@ def rrt(graph, start, goal, user_clearance, max_iterations=1000,
             sample = rng.choice(authorized)
 
         # Steps 2 and 3: nearest-node selection and one-edge steering.
-        nearest, new_node, visited = nearest_and_steer(graph, tree_parents, sample, user_clearance)
+        nearest, new_node, visited = nearest_and_steer(graph, tree_parents, sample,
+                                                       user_clearance, rng)
         bfs_nodes_visited += visited
         if new_node is None:
             continue  # sample already in tree, or unreachable from the tree
 
-        # Step 4: permission check (the "collision check"). The BFS only walks
-        # authorized nodes, but we check explicitly that the step is legal.
+        # Step 4: permission check (the "collision check"). This can never fail,
+        # because the BFS above only walks authorized edges; we keep it so the
+        # safety rule is stated explicitly where the tree grows.
         if not can_access(graph, new_node, user_clearance) or not graph.has_edge(nearest, new_node):
             continue
 

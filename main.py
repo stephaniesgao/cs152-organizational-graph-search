@@ -3,6 +3,8 @@
 Run with:  python main.py
 """
 
+import time
+
 from graph import CLEARANCE_NAMES, build_org_graph, can_access
 from search import (
     astar,
@@ -35,10 +37,15 @@ def run_astar(graph, start, goal, clearance):
     choice = ask_number("Choose heuristic: ", 1, 2)
     if choice == 1:
         return astar(graph, start, goal, clearance)
+    # Preprocessing is timed separately: in practice it is done once per
+    # clearance level and reused for many queries.
+    prep_start = time.perf_counter()
     landmarks = choose_landmarks(graph, 4, clearance, seed=0)
     landmark_distances = compute_landmark_distances(graph, landmarks, clearance)
+    prep_time = time.perf_counter() - prep_start
     heuristic = make_landmark_heuristic(landmark_distances, goal)
     print(f"  Landmarks: {', '.join(landmarks)}")
+    print(f"  Landmark preprocessing time: {prep_time * 1000:.3f} ms (not included below)")
     return astar(graph, start, goal, clearance, heuristic=heuristic)
 
 
