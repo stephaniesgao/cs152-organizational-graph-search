@@ -1,12 +1,5 @@
-"""Tests for graph.py and search.py: the org graph and authorization rules,
-A*, the landmark heuristic, and the graph-adapted RRT.
-
-The independent oracle is NetworkX's shortest_path_length run on
-graph.subgraph_for_clearance(...): the part of the graph a user may see.
-Our own search code never calls it, so agreeing with it is real evidence.
-
-All randomness is seeded, so every test is deterministic.
-"""
+# tests for graph.py and search.py
+# networkx's shortest path is used as the "right answer" to check our own code against
 
 import random
 
@@ -39,10 +32,10 @@ CLEARANCES = [0, 1, 2, 3]
 NUM_LANDMARKS = 4
 
 
-# ---------------------------------------------------------------- helpers
+# helpers
 
 def oracle_length(graph, start, goal, clearance):
-    """Optimal cost for this clearance according to NetworkX, or None if no authorized path."""
+    # the right answer from networkx, or None if there's no allowed path
     sub = subgraph_for_clearance(graph, clearance)
     if start not in sub or goal not in sub:
         return None
@@ -53,14 +46,14 @@ def oracle_length(graph, start, goal, clearance):
 
 
 def landmark_heuristic(graph, goal, clearance):
-    """Build the ALT heuristic exactly the way main.py / experiments do."""
+    # same landmark setup as main.py and experiments.py
     landmarks = choose_landmarks(graph, NUM_LANDMARKS, clearance, seed=0)
     distances = compute_landmark_distances(graph, landmarks, clearance)
     return make_landmark_heuristic(distances, goal)
 
 
 def make_graph(nodes, edges):
-    """Small hand-built graph. nodes: {name: clearance}; edges: (a, b) or (a, b, weight)."""
+    # tiny graph for hand-checked tests
     graph = nx.Graph()
     for name, clearance in nodes.items():
         graph.add_node(name, type="document", clearance=clearance)
@@ -71,7 +64,7 @@ def make_graph(nodes, edges):
 
 
 def path_graph(length):
-    """Public line graph n0 - n1 - ... - n<length-1>. Names are zero-padded so they sort in order."""
+    # a straight line of public nodes n00 - n01 - n02 ...
     nodes = {}
     edges = []
     for i in range(length):
@@ -82,7 +75,7 @@ def path_graph(length):
 
 
 def random_queries(graph, count, seed):
-    """Deterministic random (start, goal) pairs from the whole graph."""
+    # random start/goal pairs, same every run
     rng = random.Random(seed)
     names = sorted(graph.nodes)
     pairs = []
@@ -92,7 +85,7 @@ def random_queries(graph, count, seed):
 
 
 def check_tree(graph, parents, start, clearance):
-    """Assert that an RRT parent map is a real, authorized tree rooted at start."""
+    # checks the RRT tree is legit: allowed nodes, real edges, connected to the start
     assert parents[start] is None
     for node, parent in parents.items():
         assert can_access(graph, node, clearance), node + " is not authorized but is in the tree"
@@ -101,7 +94,7 @@ def check_tree(graph, parents, start, clearance):
         assert parent is not None, "only the root may have parent None"
         assert parent in parents, "parent must itself be in the tree"
         assert graph.has_edge(node, parent), "tree edges must be real graph edges"
-        # Following parents must reach the root without looping.
+        # following parents should get back to the start without looping
         seen = set()
         current = node
         while current is not None:
@@ -112,7 +105,6 @@ def check_tree(graph, parents, start, clearance):
 
 
 def synthetic_cases():
-    """(structure, seed) pairs used by the batch tests."""
     cases = []
     for structure in ["sparse", "dense", "community"]:
         for seed in [0, 1, 2]:
@@ -120,7 +112,7 @@ def synthetic_cases():
     return cases
 
 
-# ------------------------------------------------- A* on the org graph
+# A* on the org graph
 
 @pytest.mark.parametrize("clearance", CLEARANCES)
 @pytest.mark.parametrize("query", EXAMPLE_QUERIES, ids=lambda q: q["name"])
@@ -142,7 +134,7 @@ def test_astar_org_queries_match_oracle(query, clearance):
 
 
 def test_org_queries_show_clearance_effects():
-    """Sanity check on the oracle itself: the staircase query really gets shorter with clearance."""
+    # quick check that the main query really gets shorter with more clearance
     graph = build_org_graph()
     lengths = []
     for clearance in CLEARANCES:
@@ -152,7 +144,7 @@ def test_org_queries_show_clearance_effects():
     assert lengths[0] > lengths[3]
 
 
-# ------------------------------------------------- edge cases (both algorithms)
+# edge cases (both algorithms)
 
 def test_restricted_start_is_rejected_immediately():
     graph = build_org_graph()
@@ -182,18 +174,14 @@ def test_start_equals_goal():
     r = rrt(graph, "Security Team", "Security Team", 1, random_seed=0)
     assert r["found"] and r["path"] == ["Security Team"] and r["cost"] == 0
     assert r["iterations"] == 0 and r["tree_size"] == 1
-    # ...but not when the user may not see that node at all.
+    # but not if the user can't see that node
     assert not astar(graph, "Security Team", "Security Team", 0)["found"]
     assert not rrt(graph, "Security Team", "Security Team", 0, random_seed=0)["found"]
 
 
 def test_unreachable_authorized_goal():
-    """Goal is visible to the user but every route to it is blocked.
-
-    A* proves it by emptying its frontier. RRT cannot prove it: it keeps sampling
-    until its iteration budget runs out (iterations == max_iterations), and its
-    tree ends up covering exactly the start's authorized component.
-    """
+    # the goal is allowed but every route to it is blocked.
+    # A* runs out of nodes to try; RRT just keeps going until its budget runs out
     graph = build_org_graph()
     start, goal, clearance = "Customer Analytics Project", "Data Retention Policy Document", 1
     assert can_access(graph, goal, clearance)
@@ -212,7 +200,7 @@ def test_unreachable_authorized_goal():
 
 
 def test_astar_weighted_edges_prefers_cheaper_longer_path():
-    # s-g directly costs 10; s-a-b-g costs 3.
+    # s-g costs 10, s-a-b-g costs 3
     graph = make_graph({"s": 0, "a": 0, "b": 0, "g": 0},
                        [("s", "g", 10), ("s", "a", 1), ("a", "b", 1), ("b", "g", 1)])
     result = astar(graph, "s", "g", 0)
@@ -221,14 +209,14 @@ def test_astar_weighted_edges_prefers_cheaper_longer_path():
 
 
 def test_astar_weighted_edges_respects_clearance():
-    # Same graph, but the cheap route goes through a Confidential node.
+    # same graph, but the cheap route goes through a confidential node
     graph = make_graph({"s": 0, "a": 2, "b": 0, "g": 0},
                        [("s", "g", 10), ("s", "a", 1), ("a", "b", 1), ("b", "g", 1)])
     assert astar(graph, "s", "g", 0)["path"] == ["s", "g"]
     assert astar(graph, "s", "g", 2)["path"] == ["s", "a", "b", "g"]
 
 
-# ------------------------------------------------- A* on synthetic graphs
+# A* on synthetic graphs
 
 @pytest.mark.parametrize("structure,seed", synthetic_cases())
 def test_astar_optimal_and_landmarks_help(structure, seed):
@@ -251,7 +239,7 @@ def test_astar_optimal_and_landmarks_help(structure, seed):
                     assert result["path"][0] == start and result["path"][-1] == goal
             total_plain += plain["nodes_expanded"]
             total_landmark += alt["nodes_expanded"]
-    # Not guaranteed query-by-query (tie-breaking), but over a batch it must not be worse.
+    # not always true for each query, but over a batch it should never be worse
     assert total_landmark <= total_plain
 
 
@@ -277,7 +265,7 @@ def test_landmark_heuristic_admissible_and_consistent(structure, seed):
 
 
 def test_landmarks_spread_over_components():
-    """Farthest-point selection should give each connected component a landmark first."""
+    # each separate piece of the graph should get a landmark
     graph = make_graph({"a": 0, "b": 0, "c": 0, "x": 0, "y": 0},
                        [("a", "b"), ("b", "c"), ("x", "y")])
     landmarks = choose_landmarks(graph, 2, 0, seed=0)
@@ -286,10 +274,10 @@ def test_landmarks_spread_over_components():
     assert landmarks[1] not in first_component
 
 
-# ------------------------------------------------- nearest_and_steer by hand
+# nearest_and_steer by hand
 
 def line_with_branch():
-    """a - b - c - d - e  (a public line), plus an isolated pair g - h."""
+    # a - b - c - d - e in a line, plus a separate pair g - h
     return make_graph({"a": 0, "b": 0, "c": 0, "d": 0, "e": 0, "g": 0, "h": 0},
                       [("a", "b"), ("b", "c"), ("c", "d"), ("d", "e"), ("g", "h")])
 
@@ -298,7 +286,7 @@ def test_nearest_and_steer_picks_hop_closest_and_steps_one_edge():
     graph = line_with_branch()
     tree = {"a": None, "b": "a"}
     nearest, new_node, visited = nearest_and_steer(graph, tree, "e", 0)
-    # b is 3 hops from e, a is 4: b is nearest; the step toward e is c.
+    # b is 3 hops from e and a is 4, so b is nearest and the step is c
     assert nearest == "b"
     assert new_node == "c"
     assert graph.has_edge(nearest, new_node)
@@ -326,20 +314,19 @@ def test_nearest_and_steer_sample_in_other_component():
 
 
 def test_nearest_and_steer_restricted_node_changes_nearest():
-    # Tree is {t1, t2}. From sample s, t1 is 2 hops away via restricted r,
-    # t2 is 3 hops away via public x, y.
+    # t1 is 2 hops from s through restricted r, t2 is 3 hops through public x, y
     graph = make_graph({"s": 0, "r": 3, "t1": 0, "x": 0, "y": 0, "t2": 0},
                        [("s", "r"), ("r", "t1"), ("s", "x"), ("x", "y"), ("y", "t2"), ("t1", "t2")])
     tree = {"t1": None, "t2": "t1"}
     assert nearest_and_steer(graph, tree, "s", 3)[:2] == ("t1", "r")
-    # At clearance 0, r is an obstacle, so t2 becomes nearest and the step is y (never r).
+    # at clearance 0, r is blocked so t2 is nearest instead
     assert nearest_and_steer(graph, tree, "s", 0)[:2] == ("t2", "y")
 
 
-# ------------------------------------------------- RRT
+# RRT
 
 def test_rrt_org_queries_valid_and_complete():
-    """With a generous budget RRT should find every reachable org query, never an illegal one."""
+    # with a big budget RRT should find every reachable query and never an illegal one
     graph = build_org_graph()
     for query in EXAMPLE_QUERIES:
         for clearance in CLEARANCES:
@@ -376,7 +363,7 @@ def test_rrt_synthetic_valid_tree_and_never_better_than_optimal(structure):
             if r["found"]:
                 assert is_valid_path(graph, r["path"], clearance)
                 assert r["cost"] >= expected
-                # The returned path is exactly the tree path from start to goal.
+                # the path should be the same as following the tree back from the goal
                 if len(r["path"]) > 1:
                     assert r["parents"][goal] == r["path"][-2]
 
@@ -413,14 +400,13 @@ def test_rrt_tiny_budget_fails_on_long_path():
     r = rrt(graph, "n00", "n29", 0, max_iterations=5, random_seed=0)
     assert not r["found"] and r["path"] is None
     assert r["iterations"] == 5
-    # Each iteration adds at most one node, so the tree is at most 6 nodes.
+    # each iteration adds at most one node
     assert r["tree_size"] <= 6
     check_tree(graph, r["parents"], "n00", 0)
 
 
 def test_rrt_goal_bias_one_on_path_graph_is_greedy():
-    """With goal_sample_rate=1.0 every sample is the goal, so each iteration
-    steps one edge straight toward it: no wasted iterations, no side branches."""
+    # with goal_sample_rate=1.0 it always samples the goal, so it walks straight there
     graph = path_graph(15)
     r = rrt(graph, "n00", "n14", 0, goal_sample_rate=1.0, random_seed=0)
     assert r["found"]
@@ -444,9 +430,7 @@ def test_rrt_goal_bias_one_on_branching_tree_ignores_side_branches():
 
 @pytest.mark.parametrize("structure", ["sparse", "dense", "community"])
 def test_rrt_goal_bias_one_finds_optimal_path(structure):
-    """Observation: with goal_sample_rate=1.0 the graph RRT degenerates into
-    "walk along a BFS shortest path from the goal", so it is always optimal and
-    uses exactly (optimal length) iterations."""
+    # with goal_sample_rate=1.0 RRT just walks a shortest path, so it's always optimal
     graph = build_synthetic_graph(60, structure, 4)
     for clearance in CLEARANCES:
         for start, goal in random_queries(graph, 6, clearance):
@@ -459,8 +443,7 @@ def test_rrt_goal_bias_one_finds_optimal_path(structure):
 
 
 def test_rrt_never_puts_restricted_node_in_tree_on_org_graph():
-    """Run until the budget runs out on an unreachable goal, so the tree grows as large
-    as it can, and check no restricted node ever sneaks in."""
+    # let the tree grow as big as it can and make sure no restricted node sneaks in
     graph = build_org_graph()
     for clearance in [0, 1, 2]:
         for seed in range(3):
@@ -471,8 +454,7 @@ def test_rrt_never_puts_restricted_node_in_tree_on_org_graph():
 
 
 def test_nearest_and_steer_breaks_distance_ties_randomly():
-    # Tree {a, z}; sample s is 2 hops from both (s-ma-a and s-mz-z).
-    # Without random tie-breaking 'a' (alphabetically first) would always win.
+    # a and z are both 2 hops from s, so either could be picked
     graph = make_graph({"a": 0, "z": 0, "s": 0, "ma": 0, "mz": 0},
                        [("s", "ma"), ("ma", "a"), ("s", "mz"), ("mz", "z")])
     tree = {"a": None, "z": "a"}  # parent of z is irrelevant for this check
@@ -484,9 +466,7 @@ def test_nearest_and_steer_breaks_distance_ties_randomly():
         chosen.add(nearest)
     assert chosen == {"a", "z"}
 
-# ==========================================================================
-# Graph and authorization tests (graph.py)
-# ==========================================================================
+# graph and authorization tests (graph.py)
 
 def lengths_by_clearance(graph, query_name):
     query = None
@@ -505,9 +485,7 @@ def org():
     return build_org_graph()
 
 
-# ---------------------------------------------------------------------------
-# Org graph structure and metadata
-# ---------------------------------------------------------------------------
+# org graph structure and metadata
 
 def test_org_graph_size_and_connected(org):
     assert 35 <= org.number_of_nodes() <= 45
@@ -544,9 +522,7 @@ def test_build_is_deterministic():
     assert list(g1.edges(data=True)) == list(g2.edges(data=True))
 
 
-# ---------------------------------------------------------------------------
-# Authorization rules
-# ---------------------------------------------------------------------------
+# authorization rules
 
 def test_can_access_boundary(org):
     node = "Confidential Meeting Notes Document"
@@ -599,15 +575,13 @@ def test_subgraph_for_clearance(org):
     for node in org.nodes:
         if org.nodes[node]["clearance"] <= 1:
             assert node in sub
-    # changing the copy must not change the original
+    # changing the copy shouldn't change the original
     sub.remove_node("Engineering Team")
     assert "Engineering Team" in org
     assert nx.is_connected(subgraph_for_clearance(org, 3))
 
 
-# ---------------------------------------------------------------------------
-# Example query scenarios (checked with the networkx oracle)
-# ---------------------------------------------------------------------------
+# example query scenarios (checked with the networkx oracle)
 
 def test_example_queries_well_formed(org):
     assert 8 <= len(EXAMPLE_QUERIES) <= 12
@@ -626,7 +600,7 @@ def test_every_query_reachable_at_executive(org):
 
 
 def test_canonical_query_is_a_staircase(org):
-    # Each drop in clearance removes the current shortcut, so the path gets longer.
+    # each lower clearance blocks a shortcut, so the path gets longer
     assert lengths_by_clearance(org, "auth_to_oauth") == [5, 4, 3, 2]
 
 
@@ -673,9 +647,7 @@ def test_start_equals_goal_query(org):
     assert lengths == [None, 0, 0, 0]
 
 
-# ---------------------------------------------------------------------------
-# Synthetic graphs
-# ---------------------------------------------------------------------------
+# synthetic graphs
 
 STRUCTURES = ["sparse", "dense", "community"]
 

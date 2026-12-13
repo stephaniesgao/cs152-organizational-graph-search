@@ -1,7 +1,4 @@
-"""Interactive command-line demo: search the organizational graph with A* or RRT.
-
-Run with:  python main.py
-"""
+# interactive demo, run with: python main.py
 
 import time
 
@@ -24,7 +21,7 @@ def show_entities(graph, names):
 
 
 def ask_number(prompt, low, high):
-    """Keep asking until the user types a whole number between low and high."""
+    # keeps asking until you type a valid number
     while True:
         answer = input(prompt).strip()
         if answer.isdigit() and low <= int(answer) <= high:
@@ -37,8 +34,7 @@ def run_astar(graph, start, goal, clearance):
     choice = ask_number("Choose heuristic: ", 1, 2)
     if choice == 1:
         return astar(graph, start, goal, clearance)
-    # Preprocessing is timed separately: in practice it is done once per
-    # clearance level and reused for many queries.
+    # timed separately since you'd normally do this once and reuse it
     prep_start = time.perf_counter()
     landmarks = choose_landmarks(graph, 4, clearance, seed=0)
     landmark_distances = compute_landmark_distances(graph, landmarks, clearance)
@@ -68,7 +64,7 @@ def print_result(graph, result, algorithm):
                 print(f"    {node}")
             else:
                 relation = graph.edges[result["path"][step - 1], node]["relation"]
-                # Edges are undirected, so show the relation label without an arrow.
+                # no arrow since edges go both ways
                 print(f"      --[{relation}]-- {node}")
         print(f"Path length (hops): {len(result['path']) - 1}")
         print(f"Path cost: {result['cost']}")
@@ -95,7 +91,7 @@ def main():
         print("\nClearance levels: " + ", ".join(f"{k}={v}" for k, v in CLEARANCE_NAMES.items()))
         clearance = ask_number("Your clearance level (0-3): ", 0, 3)
 
-        # Report permission problems clearly instead of just "no path".
+        # say exactly why if a node is off limits, instead of just "no path"
         if not can_access(graph, start, clearance):
             print(f"\nAccess denied: '{start}' requires a higher clearance.")
         elif not can_access(graph, goal, clearance):

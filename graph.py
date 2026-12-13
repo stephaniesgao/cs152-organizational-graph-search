@@ -1,21 +1,4 @@
-"""Organizational knowledge graph and authorization rules.
-
-Shared interface (other files depend on these names and signatures):
-    CLEARANCE_NAMES
-    RELATIONS
-    can_access(graph, node, user_clearance)          -> bool
-    authorized_neighbors(graph, node, user_clearance) -> sorted list of nodes
-    is_valid_path(graph, path, user_clearance)        -> bool
-    path_cost(graph, path)                            -> number
-    subgraph_for_clearance(graph, user_clearance)     -> nx.Graph
-    build_org_graph()                                 -> nx.Graph
-    EXAMPLE_QUERIES                                   -> list of dicts
-    build_synthetic_graph(num_nodes, structure, seed) -> nx.Graph
-
-Every node has attributes "type" and "clearance" (0-3).
-Every edge has attributes "relation" (a key of RELATIONS) and "weight" (cost, 1).
-The graph is undirected: a relation like "authored_by" can be followed both ways.
-"""
+# the company graph, the clearance rules, and the random graphs for experiments
 
 import random
 
@@ -37,23 +20,17 @@ RELATIONS = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Authorization rules
-# ---------------------------------------------------------------------------
+# authorization rules
 
 def can_access(graph, node, user_clearance):
-    """A user may see a node only if their clearance is at least the node's."""
+    # you can see a node if your clearance is at least as high as the node's
     if node not in graph:
         return False
     return user_clearance >= graph.nodes[node]["clearance"]
 
 
 def authorized_neighbors(graph, node, user_clearance):
-    """Neighbors the user is allowed to move to.
-
-    Sorted so that every algorithm sees neighbors in the same order,
-    which keeps results reproducible.
-    """
+    # neighbors you're allowed to move to, sorted so results are the same every run
     result = []
     for neighbor in graph.neighbors(node):
         if can_access(graph, neighbor, user_clearance):
@@ -62,7 +39,7 @@ def authorized_neighbors(graph, node, user_clearance):
 
 
 def is_valid_path(graph, path, user_clearance):
-    """True if every node is authorized and every consecutive pair is a real edge."""
+    # checks every node is allowed and every step is a real edge
     if not path:
         return False
     for node in path:
@@ -75,7 +52,7 @@ def is_valid_path(graph, path, user_clearance):
 
 
 def path_cost(graph, path):
-    """Sum of edge weights along the path (number of hops when all weights are 1)."""
+    # adds up the edge costs (all 1 here, so it's just the number of hops)
     total = 0
     for i in range(len(path) - 1):
         total += graph.edges[path[i], path[i + 1]].get("weight", 1)
@@ -83,18 +60,16 @@ def path_cost(graph, path):
 
 
 def subgraph_for_clearance(graph, user_clearance):
-    """The part of the graph this user can see (used as a test oracle and for plots)."""
+    # just the part of the graph this user can see (used in tests and plots)
     allowed = []
     for node in graph.nodes:
         if can_access(graph, node, user_clearance):
             allowed.append(node)
-    # .copy() so that changing the result never changes the original graph
+    # copy so changing it doesn't change the original
     return graph.subgraph(allowed).copy()
 
 
-# ---------------------------------------------------------------------------
-# Hand-built graph of a fictional software company
-# ---------------------------------------------------------------------------
+# hand-built graph of a fictional software company
 
 # (name, type, clearance)
 ORG_NODES = [
@@ -148,7 +123,7 @@ ORG_NODES = [
 
 # (node_a, node_b, relation)
 ORG_EDGES = [
-    # Authentication Migration: four routes to the OAuth decision, one per clearance level
+    # auth migration: a different route to the OAuth decision at each clearance level
     ("Authentication Migration Project", "Chief Technology Officer", "reviewed_by"),
     ("Adopt OAuth 2.0 Decision", "Chief Technology Officer", "reviewed_by"),
     ("Authentication Migration Project", "Confidential Meeting Notes Document", "documented_in"),
@@ -200,7 +175,7 @@ ORG_EDGES = [
     ("Board Strategy Memo Document", "Executive Budget Decision", "supports_decision"),
     ("Board Strategy Memo Document", "Chief Technology Officer", "authored_by"),
     ("Infrastructure Modernization Project", "Authentication Migration Project", "related_to"),
-    # Data Governance: the retention policy is only reachable through confidential nodes
+    # data governance: the retention policy can only be reached through confidential nodes
     ("Data Governance Project", "Data Team", "owned_by"),
     ("Data Governance Project", "Data Retention Policy Document", "documented_in"),
     ("Data Retention Policy Document", "Compliance Officer", "authored_by"),
@@ -215,7 +190,6 @@ ORG_EDGES = [
 
 
 def build_org_graph():
-    """Build the hand-made company graph from the plain data lists above."""
     graph = nx.Graph()
     for name, node_type, clearance in ORG_NODES:
         graph.add_node(name, type=node_type, clearance=clearance)
@@ -224,7 +198,7 @@ def build_org_graph():
     return graph
 
 
-# Clearance is not part of a query: experiments run every query at clearance 0-3.
+# test queries (experiments run each one at every clearance level)
 EXAMPLE_QUERIES = [
     {"name": "auth_to_oauth",
      "start": "Authentication Migration Project", "goal": "Adopt OAuth 2.0 Decision",
@@ -254,12 +228,9 @@ EXAMPLE_QUERIES = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Synthetic graphs for experiments
-# ---------------------------------------------------------------------------
+# synthetic graphs for experiments
 
-# Which relation to use for an edge between two node types. Keys are sorted
-# pairs so we can look up an edge in either direction.
+# this is for labeling random edges based on what types of nodes they connect
 RELATION_BY_TYPES = {
     ("person", "team"): "member_of",
     ("document", "person"): "authored_by",
@@ -277,7 +248,7 @@ def relation_for(type_a, type_b):
 
 
 def random_clearance(rng):
-    """About 45% Public, 30% Internal, 15% Confidential, 10% Executive."""
+    # roughly 45% public, 30% internal, 15% confidential, 10% executive
     r = rng.random()
     if r < 0.45:
         return 0
@@ -289,15 +260,14 @@ def random_clearance(rng):
 
 
 def add_random_tree(graph, nodes, rng):
-    """Connect the nodes into a random spanning tree, so they are all connected."""
+    # random tree so every node is connected
     for i in range(1, len(nodes)):
         parent = nodes[rng.randrange(i)]
         graph.add_edge(nodes[i], parent)
 
 
 def add_random_edges(graph, nodes, count, rng):
-    """Add up to `count` new edges between random pairs of the given nodes."""
-    # A small group may not have room for `count` more edges, so cap it.
+    # adds random extra edges (capped so small groups don't run out of room)
     max_edges = len(nodes) * (len(nodes) - 1) // 2
     existing = graph.subgraph(nodes).number_of_edges()
     count = min(count, max_edges - existing)
@@ -312,14 +282,7 @@ def add_random_edges(graph, nodes, count, rng):
 
 
 def build_synthetic_graph(num_nodes, structure, seed):
-    """Random org-like graph with the same attributes as build_org_graph().
-
-    structure:
-        "sparse"    - spanning tree plus a few extra edges (average degree ~2.5)
-        "dense"     - spanning tree plus many extra edges (average degree ~8)
-        "community" - 5 department groups, dense inside, few bridges between;
-                      bridge endpoints are usually Confidential or Executive
-    """
+    # structure is "sparse", "dense", or "community" (5 departments with a few links between them)
     if structure not in ("sparse", "dense", "community"):
         raise ValueError("unknown structure: " + str(structure))
     rng = random.Random(seed)
@@ -349,15 +312,13 @@ def build_synthetic_graph(num_nodes, structure, seed):
             graph.nodes[nodes[i]]["group"] = group
             groups[group].append(nodes[i])
 
-        # dense inside each department: about 6 internal edges per 2 members
+        # lots of links inside each department
         for members in groups:
             add_random_tree(graph, members, rng)
             add_random_edges(graph, members, 2 * len(members), rng)
 
-        # A chain of bridges keeps the whole graph connected, plus a few
-        # random extra bridges. In real companies cross-department links tend
-        # to go through managers or confidential documents, so bridge
-        # endpoints are usually restricted.
+        # a few links between departments. these usually go through restricted
+        # nodes, like in real companies where managers or confidential docs connect teams
         bridges = []
         for g in range(num_groups - 1):
             bridges.append((g, g + 1))
@@ -376,7 +337,7 @@ def build_synthetic_graph(num_nodes, structure, seed):
                 if rng.random() < 0.7:
                     graph.nodes[endpoint]["clearance"] = rng.choice([2, 3])
 
-    # Label every edge using the types of its two endpoints.
+    # label every edge based on the node types
     for a, b in graph.edges:
         relation = relation_for(graph.nodes[a]["type"], graph.nodes[b]["type"])
         graph.edges[a, b]["relation"] = relation

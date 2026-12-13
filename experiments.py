@@ -1,17 +1,5 @@
-"""Run every experiment and draw every figure for the project.
-
-    python experiments.py           full run (fixed seeds, a few minutes at most)
-    python experiments.py --quick   small run for checking that the code works
-
-Writes CSV files to results/data/ and PNG figures to results/figures/.
-Every number in them comes from running search.py on graphs from graph.py.
-
-Measurements to keep apart:
-  - astar_nodes_expanded: nodes A* popped and expanded.
-  - rrt_tree_size: nodes in the RRT tree when it stopped.
-  - rrt_bfs_nodes_visited: nodes RRT's nearest-node BFS touched over all iterations.
-They count different work, so the plots label them separately.
-"""
+# runs all the experiments and makes all the figures
+# python experiments.py (or --quick for a fast check)
 
 import csv
 import os
@@ -31,10 +19,10 @@ from graph import (CLEARANCE_NAMES, EXAMPLE_QUERIES, build_org_graph, build_synt
 from search import astar, choose_landmarks, compute_landmark_distances, make_landmark_heuristic, rrt
 
 QUICK = "--quick" in sys.argv
-NUM_TRIALS = 5 if QUICK else 30            # RRT trials per instance, seeds 0..NUM_TRIALS-1
+NUM_TRIALS = 5 if QUICK else 30  # RRT runs per query
 GRAPH_SEEDS = [0, 1] if QUICK else [0, 1, 2, 3, 4]
 QUERIES_PER_GRAPH = 4 if QUICK else 10
-TIMING_REPEATS = 5 if QUICK else 20        # one A* run takes microseconds, so time many and take the median
+TIMING_REPEATS = 5 if QUICK else 20  # repeat A* this many times for timing
 NUM_LANDMARKS = 4
 STRUCTURES = ["sparse", "dense", "community"]
 DATA_DIR = os.path.join("results", "data")
@@ -42,7 +30,7 @@ FIG_DIR = os.path.join("results", "figures")
 CANONICAL_START = "Authentication Migration Project"
 CANONICAL_GOAL = "Adopt OAuth 2.0 Decision"
 
-# Okabe-Ito colors: distinguishable with common forms of color blindness.
+# colorblind-friendly colors
 CLEARANCE_COLORS = {0: "#0072B2", 1: "#009E73", 2: "#E69F00", 3: "#D55E00"}
 ALGO_COLORS = {"A* (h=0)": "#0072B2", "A* (landmark)": "#56B4E9", "RRT": "#D55E00",
                "RRT tree size": "#D55E00", "RRT BFS visits": "#CC79A7"}
@@ -54,7 +42,7 @@ COLUMNS = ["experiment", "graph", "structure", "num_nodes", "graph_seed", "query
            "runtime", "preprocessing_time"]
 
 
-# ------------------------------------------------------------------ helpers
+# helpers
 
 def write_csv(filename, rows, columns):
     with open(os.path.join(DATA_DIR, filename), "w", newline="") as f:
@@ -78,7 +66,7 @@ def mean_or_blank(values):
 
 
 def select(rows, **conditions):
-    """Rows whose columns equal all the given values, e.g. select(rows, algorithm="rrt")."""
+    # rows that match all the given values, like select(rows, algorithm="rrt")
     result = []
     for row in rows:
         if all(row[key] == value for key, value in conditions.items()):
@@ -94,7 +82,7 @@ def group_by(rows, keys):
 
 
 def timed_astar(g, start, goal, clearance, heuristic):
-    """Run A* TIMING_REPEATS times; return the last result and the median runtime."""
+    # one run is too fast to time well, so run it a bunch and take the median
     runtimes = []
     for _ in range(TIMING_REPEATS):
         result = astar(g, start, goal, clearance, heuristic=heuristic)
@@ -103,7 +91,7 @@ def timed_astar(g, start, goal, clearance, heuristic):
 
 
 def landmark_preprocessing(g, clearance):
-    """Choose landmarks and run their BFSs; time it separately from the searches."""
+    # landmark setup, timed separately from the searches
     runtimes = []
     for _ in range(5):
         t0 = time.perf_counter()
@@ -114,7 +102,7 @@ def landmark_preprocessing(g, clearance):
 
 
 def classify(g, start, goal, clearance):
-    """Ground truth: status and optimal length, from A* with h=0, checked against networkx."""
+    # the right answer for this query, double-checked with networkx
     if not can_access(g, start, clearance) or not can_access(g, goal, clearance):
         return "unauthorized_endpoint", ""
     result = astar(g, start, goal, clearance)
@@ -127,7 +115,7 @@ def classify(g, start, goal, clearance):
 
 
 def new_row(base, **values):
-    """A row with every column present (blank unless given), so lookups never fail."""
+    # a row with every column filled in (blank by default)
     row = {}
     for column in COLUMNS:
         row[column] = ""
@@ -137,7 +125,7 @@ def new_row(base, **values):
 
 
 def path_columns(row, g, result, clearance):
-    """Fill found/path_length/cost/ratio, and check the path is legal."""
+    # fills in the path columns and makes sure the path is legal
     row["found"] = result["found"]
     if result["found"]:
         assert is_valid_path(g, result["path"], clearance), result["path"]
@@ -149,7 +137,7 @@ def path_columns(row, g, result, clearance):
 
 
 def run_instance(g, base, landmark_info, run_astar=True, max_iterations=1000, goal_sample_rate=0.1):
-    """All algorithm runs for one (graph, start, goal, clearance). Returns a list of rows."""
+    # runs every algorithm on one query and returns the rows
     start, goal, clearance = base["start"], base["goal"], base["clearance"]
     base["status"], base["optimal_length"] = classify(g, start, goal, clearance)
     rows = []
@@ -162,7 +150,7 @@ def run_instance(g, base, landmark_info, run_astar=True, max_iterations=1000, go
             row = new_row(base, algorithm=name, astar_nodes_expanded=result["nodes_expanded"],
                        runtime=runtime, preprocessing_time=prep)
             path_columns(row, g, result, clearance)
-            # A* is complete and optimal: it must agree exactly with the ground truth.
+            # A* should always match the right answer exactly
             assert result["found"] == (base["status"] == "reachable")
             if result["found"]:
                 assert result["cost"] == base["optimal_length"]
@@ -170,7 +158,7 @@ def run_instance(g, base, landmark_info, run_astar=True, max_iterations=1000, go
     for seed in range(NUM_TRIALS):
         result = rrt(g, start, goal, clearance, max_iterations=max_iterations,
                      goal_sample_rate=goal_sample_rate, random_seed=seed)
-        # The tree itself must never contain a node the user may not see.
+        # the tree should never have a node the user can't see
         for node in result["parents"]:
             assert can_access(g, node, clearance)
         row = new_row(base, algorithm="rrt", trial_seed=seed, goal_sample_rate=goal_sample_rate,
@@ -189,7 +177,7 @@ def run_instance(g, base, landmark_info, run_astar=True, max_iterations=1000, go
 
 
 def random_pairs(g, count, seed):
-    """Seeded random (start, goal) pairs of distinct nodes."""
+    # random start/goal pairs (seeded so they're the same every run)
     rng = random.Random(seed)
     nodes = sorted(g.nodes)
     pairs = []
@@ -199,7 +187,7 @@ def random_pairs(g, count, seed):
 
 
 def synthetic_rows(experiment, structure, num_nodes, clearances, graph_seeds, **rrt_settings):
-    """Run every seed x query x clearance instance on synthetic graphs of one kind."""
+    # runs every query at every clearance on random graphs of one type
     rows = []
     for graph_seed in graph_seeds:
         g = build_synthetic_graph(num_nodes, structure, graph_seed)
@@ -215,7 +203,7 @@ def synthetic_rows(experiment, structure, num_nodes, clearances, graph_seeds, **
 
 
 def summarize(rows, keys):
-    """One summary row per group: reachability, A* and RRT medians, path-length ratios."""
+    # one summary row per group
     summary = []
     for key, group in sorted(group_by(rows, keys).items(), key=lambda item: item[0]):
         h0 = select(group, algorithm="astar_h0")
@@ -238,7 +226,7 @@ def summarize(rows, keys):
             "landmark_median_preprocessing": median_or_blank([r["preprocessing_time"] for r in lm_reach]),
             "rrt_trials_on_reachable": len(rrt_reach),
             "rrt_success_rate": fraction(len(successes), len(rrt_reach)),
-            # medians below are over ALL trials on reachable instances (failures included)
+            # these medians include failed runs too
             "rrt_median_iterations": median_or_blank([r["rrt_iterations"] for r in rrt_reach]),
             "rrt_median_tree_size": median_or_blank([r["rrt_tree_size"] for r in rrt_reach]),
             "rrt_median_bfs_visits": median_or_blank([r["rrt_bfs_nodes_visited"] for r in rrt_reach]),
@@ -251,10 +239,10 @@ def summarize(rows, keys):
     return summary
 
 
-# -------------------------------------------------------------- experiments
+# experiments
 
 def experiment_org():
-    """Experiments 1 and 2: every example query at every clearance on the org graph."""
+    # experiments 1 and 2: every example query at every clearance on the company graph
     g = build_org_graph()
     rows = []
     for clearance in range(4):
@@ -266,7 +254,7 @@ def experiment_org():
             rows += run_instance(g, base, landmark_info)
     write_csv("exp1_algorithm_comparison.csv", rows, COLUMNS)
 
-    # Experiment 2: one row per (query, clearance) instead of one per run.
+    # experiment 2 gets one row per query and clearance
     per_instance = []
     for (name, clearance), group in group_by(rows, ["query", "clearance"]).items():
         h0 = select(group, algorithm="astar_h0")[0]
@@ -304,8 +292,7 @@ def experiment_structure():
 def experiment_size():
     rows = []
     for num_nodes in [50, 100, 250]:
-        # Only 3 graph seeds here: 250-node unreachable instances make RRT run its
-        # whole 1000-iteration budget 30 times, which dominates the total runtime.
+        # only 3 seeds here because big unreachable cases make RRT burn its whole budget
         rows += synthetic_rows("exp4", "community", num_nodes, [1, 3], GRAPH_SEEDS[:3])
     write_csv("exp4_size.csv", rows, COLUMNS)
     summary = summarize(rows, ["num_nodes", "clearance"])
@@ -321,7 +308,7 @@ def experiment_rrt_parameters():
                                    max_iterations=budget, goal_sample_rate=rate)
     write_csv("exp5_rrt_parameters.csv", rows, COLUMNS)
     summary = summarize(select(rows, status="reachable"), ["goal_sample_rate", "max_iterations"])
-    # A* was not run here, so drop the columns that would always be blank.
+    # A* wasn't run here, so drop its empty columns
     unused = ["instances", "reachable_fraction", "unreachable_fraction", "unauthorized_fraction",
               "mean_optimal_length", "astar_h0_median_expanded", "astar_landmark_median_expanded",
               "astar_h0_median_runtime", "astar_landmark_median_runtime", "landmark_median_preprocessing"]
@@ -332,10 +319,10 @@ def experiment_rrt_parameters():
     return summary
 
 
-# ------------------------------------------------------------------ figures
+# figures
 
 def draw_org(ax, g, pos, clearance, title, paths=(), tree=None):
-    """Org graph with nodes colored by clearance; nodes this user cannot see are faded."""
+    # colors nodes by clearance and fades the ones this user can't see
     allowed = [n for n in g.nodes if can_access(g, n, clearance)]
     hidden = [n for n in g.nodes if not can_access(g, n, clearance)]
     nx.draw_networkx_edges(g, pos, ax=ax, edge_color="#bbbbbb", width=0.8)
@@ -365,7 +352,7 @@ def clearance_legend(ax, extra=()):
 
 
 def figure_org(g):
-    # Fixed seed: same picture every run. Seed 28 was picked because it keeps nodes apart.
+    # seed 28 just because it spreads the nodes out nicely
     pos = nx.spring_layout(g, seed=28, k=0.5, iterations=300)
     fig, axes = plt.subplots(2, 2, figsize=(16, 14))
     astar_line = plt.Line2D([], [], color="#0072B2", lw=3, label="A* optimal path")
@@ -391,8 +378,7 @@ def figure_org(g):
     fig.savefig(os.path.join(FIG_DIR, "org_graph_paths.png"), dpi=150)
     plt.close(fig)
 
-    # Draw the tree at the clearance where seed 0's RRT path is furthest from optimal,
-    # since that shows best why RRT's first path is not always the shortest.
+    # show the tree where RRT's path is worst, to show it isn't always the shortest
     best_ratio = -1
     for c in range(4):
         result = rrt(g, CANONICAL_START, CANONICAL_GOAL, c, random_seed=0)
@@ -415,7 +401,7 @@ def figure_org(g):
 
 
 def grouped_bars(ax, groups, series, values, ylabel, title, log_scale):
-    """values[(group, series_name)] -> bar height; one cluster of bars per group."""
+    # bar chart with one cluster of bars per group
     width = 0.8 / len(series)
     for i, name in enumerate(series):
         xs = [g + i * width for g in range(len(groups))]
@@ -521,7 +507,7 @@ def figure_rrt_parameters(summary):
     ax.set_title("Success vs. iteration budget\n(lines for rates >= 0.05 overlap at 1.0)")
     ax.legend(fontsize=8)
 
-    # Right panel: with the largest budget, how goal bias changes RRT's work and path quality.
+    # right side: how goal bias changes RRT's work and path quality
     rows = sorted([r for r in summary if r["max_iterations"] == 1000], key=lambda r: r["goal_sample_rate"])
     ax = axes[1]
     ax.plot(rates, [r["rrt_median_iterations"] for r in rows], marker="o", color="#0072B2",
