@@ -53,7 +53,6 @@ python experiments.py --quick
 | `search.py` | A\* (h = 0 or landmark/ALT heuristic) and graph-adapted RRT |
 | `main.py` | Command-line demo |
 | `experiments.py` | Experiments 1–5 and all figures |
-| `tests/test_graph.py` | Graph and authorization tests |
-| `tests/test_search.py` | Search correctness tests (NetworkX used as an independent oracle) |
+| `tests/test_search.py` | Graph, authorization and search correctness tests (NetworkX used as an independent oracle) |
 | `results/data/` | Experiment results (CSV) |
 | `results/figures/` | Figures (PNG) |
