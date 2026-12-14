@@ -25,8 +25,8 @@ The company (Kestrel Route Systems) and all of its data are fictional.
 ## Search problem
 
 - **State:** the set of requirements covered so far.
-  - Two packages that cover the same requirements have the same options left, so only the cheaper one is kept.
-  - The documents are recovered from parent pointers.
+  - Two packages that cover the same requirements have the same options left. A* keeps the cheapest known route per coverage set; beam search deduplicates within each depth.
+  - A* reconstructs documents from parent pointers; beam search keeps the selected document list.
 - **Initial state:** nothing covered. **Goal:** every requirement covered.
 - **Actions:** add an accessible candidate document that covers at least one requirement not covered yet.
   - So a document can't be picked twice.
@@ -35,8 +35,7 @@ The company (Kestrel Route Systems) and all of its data are fictional.
 - **Cost:** the document's token count. Path cost is the package's total tokens.
 - **Optional token budget:** packages over the budget are not allowed.
 - **Impossible tasks:** if some requirement has no accessible document, the search reports which ones
-  are missing and returns the cheapest package covering the rest. If nothing fits the budget it
-  returns an empty package.
+  are missing and attempts to cover all reachable requirements. A* finds the cheapest such package; beam search may return a more expensive package. If that reduced goal cannot be reached within the budget, or beam search fails to reach it, the result is an empty package.
 - **Clearance:** 1 General, 2 Internal, 3 Confidential, 4 Restricted. A user sees an entity if their
   clearance is at least the entity's.
 
@@ -51,7 +50,7 @@ This is weighted set cover, which is NP-hard (Karp, 1972). In the worst case the
   - h is **consistent**: adding document d either covers requirement r, so r's cheapest document
     costs at most cost(d), or leaves r for h(next). Either way h(n) ≤ cost(d) + h(next).
   - Because h is consistent, closed states never need reopening, and A\* returns an optimal package.
-  - `heuristic_kind="zero"` gives uniform-cost search, used as a baseline.
+  - `kind="zero"` gives uniform-cost search, used as a baseline.
 - **Beam search:** the same states, successors, costs and f as A\*.
   - At each depth (number of documents) it keeps only the best k states and throws the rest away.
   - It remembers the cheapest complete package seen at any depth, because the first one found is not
@@ -59,19 +58,17 @@ This is weighted set cover, which is NP-hard (Karp, 1972). In the worst case the
   - It is **not optimal**.
   - Without a budget it always finds some package when one exists, since any partial package can be completed.
   - With a budget it can fail even when A\* finds a package.
-- **Complexity:** A\* expands at most 2^R states. Each expansion checks all C candidates (O(C·R))
-  and computes h (O(R)) for each successor. Beam search expands at most k states per depth, over at
-  most R depths: O(k·R·C) successors in total.
+- **Complexity:** A\* expands at most 2^R states. Each expansion checks up to C candidates, with set operations and heuristic evaluations costing up to O(R) per candidate, plus priority-queue overhead. Beam search expands at most k states per depth, over at most R depths (for nonempty requirements): O(k·R·C) generated successors, plus ranking and set-operation costs. Peak temporary candidate storage can exceed k.
 
 ## Data
 
-`company_data.py` is the hand-written company:
+`company_data.py` defines the synthetic company:
 - 8 departments, 19 employees, 12 projects, 13 decisions, 60 documents, 14 topics
-- 8 benchmark tasks
+- 8 benchmark tasks; 126 nodes and 534 recorded relationships (378 organizational, 156 topic links)
 
 `build_dataset.py` turns it into:
 - `data/company_base.json`
-- larger versions (`company_100/150/200.json`) that add more projects of the same kinds
+- larger versions (`company_100/150/200.json`) that add more projects of the same kinds (105, 152 and 203 actual documents, respectively)
 - brute-force ground truth for every task and clearance level (`ground_truth_*.json`)
 - a validation and summary report (`dataset_report.txt`)
 
@@ -93,7 +90,7 @@ pip install -r requirements.txt
 
 ## Run
 
-Interactive prototype ("Latent"):
+Interactive command-line prototype:
 
 ```bash
 python main.py
@@ -131,7 +128,7 @@ Every algorithm runs on exactly the same candidates and costs for each instance:
 
 Runtimes are the median of 5 repeats, in seconds.
 
-- **A. Size:** the base, 100, 150 and 200-document companies.
+- **A. Size:** the base and nominal 100, 150 and 200-document companies (actual counts: 60, 105, 152, 203).
 - **B. Number of requirements:** 2, 4, 6 and 8.
 - **C. Clearance 1–4:** the 8 benchmark tasks, plus random tasks.
 - **D. Beam width:** k = 1, 3, 5 and 10 on the 200-document company.
@@ -154,11 +151,19 @@ In the summary files, `success_rate` and `optimal_rate` count only the tasks A\*
 | `graph.py` | Loads a dataset into a NetworkX graph |
 | `candidates.py` | Discovery: BFS from the start entity, and turning documents into actions |
 | `search.py` | The problem definition, the heuristic, A\* and beam search |
-| `main.py` | Latent command-line prototype |
+| `main.py` | Command-line prototype |
 | `experiments.py` | Experiments A–F and the figures |
-| `company_data.py` | The fictional company, by hand, plus the templates for the larger versions |
+| `company_data.py` | The fictional company and templates for the larger versions |
 | `build_dataset.py` | Builds `data/`: relationships, larger versions, ground truth, validation |
 | `test_search.py`, `test_dataset.py` | Tests, including A\* against brute force and ground truth |
+
+## Interpretation and limitations
+
+- The task topics are predefined metadata, not inferred from free text; the costs are synthetic token estimates, not retrieval latency.
+- Discovery uses a directed NetworkX graph but follows edges in either direction, excluding topic nodes. The default depth is two hops; some experiments use three. A* is optimal only over the resulting eligible candidates, not necessarily over all documents in the company.
+- Search timings exclude graph discovery and problem construction. Peak frontier counts are not total memory use; the beam-search metric includes the temporary deduplicated next level.
+- Authorization is a simulated clearance model. The CLI lets users choose clearances and may reveal starting-entity metadata before checking access; it is not a production security boundary.
+- The dataset is synthetic; coverage and relevance are defined by the annotated topics. Results do not establish real-world answer quality.
 
 ## References
 
