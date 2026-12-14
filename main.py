@@ -51,12 +51,19 @@ def run_rrt(graph, start, goal, clearance):
                goal_sample_rate=0.1, random_seed=seed)
 
 
-def print_result(graph, result, algorithm):
+def print_result(graph, result, algorithm, start, goal, clearance):
     print()
-    if not result["found"]:
-        print("No authorized path was found.")
-        if algorithm == "RRT":
-            print("(RRT may also fail when its iteration budget runs out; try another seed.)")
+    if not result["found"] and algorithm == "A*":
+        # A* is complete, so this really means there is no route
+        print("No authorized path exists: every route to the goal goes through a node")
+        print("your clearance doesn't allow.")
+    elif not result["found"]:
+        # RRT running out of iterations doesn't prove there is no path, so check with A*
+        print(f"RRT used all {result['iterations']} iterations without reaching the goal.")
+        if astar(graph, start, goal, clearance)["found"]:
+            print("A path DOES exist (A* found one), so RRT just ran out of budget. Try another seed.")
+        else:
+            print("A* confirms no authorized path exists, so RRT could never have found one.")
     else:
         print("Path found:")
         for step, node in enumerate(result["path"]):
@@ -93,15 +100,17 @@ def main():
 
         # say exactly why if a node is off limits, instead of just "no path"
         if not can_access(graph, start, clearance):
-            print(f"\nAccess denied: '{start}' requires a higher clearance.")
+            needed = CLEARANCE_NAMES[graph.nodes[start]["clearance"]]
+            print(f"\nAccess denied: '{start}' needs {needed} clearance, so no search was run.")
         elif not can_access(graph, goal, clearance):
-            print(f"\nAccess denied: '{goal}' requires a higher clearance.")
+            needed = CLEARANCE_NAMES[graph.nodes[goal]["clearance"]]
+            print(f"\nAccess denied: '{goal}' needs {needed} clearance, so no search was run.")
         else:
             print("\nAlgorithm:  1. A*   2. RRT (graph-adapted)")
             if ask_number("Choose algorithm: ", 1, 2) == 1:
-                print_result(graph, run_astar(graph, start, goal, clearance), "A*")
+                print_result(graph, run_astar(graph, start, goal, clearance), "A*", start, goal, clearance)
             else:
-                print_result(graph, run_rrt(graph, start, goal, clearance), "RRT")
+                print_result(graph, run_rrt(graph, start, goal, clearance), "RRT", start, goal, clearance)
 
         again = input("\nRun another search? (y/n): ").strip().lower()
         if again != "y":

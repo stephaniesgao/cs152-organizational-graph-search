@@ -2,6 +2,7 @@
 # python experiments.py (or --quick for a fast check)
 
 import csv  # https://docs.python.org/3/library/csv.html
+import gc  # https://docs.python.org/3/library/gc.html
 import os
 import random
 import statistics  # https://docs.python.org/3/library/statistics.html
@@ -23,6 +24,7 @@ NUM_TRIALS = 5 if QUICK else 30  # RRT runs per query
 GRAPH_SEEDS = [0, 1] if QUICK else [0, 1, 2, 3, 4]
 QUERIES_PER_GRAPH = 4 if QUICK else 10
 TIMING_REPEATS = 5 if QUICK else 20  # repeat A* this many times for timing
+RRT_TIMING_REPEATS = 3 if QUICK else 5  # repeat each RRT trial (same seed = same run) for timing
 NUM_LANDMARKS = 4
 STRUCTURES = ["sparse", "dense", "community"]
 DATA_DIR = os.path.join("results", "data")
@@ -32,14 +34,15 @@ CANONICAL_GOAL = "Adopt OAuth 2.0 Decision"
 
 # colorblind-friendly colors: https://jfly.uni-koeln.de/color/
 CLEARANCE_COLORS = {0: "#0072B2", 1: "#009E73", 2: "#E69F00", 3: "#D55E00"}
-ALGO_COLORS = {"A* (h=0)": "#0072B2", "A* (landmark)": "#56B4E9", "RRT": "#D55E00",
+ALGO_COLORS = {"A* (h=0)": "#0072B2", "A* (landmark)": "#56B4E9",
+               "A* (landmark) + preprocessing": "#009E73", "RRT": "#D55E00",
                "RRT tree size": "#D55E00", "RRT BFS visits": "#CC79A7"}
 
 COLUMNS = ["experiment", "graph", "structure", "num_nodes", "graph_seed", "query", "start", "goal",
            "clearance", "status", "optimal_length", "algorithm", "trial_seed", "goal_sample_rate",
            "max_iterations", "found", "outcome", "path_length", "cost", "ratio",
            "astar_nodes_expanded", "rrt_iterations", "rrt_tree_size", "rrt_bfs_nodes_visited",
-           "runtime", "preprocessing_time"]
+           "runtime_s", "preprocessing_time_s"]
 
 
 # helpers
@@ -65,6 +68,11 @@ def mean_or_blank(values):
     return round(statistics.mean(values), 4) if values else ""
 
 
+def number(value):
+    # blank summary cells become NaN, which matplotlib just skips instead of crashing
+    return float("nan") if value == "" else value
+
+
 def select(rows, **conditions):
     # rows that match all the given values, like select(rows, algorithm="rrt")
     result = []
@@ -82,22 +90,43 @@ def group_by(rows, keys):
 
 
 def timed_astar(g, start, goal, clearance, heuristic):
-    # one run is too fast to time well, so run it a bunch and take the median
+    # one run is too fast to time well, so run it a bunch and take the median.
+    # garbage collection is paused so it can't randomly land inside one timing
     runtimes = []
+    gc.disable()
     for _ in range(TIMING_REPEATS):
         result = astar(g, start, goal, clearance, heuristic=heuristic)
         runtimes.append(result["runtime"])
+    gc.enable()
     return result, statistics.median(runtimes)
+
+
+def timed_rrt(g, start, goal, clearance, repeats, **settings):
+    # same idea for RRT: the same seed gives the same run, so repeating it just
+    # measures the time more reliably (and double-checks it really is the same run)
+    runtimes = []
+    first = None
+    gc.disable()
+    for _ in range(repeats):
+        result = rrt(g, start, goal, clearance, **settings)
+        runtimes.append(result["runtime"])
+        if first is None:
+            first = result
+        assert result["path"] == first["path"] and result["iterations"] == first["iterations"]
+    gc.enable()
+    return first, statistics.median(runtimes)
 
 
 def landmark_preprocessing(g, clearance):
     # landmark setup, timed separately from the searches
     runtimes = []
+    gc.disable()
     for _ in range(5):
         t0 = time.perf_counter()
         landmarks = choose_landmarks(g, NUM_LANDMARKS, clearance, seed=0)
         distances = compute_landmark_distances(g, landmarks, clearance)
         runtimes.append(time.perf_counter() - t0)
+    gc.enable()
     return distances, statistics.median(runtimes)
 
 
@@ -148,23 +177,26 @@ def run_instance(g, base, landmark_info, run_astar=True, max_iterations=1000, go
         for name, heuristic, prep in variants:
             result, runtime = timed_astar(g, start, goal, clearance, heuristic)
             row = new_row(base, algorithm=name, astar_nodes_expanded=result["nodes_expanded"],
-                       runtime=runtime, preprocessing_time=prep)
+                       runtime_s=runtime, preprocessing_time_s=prep)
             path_columns(row, g, result, clearance)
             # A* should always match the right answer exactly
             assert result["found"] == (base["status"] == "reachable")
             if result["found"]:
                 assert result["cost"] == base["optimal_length"]
             rows.append(row)
+    # runtimes are only summarized over reachable queries, so only those get repeated
+    # (unreachable ones burn the whole budget and would just make the run much slower)
+    repeats = RRT_TIMING_REPEATS if base["status"] == "reachable" else 1
     for seed in range(NUM_TRIALS):
-        result = rrt(g, start, goal, clearance, max_iterations=max_iterations,
-                     goal_sample_rate=goal_sample_rate, random_seed=seed)
+        result, runtime = timed_rrt(g, start, goal, clearance, repeats, max_iterations=max_iterations,
+                                    goal_sample_rate=goal_sample_rate, random_seed=seed)
         # the tree should never have a node the user can't see
         for node in result["parents"]:
             assert can_access(g, node, clearance)
         row = new_row(base, algorithm="rrt", trial_seed=seed, goal_sample_rate=goal_sample_rate,
                    max_iterations=max_iterations, rrt_iterations=result["iterations"],
                    rrt_tree_size=result["tree_size"],
-                   rrt_bfs_nodes_visited=result["bfs_nodes_visited"], runtime=result["runtime"])
+                   rrt_bfs_nodes_visited=result["bfs_nodes_visited"], runtime_s=runtime)
         path_columns(row, g, result, clearance)
         if base["status"] != "reachable":
             assert not result["found"]  # RRT must never "find" a path that does not exist
@@ -203,37 +235,49 @@ def synthetic_rows(experiment, structure, num_nodes, clearances, graph_seeds, **
 
 
 def summarize(rows, keys):
-    # one summary row per group
+    # one summary row per group. column names say what each number is out of:
+    # "_reachable" = only queries where a path exists, "_s" = seconds
     summary = []
     for key, group in sorted(group_by(rows, keys).items(), key=lambda item: item[0]):
         h0 = select(group, algorithm="astar_h0")
         h0_reach = select(h0, status="reachable")
         lm_reach = select(group, algorithm="astar_landmark", status="reachable")
-        rrt_reach = select(group, algorithm="rrt", status="reachable")
+        rrt_all = select(group, algorithm="rrt")
+        rrt_reach = select(rrt_all, status="reachable")
+        rrt_unreach = select(rrt_all, status="unreachable")
         successes = select(rrt_reach, found=True)
+        # ratio is blank for start == goal (optimal length 0), so those are left out
         ratios = [r["ratio"] for r in successes if r["ratio"] != ""]
+        # landmark A* if you only ran one query: search plus all the preprocessing
+        with_prep = [r["runtime_s"] + r["preprocessing_time_s"] for r in lm_reach]
         row = dict(zip(keys, key))
         row.update({
             "instances": len(h0),
             "reachable_fraction": fraction(len(h0_reach), len(h0)),
             "unreachable_fraction": fraction(len(select(h0, status="unreachable")), len(h0)),
             "unauthorized_fraction": fraction(len(select(h0, status="unauthorized_endpoint")), len(h0)),
-            "mean_optimal_length": mean_or_blank([r["optimal_length"] for r in h0_reach]),
-            "astar_h0_median_expanded": median_or_blank([r["astar_nodes_expanded"] for r in h0_reach]),
-            "astar_landmark_median_expanded": median_or_blank([r["astar_nodes_expanded"] for r in lm_reach]),
-            "astar_h0_median_runtime": median_or_blank([r["runtime"] for r in h0_reach]),
-            "astar_landmark_median_runtime": median_or_blank([r["runtime"] for r in lm_reach]),
-            "landmark_median_preprocessing": median_or_blank([r["preprocessing_time"] for r in lm_reach]),
-            "rrt_trials_on_reachable": len(rrt_reach),
-            "rrt_success_rate": fraction(len(successes), len(rrt_reach)),
-            # these medians include failed runs too
-            "rrt_median_iterations": median_or_blank([r["rrt_iterations"] for r in rrt_reach]),
-            "rrt_median_tree_size": median_or_blank([r["rrt_tree_size"] for r in rrt_reach]),
-            "rrt_median_bfs_visits": median_or_blank([r["rrt_bfs_nodes_visited"] for r in rrt_reach]),
-            "rrt_median_runtime": median_or_blank([r["runtime"] for r in rrt_reach]),
-            "median_ratio": median_or_blank(ratios),
-            "mean_ratio": mean_or_blank(ratios),
-            "fraction_rrt_optimal": fraction(ratios.count(1.0), len(ratios)),
+            "mean_optimal_length_reachable": mean_or_blank([r["optimal_length"] for r in h0_reach]),
+            "astar_h0_median_expanded_reachable": median_or_blank([r["astar_nodes_expanded"] for r in h0_reach]),
+            "astar_landmark_median_expanded_reachable": median_or_blank([r["astar_nodes_expanded"] for r in lm_reach]),
+            "astar_h0_median_runtime_s_reachable": median_or_blank([r["runtime_s"] for r in h0_reach]),
+            "astar_landmark_median_runtime_s_reachable": median_or_blank([r["runtime_s"] for r in lm_reach]),
+            "landmark_median_preprocessing_s": median_or_blank([r["preprocessing_time_s"] for r in lm_reach]),
+            "astar_landmark_median_runtime_plus_preprocessing_s_reachable": median_or_blank(with_prep),
+            "rrt_trials_reachable": len(rrt_reach),
+            "rrt_successes_reachable": len(successes),
+            "rrt_budget_exhausted_reachable": len(select(rrt_reach, outcome="budget_exhausted")),
+            "rrt_success_rate_reachable": fraction(len(successes), len(rrt_reach)),
+            "rrt_trials_unreachable": len(rrt_unreach),
+            "rrt_found_path_on_unreachable": len(select(rrt_unreach, found=True)),
+            # these medians are over every RRT trial on a reachable query, failed ones included
+            "rrt_median_iterations_reachable": median_or_blank([r["rrt_iterations"] for r in rrt_reach]),
+            "rrt_median_tree_size_reachable": median_or_blank([r["rrt_tree_size"] for r in rrt_reach]),
+            "rrt_median_bfs_visits_reachable": median_or_blank([r["rrt_bfs_nodes_visited"] for r in rrt_reach]),
+            "rrt_median_runtime_s_reachable": median_or_blank([r["runtime_s"] for r in rrt_reach]),
+            "rrt_median_ratio_successes": median_or_blank(ratios),
+            "rrt_mean_ratio_successes": mean_or_blank(ratios),
+            "rrt_max_ratio_successes": max(ratios) if ratios else "",
+            "rrt_fraction_optimal_successes": fraction(ratios.count(1.0), len(ratios)),
         })
         summary.append(row)
     return summary
@@ -266,11 +310,13 @@ def experiment_org():
             "query": name, "clearance": clearance, "clearance_name": CLEARANCE_NAMES[clearance],
             "status": h0["status"], "optimal_length": h0["optimal_length"],
             "astar_h0_expanded": h0["astar_nodes_expanded"], "astar_landmark_expanded": lm["astar_nodes_expanded"],
-            "astar_h0_runtime": h0["runtime"], "astar_landmark_runtime": lm["runtime"],
+            "astar_h0_runtime_s": h0["runtime_s"], "astar_landmark_runtime_s": lm["runtime_s"],
+            "landmark_preprocessing_s": lm["preprocessing_time_s"],
+            "rrt_trials": len(trials),
             "rrt_success_rate": round(len(found) / len(trials), 4) if h0["status"] == "reachable" else "",
             "rrt_median_path_length": median_or_blank([r["path_length"] for r in found]),
             "rrt_median_ratio": median_or_blank(ratios),
-            "rrt_median_runtime": statistics.median([r["runtime"] for r in trials])})
+            "rrt_median_runtime_s": statistics.median([r["runtime_s"] for r in trials])})
     write_csv("exp2_clearance.csv", per_instance, list(per_instance[0].keys()))
     summary = summarize(rows, ["clearance"])
     write_csv("exp2_clearance_summary.csv", summary, list(summary[0].keys()))
@@ -310,8 +356,11 @@ def experiment_rrt_parameters():
     summary = summarize(select(rows, status="reachable"), ["goal_sample_rate", "max_iterations"])
     # A* wasn't run here, so drop its empty columns
     unused = ["instances", "reachable_fraction", "unreachable_fraction", "unauthorized_fraction",
-              "mean_optimal_length", "astar_h0_median_expanded", "astar_landmark_median_expanded",
-              "astar_h0_median_runtime", "astar_landmark_median_runtime", "landmark_median_preprocessing"]
+              "mean_optimal_length_reachable", "astar_h0_median_expanded_reachable",
+              "astar_landmark_median_expanded_reachable", "astar_h0_median_runtime_s_reachable",
+              "astar_landmark_median_runtime_s_reachable", "landmark_median_preprocessing_s",
+              "astar_landmark_median_runtime_plus_preprocessing_s_reachable",
+              "rrt_trials_unreachable", "rrt_found_path_on_unreachable"]
     for row in summary:
         for key in unused:
             del row[key]
@@ -418,15 +467,19 @@ def grouped_bars(ax, groups, series, values, ylabel, title, log_scale):
 
 def figure_structure(rows, summary):
     by_structure = {row["structure"]: row for row in summary if row["clearance"] == "all"}
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=(8, 4.5))
     values = {}
     for s in STRUCTURES:
-        values[(s, "A* (h=0)")] = by_structure[s]["astar_h0_median_runtime"] * 1000
-        values[(s, "A* (landmark)")] = by_structure[s]["astar_landmark_median_runtime"] * 1000
-        values[(s, "RRT")] = by_structure[s]["rrt_median_runtime"] * 1000
-    grouped_bars(ax, STRUCTURES, ["A* (h=0)", "A* (landmark)", "RRT"], values, "median runtime (ms)",
-                 "Search runtime per query (100 nodes, reachable instances,\n"
-                 "all clearances; landmark preprocessing not included)", log_scale=False)
+        row = by_structure[s]
+        values[(s, "A* (h=0)")] = number(row["astar_h0_median_runtime_s_reachable"]) * 1000
+        values[(s, "A* (landmark)")] = number(row["astar_landmark_median_runtime_s_reachable"]) * 1000
+        values[(s, "A* (landmark) + preprocessing")] = number(
+            row["astar_landmark_median_runtime_plus_preprocessing_s_reachable"]) * 1000
+        values[(s, "RRT")] = number(row["rrt_median_runtime_s_reachable"]) * 1000
+    series = ["A* (h=0)", "A* (landmark)", "A* (landmark) + preprocessing", "RRT"]
+    grouped_bars(ax, STRUCTURES, series, values, "median runtime per query (ms, log scale)",
+                 "Runtime per query (100 nodes, reachable queries only, all clearances)\n"
+                 "\"+ preprocessing\" = landmark setup charged to a single query", log_scale=True)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "runtime_comparison.png"), dpi=150)
     plt.close(fig)
@@ -434,14 +487,15 @@ def figure_structure(rows, summary):
     fig, ax = plt.subplots(figsize=(8, 4.5))
     values = {}
     for s in STRUCTURES:
-        values[(s, "A* (h=0)")] = by_structure[s]["astar_h0_median_expanded"]
-        values[(s, "A* (landmark)")] = by_structure[s]["astar_landmark_median_expanded"]
-        values[(s, "RRT tree size")] = by_structure[s]["rrt_median_tree_size"]
-        values[(s, "RRT BFS visits")] = by_structure[s]["rrt_median_bfs_visits"]
+        row = by_structure[s]
+        values[(s, "A* (h=0)")] = number(row["astar_h0_median_expanded_reachable"])
+        values[(s, "A* (landmark)")] = number(row["astar_landmark_median_expanded_reachable"])
+        values[(s, "RRT tree size")] = number(row["rrt_median_tree_size_reachable"])
+        values[(s, "RRT BFS visits")] = number(row["rrt_median_bfs_visits_reachable"])
     grouped_bars(ax, STRUCTURES, ["A* (h=0)", "A* (landmark)", "RRT tree size", "RRT BFS visits"], values,
                  "median count (log scale)",
-                 "Search effort (different measures!): A* nodes expanded,\n"
-                 "RRT final tree size, RRT nodes visited by nearest-node BFS", log_scale=True)
+                 "Search effort per query (different measures!, reachable queries only):\n"
+                 "A* nodes expanded, RRT final tree size, RRT nodes visited by nearest-node BFS", log_scale=True)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "effort_comparison.png"), dpi=150)
     plt.close(fig)
@@ -456,7 +510,8 @@ def figure_structure(rows, summary):
     ax.boxplot(data, tick_labels=labels, medianprops={"color": "#D55E00", "linewidth": 2})
     ax.axhline(1.0, color="#0072B2", ls="--", lw=1, label="optimal (A*)")
     ax.set_ylabel("RRT path length / optimal length")
-    ax.set_title("How much longer are RRT's paths? (100 nodes, all clearances)")
+    ax.set_title("How much longer are RRT's paths? (100 nodes, all clearances,\n"
+                 "successful trials on reachable queries)")
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "path_length_ratio.png"), dpi=150)
@@ -474,14 +529,15 @@ def figure_clearance(org_summary, structure_summary):
     for label, rows, color, marker in lines:
         rows = sorted(rows, key=lambda r: r["clearance"])
         xs = [r["clearance"] for r in rows]
-        axes[0].plot(xs, [r["reachable_fraction"] for r in rows], marker=marker, color=color, label=label)
-        points = [(r["clearance"], r["mean_optimal_length"]) for r in rows if r["mean_optimal_length"] != ""]
+        axes[0].plot(xs, [number(r["reachable_fraction"]) for r in rows], marker=marker, color=color, label=label)
+        points = [(r["clearance"], r["mean_optimal_length_reachable"]) for r in rows
+                  if r["mean_optimal_length_reachable"] != ""]
         axes[1].plot([p[0] for p in points], [p[1] for p in points], marker=marker, color=color, label=label)
     for ax in axes:
         ax.set_xticks(range(4))
         ax.set_xticklabels([str(c) + "\n" + CLEARANCE_NAMES[c] for c in range(4)])
         ax.set_xlabel("user clearance")
-    axes[0].set_ylabel("fraction of queries with an authorized path")
+    axes[0].set_ylabel("fraction of all queries with an authorized path")
     axes[0].set_title("Reachability vs. clearance")
     axes[0].legend(fontsize=8)
     axes[1].set_ylabel("mean optimal path length (hops)")
@@ -498,26 +554,27 @@ def figure_rrt_parameters(summary):
     colors = ["#000000", "#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00"]
     for rate, color in zip(rates, colors):
         rows = sorted([r for r in summary if r["goal_sample_rate"] == rate], key=lambda r: r["max_iterations"])
-        ax.plot([r["max_iterations"] for r in rows], [r["rrt_success_rate"] for r in rows],
+        ax.plot([r["max_iterations"] for r in rows], [number(r["rrt_success_rate_reachable"]) for r in rows],
                 marker="o", color=color, label="goal_sample_rate = " + str(rate))
     ax.set_xscale("log")
     ax.set_xticks([100, 300, 1000])
     ax.set_xticklabels(["100", "300", "1000"])
     ax.set_xlabel("max_iterations (log scale)")
-    ax.set_ylabel("RRT success rate (reachable instances)")
-    ax.set_title("Success vs. iteration budget\n(lines for rates >= 0.05 overlap at 1.0)")
+    ax.set_ylabel("RRT success rate (reachable queries)")
+    ax.set_title("Success vs. iteration budget\n(" + str(NUM_TRIALS) + " seeds per query; lines can overlap)")
     ax.legend(fontsize=8)
 
     # right side: how goal bias changes RRT's work and path quality
     rows = sorted([r for r in summary if r["max_iterations"] == 1000], key=lambda r: r["goal_sample_rate"])
     ax = axes[1]
-    ax.plot(rates, [r["rrt_median_iterations"] for r in rows], marker="o", color="#0072B2",
+    ax.plot(rates, [number(r["rrt_median_iterations_reachable"]) for r in rows], marker="o", color="#0072B2",
             label="median iterations")
     ax.set_xlabel("goal_sample_rate")
     ax.set_ylabel("median iterations", color="#0072B2")
     ratio_ax = ax.twinx()
-    ratio_ax.plot(rates, [r["mean_ratio"] for r in rows], marker="s", color="#D55E00", label="mean path ratio")
-    ratio_ax.set_ylabel("mean RRT / optimal path length", color="#D55E00")
+    ratio_ax.plot(rates, [number(r["rrt_mean_ratio_successes"]) for r in rows], marker="s", color="#D55E00",
+                  label="mean path ratio")
+    ratio_ax.set_ylabel("mean RRT / optimal path length (successful runs)", color="#D55E00")
     ax.set_title("Effect of goal bias (max_iterations = 1000)")
     fig.suptitle("RRT parameters on 100-node community graphs, clearance 3")
     fig.tight_layout()
@@ -532,18 +589,23 @@ def figure_scaling(summary):
         rows = sorted([r for r in summary if r["clearance"] == clearance], key=lambda r: r["num_nodes"])
         sizes = [r["num_nodes"] for r in rows]
         suffix = " (clearance " + str(clearance) + ")"
-        for key, name in [("astar_h0_median_runtime", "A* (h=0)"), ("astar_landmark_median_runtime", "A* (landmark)"),
-                          ("rrt_median_runtime", "RRT")]:
-            axes[0].plot(sizes, [r[key] * 1000 for r in rows], marker="o", ls=styles[clearance],
+        for key, name in [("astar_h0_median_runtime_s_reachable", "A* (h=0)"),
+                          ("astar_landmark_median_runtime_s_reachable", "A* (landmark)"),
+                          ("astar_landmark_median_runtime_plus_preprocessing_s_reachable",
+                           "A* (landmark) + preprocessing"),
+                          ("rrt_median_runtime_s_reachable", "RRT")]:
+            axes[0].plot(sizes, [number(r[key]) * 1000 for r in rows], marker="o", ls=styles[clearance],
                          color=ALGO_COLORS[name], label=name + suffix)
-        for key, name in [("astar_h0_median_expanded", "A* (h=0)"), ("astar_landmark_median_expanded", "A* (landmark)"),
-                          ("rrt_median_tree_size", "RRT tree size"), ("rrt_median_bfs_visits", "RRT BFS visits")]:
-            axes[1].plot(sizes, [r[key] for r in rows], marker="o", ls=styles[clearance],
+        for key, name in [("astar_h0_median_expanded_reachable", "A* (h=0)"),
+                          ("astar_landmark_median_expanded_reachable", "A* (landmark)"),
+                          ("rrt_median_tree_size_reachable", "RRT tree size"),
+                          ("rrt_median_bfs_visits_reachable", "RRT BFS visits")]:
+            axes[1].plot(sizes, [number(r[key]) for r in rows], marker="o", ls=styles[clearance],
                          color=ALGO_COLORS[name], label=name + suffix)
-    axes[0].set_ylabel("median search runtime (ms, log scale)")
-    axes[0].set_title("Runtime vs. graph size (community graphs)")
+    axes[0].set_ylabel("median runtime per query (ms, log scale)")
+    axes[0].set_title("Runtime vs. graph size (community graphs, reachable queries)")
     axes[1].set_ylabel("median count (log scale)")
-    axes[1].set_title("Effort vs. graph size (different measures)")
+    axes[1].set_title("Effort vs. graph size (different measures, reachable queries)")
     for ax in axes:
         ax.set_xlabel("number of nodes")
         ax.set_yscale("log")

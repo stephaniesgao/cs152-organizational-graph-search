@@ -725,3 +725,126 @@ def test_community_has_few_bridges():
 def test_unknown_structure_rejected():
     with pytest.raises(ValueError):
         build_synthetic_graph(20, "ring", seed=0)
+
+
+# extra checks added in the final review
+
+def test_unknown_start_or_goal_is_rejected():
+    graph = build_org_graph()
+    for start, goal in [("Nobody", "Security Team"), ("Security Team", "Nobody")]:
+        assert not astar(graph, start, goal, 3)["found"]
+        r = rrt(graph, start, goal, 3, random_seed=0)
+        assert not r["found"] and r["iterations"] == 0
+
+
+def test_astar_h0_is_uniform_cost_search():
+    # uniform-cost search must expand every node closer than the goal, and nothing farther
+    for structure, seed in synthetic_cases():
+        graph = build_synthetic_graph(60, structure, seed)
+        for clearance in [1, 3]:
+            visible = subgraph_for_clearance(graph, clearance)
+            for start, goal in random_queries(graph, 8, seed + 7):
+                if start not in visible or goal not in visible or not nx.has_path(visible, start, goal):
+                    continue
+                dist = nx.single_source_shortest_path_length(visible, start)
+                d = dist[goal]
+                closer = sum(1 for n in dist if dist[n] < d)
+                at_most = sum(1 for n in dist if dist[n] <= d) - 1  # the goal itself isn't counted
+                expanded = astar(graph, start, goal, clearance)["nodes_expanded"]
+                assert closer <= expanded <= at_most
+
+
+def test_nearest_and_steer_matches_networkx_on_random_trees():
+    # check nearest-node and steering against networkx hop distances
+    for structure, seed in synthetic_cases():
+        graph = build_synthetic_graph(60, structure, seed)
+        for clearance in [1, 3]:
+            visible = subgraph_for_clearance(graph, clearance)
+            rng = random.Random(seed)
+            nodes = sorted(visible.nodes)
+            start = rng.choice(nodes)
+            # grow a partial tree for a few iterations to test against
+            tree = rrt(graph, start, nodes[0], clearance, max_iterations=15, random_seed=seed)["parents"]
+            for _ in range(20):
+                sample = rng.choice(nodes)
+                nearest, new_node, _ = nearest_and_steer(graph, tree, sample, clearance, rng)
+                dist = nx.single_source_shortest_path_length(visible, sample)
+                reachable_tree = [t for t in tree if t in dist]
+                if sample in tree:
+                    assert (nearest, new_node) == (sample, None)
+                elif not reachable_tree:
+                    assert (nearest, new_node) == (None, None)
+                else:
+                    assert dist[nearest] == min(dist[t] for t in reachable_tree)
+                    assert new_node not in tree  # so a parent is never overwritten
+                    assert graph.has_edge(nearest, new_node)
+                    assert can_access(graph, new_node, clearance)
+                    assert dist[new_node] == dist[nearest] - 1
+
+
+def test_rrt_goal_bias_zero_still_finds_reachable_org_queries():
+    # with no goal bias the goal only gets sampled by chance, but a big budget still gets there
+    graph = build_org_graph()
+    for query in EXAMPLE_QUERIES:
+        for clearance in CLEARANCES:
+            optimal = oracle_length(graph, query["start"], query["goal"], clearance)
+            for seed in range(5):
+                r = rrt(graph, query["start"], query["goal"], clearance,
+                        max_iterations=3000, goal_sample_rate=0.0, random_seed=seed)
+                assert r["found"] == (optimal is not None)
+                if r["found"]:
+                    assert is_valid_path(graph, r["path"], clearance)
+                    assert r["cost"] >= optimal
+
+
+def test_rrt_goal_bias_one_with_unreachable_goal_never_grows():
+    # every sample is the goal, and the goal can't reach the tree, so nothing is ever added
+    graph = make_graph({"s": 0, "a": 0, "r": 2, "g": 0}, [("s", "a"), ("a", "r"), ("r", "g")])
+    r = rrt(graph, "s", "g", 0, max_iterations=50, goal_sample_rate=1.0, random_seed=0)
+    assert not r["found"]
+    assert r["iterations"] == 50
+    assert r["parents"] == {"s": None}
+
+
+def test_experiment_summary_denominators_and_edge_cases():
+    import experiments
+
+    def row(**values):
+        return experiments.new_row({"experiment": "t", "clearance": 3}, **values)
+
+    rows = [
+        # reachable query: A* rows plus one RRT success (ratio 1.5) and one budget failure
+        row(algorithm="astar_h0", status="reachable", optimal_length=2, astar_nodes_expanded=4,
+            runtime_s=1.0),
+        row(algorithm="astar_landmark", status="reachable", optimal_length=2, astar_nodes_expanded=2,
+            runtime_s=0.5, preprocessing_time_s=2.0),
+        row(algorithm="rrt", status="reachable", found=True, outcome="success", ratio=1.5,
+            rrt_iterations=5, rrt_tree_size=6, rrt_bfs_nodes_visited=20, runtime_s=3.0),
+        row(algorithm="rrt", status="reachable", found=False, outcome="budget_exhausted",
+            rrt_iterations=10, rrt_tree_size=8, rrt_bfs_nodes_visited=40, runtime_s=5.0),
+        # start == goal: found, but ratio is blank because the optimal length is 0
+        row(algorithm="astar_h0", status="reachable", optimal_length=0, astar_nodes_expanded=0,
+            runtime_s=1.0),
+        row(algorithm="rrt", status="reachable", found=True, outcome="success", ratio="",
+            rrt_iterations=0, rrt_tree_size=1, rrt_bfs_nodes_visited=0, runtime_s=1.0),
+        # unauthorized endpoint: counts as an instance but never as an RRT trial on a reachable query
+        row(algorithm="astar_h0", status="unauthorized_endpoint", runtime_s=1.0),
+        row(algorithm="rrt", status="unauthorized_endpoint", found=False,
+            outcome="unauthorized_endpoint", runtime_s=1.0),
+    ]
+    s = experiments.summarize(rows, ["clearance"])[0]
+    assert s["instances"] == 3
+    assert s["reachable_fraction"] == round(2 / 3, 4)
+    assert s["unauthorized_fraction"] == round(1 / 3, 4)
+    assert s["rrt_trials_reachable"] == 3
+    assert s["rrt_successes_reachable"] == 2
+    assert s["rrt_budget_exhausted_reachable"] == 1
+    assert s["rrt_success_rate_reachable"] == round(2 / 3, 4)
+    assert s["rrt_mean_ratio_successes"] == 1.5  # the start == goal success has no ratio
+    assert s["astar_landmark_median_runtime_plus_preprocessing_s_reachable"] == 2.5
+
+    # a group with no reachable queries gives blanks instead of crashing
+    empty = experiments.summarize([rows[-2], rows[-1]], ["clearance"])[0]
+    assert empty["rrt_success_rate_reachable"] == ""
+    assert empty["mean_optimal_length_reachable"] == ""
+    assert experiments.number("") != experiments.number("")  # NaN, which plots skip

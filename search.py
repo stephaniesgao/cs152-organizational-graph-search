@@ -21,6 +21,10 @@ def reconstruct_path(parents, goal):
 
 # A*: https://doi.org/10.1109/TSSC.1968.300136
 # admissible/consistent heuristics: https://aima.cs.berkeley.edu/ (ch. 3)
+# complete: the graph is finite and costs are positive, so it always ends, and it finds a path if one exists.
+# optimal: if h never overestimates (h = 0 and the landmark h both qualify).
+# time O((V + E) log V) with a consistent h, since each node is expanded once; memory O(V) for frontier, g, parents.
+# nodes_expanded doesn't count the goal itself (we stop when it's popped).
 def astar(graph, start, goal, user_clearance, heuristic=None):
     start_time = time.perf_counter()
     result = {"found": False, "path": None, "cost": None, "nodes_expanded": 0, "runtime": 0.0}
@@ -95,6 +99,7 @@ def bfs_distances(graph, source, user_clearance):
 
 
 # landmark heuristic: https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory/
+# preprocessing is k BFS runs: O(k (V + E)) time and O(k V) memory for k landmarks
 def choose_landmarks(graph, num_landmarks, user_clearance, seed=0):
     # this is for spreading landmarks out: keep picking the node farthest from the ones we have
     authorized = sorted(n for n in graph.nodes if can_access(graph, n, user_clearance))
@@ -130,8 +135,10 @@ def compute_landmark_distances(graph, landmarks, user_clearance):
 
 def make_landmark_heuristic(landmark_distances, goal):
     # h(n) = biggest |d(L, goal) - d(L, n)| over all landmarks L
-    # never overestimates because of the triangle inequality, as long as the
-    # distances come from the same graph the user is searching
+    # admissible: triangle inequality gives |d(L, goal) - d(L, n)| <= d(n, goal), as long as the
+    # distances come from the same filtered graph the user searches and every edge costs at least 1
+    # consistent: neighbors n, n' are in the same component so they use the same landmarks, and
+    # |d(L, n) - d(L, n')| <= 1 <= cost(n, n'), so h(n) <= cost(n, n') + h(n')
     def heuristic(node):
         best = 0
         for distances in landmark_distances.values():
@@ -145,6 +152,9 @@ def make_landmark_heuristic(landmark_distances, goal):
 
 
 # RRT: http://msl.cs.illinois.edu/~lavalle/papers/Lav98c.pdf
+# the step is always a node outside the tree (everything the BFS passed first was outside it),
+# so each extension adds exactly one new node with one parent and the tree can't get a cycle.
+# time O(V + E) per iteration for the BFS; memory O(V) for the tree plus the BFS's temporary dict.
 # here it's adapted to a graph: distance = hops, and steering = moving one edge
 def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     # BFS out from the sample one level at a time. the first tree node we hit is
@@ -179,6 +189,12 @@ def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     return None, None, nodes_visited
 
 
+# not optimal: it returns the first path the random tree hits, which can be a detour.
+# not complete with a fixed budget: it can run out of iterations even when a path exists.
+# but if the goal is reachable, every iteration has a chance of at least goal_sample_rate + (1 - rate)/V
+# of growing the tree, and it needs at most V growth steps, so P(success) -> 1 as max_iterations grows.
+# with goal_sample_rate = 1.0 every step moves one hop closer to the goal along a shortest path,
+# so it finds an optimal path in exactly d(start, goal) iterations (if the goal is reachable).
 def rrt(graph, start, goal, user_clearance, max_iterations=1000,
         goal_sample_rate=0.1, random_seed=None):
     start_time = time.perf_counter()
