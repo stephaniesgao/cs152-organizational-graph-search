@@ -3,6 +3,7 @@
 # run with: python main.py   (or python main.py 100 / 150 / 200 for the bigger companies)
 
 import sys
+import textwrap
 
 from access import CLEARANCE_NAMES, can_access
 from candidates import MAX_HOPS, discover_documents, task_documents
@@ -59,8 +60,9 @@ def choose_task(data):
     choice = ask_number("Task: ", 1, len(tasks) + 1)
     if choice <= len(tasks):
         task = tasks[choice - 1]
-        print("  " + task["description"])
-        print("  Needs:", topic_names(data, task["requirements"]))
+        print(textwrap.fill(task["description"], 100, initial_indent="  ", subsequent_indent="  "))
+        print(textwrap.fill("Needs: " + topic_names(data, task["requirements"]), 100,
+                            initial_indent="  ", subsequent_indent="         "))
         return TASK_TITLES.get(task["id"], task["id"]), task["start"], task["requirements"]
 
     topics = data["topics"]
@@ -164,7 +166,8 @@ def print_result(graph, data, title, settings, problem, result, discovered, star
         if result["unreachable"]:
             print("Nothing you can reach covers:", topic_names(data, result["unreachable"]))
     if result["documents"]:
-        line = "%d document(s), %d tokens" % (len(result["documents"]), result["cost"])
+        count = len(result["documents"])
+        line = "%d document%s, %d tokens" % (count, "" if count == 1 else "s", result["cost"])
         if problem["budget"] != float("inf"):
             line += " (%d left of the %d-token budget)" % (problem["budget"] - result["cost"], problem["budget"])
         print(line)
@@ -174,18 +177,22 @@ def print_result(graph, data, title, settings, problem, result, discovered, star
         print("\n  " + name_of(graph, doc_id))
         print("    %s, %d tokens, %s" % (doc_id, tokens, CLEARANCE_NAMES[graph.nodes[doc_id]["clearance"]]))
         print("    Covers:", topic_names(data, covers))
-        print("    Found because", describe_route(graph, discovered[doc_id]))
+        print(textwrap.fill("Found because " + describe_route(graph, discovered[doc_id]), 100,
+                            initial_indent="    ", subsequent_indent="      "))
 
     # the search in plain words
     algorithm = "Beam search"
     if "beam_sizes" not in result:
         algorithm = "A*"
     print("\nHow the search went:")
-    print("  The system discovered %d documents within %d steps of %s, and %d of them were eligible"
-          % (len(discovered), MAX_HOPS, name_of(graph, start), len(problem["documents"])))
-    print("  (not outdated or superseded, and covering something the task needs).")
-    sentence = "  %s expanded %d states" % (algorithm, result["expanded"])
-    if status in ["complete", "reachable_part_only"]:
+    text = ("The system discovered %d documents within %d steps of %s, and %d of them were eligible"
+            " (not outdated or superseded, and covering something the task needs)."
+            % (len(discovered), MAX_HOPS, name_of(graph, start), len(problem["documents"])))
+    print(textwrap.fill(text, 100, initial_indent="  ", subsequent_indent="  "))
+    sentence = "%s expanded %d states" % (algorithm, result["expanded"])
+    if not problem["documents"]:
+        sentence = "With no eligible documents there was nothing to search."
+    elif status in ["complete", "reachable_part_only"]:
         if algorithm == "A*":
             sentence += " and found the cheapest possible package from the eligible documents."
         else:
@@ -194,7 +201,7 @@ def print_result(graph, data, title, settings, problem, result, discovered, star
         sentence += " and ruled out every package: none fits the budget."
     else:
         sentence += ". It throws options away, so a package might still exist: try a wider beam or A*."
-    print(sentence)
+    print(textwrap.fill(sentence, 100, initial_indent="  ", subsequent_indent="  "))
 
 
 def print_details(result):
@@ -248,6 +255,7 @@ def compare_clearances(graph, data):
     print(title + ", from " + name_of(graph, start) + ", at every clearance level")
     print(LINE)
     print("%-14s %8s   %-20s %s" % ("Clearance", "Eligible", "A* tokens", "Beam (width %d) tokens" % width))
+    any_incomplete = False
     for clearance in [1, 2, 3, 4]:
         label = "%d %s" % (clearance, CLEARANCE_NAMES[clearance])
         if not can_access(graph, start, clearance):
@@ -260,10 +268,12 @@ def compare_clearances(graph, data):
             text = str(result["cost"])
             if not result["found"]:
                 text += " (incomplete)"
+                any_incomplete = True
             row.append(text)
         print("%-14s %8d   %-20s %s" % (label, len(problem["documents"]), row[0], row[1]))
-    print("\n'incomplete' = nothing reachable at that level covers every requirement;")
-    print("the cost is for the requirements that can be covered.")
+    if any_incomplete:
+        print("\n'incomplete' = nothing reachable at that level covers every requirement;")
+        print("the cost is for the requirements that can be covered.")
 
 
 def main():
