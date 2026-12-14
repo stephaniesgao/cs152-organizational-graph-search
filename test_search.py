@@ -848,3 +848,46 @@ def test_experiment_summary_denominators_and_edge_cases():
     assert empty["rrt_success_rate_reachable"] == ""
     assert empty["mean_optimal_length_reachable"] == ""
     assert experiments.number("") != experiments.number("")  # NaN, which plots skip
+
+
+def test_timing_helpers_restore_garbage_collection(monkeypatch):
+    import gc
+    import experiments
+    graph = make_graph({"a": 0, "b": 0}, [("a", "b")])
+
+    def run_all():
+        experiments.timed_astar(graph, "a", "b", 0, None)
+        experiments.timed_rrt(graph, "a", "b", 0, 2, random_seed=0)
+        experiments.landmark_preprocessing(graph, 0)
+
+    def crash(*args, **kwargs):
+        raise RuntimeError("boom")
+
+    was_on = gc.isenabled()
+    try:
+        # if gc was off before, the helpers must leave it off
+        gc.disable()
+        run_all()
+        assert not gc.isenabled()
+        # if gc was on before, it must be on again afterwards
+        gc.enable()
+        run_all()
+        assert gc.isenabled()
+        # and it must come back on even when the timed code crashes
+        monkeypatch.setattr(experiments, "astar", crash)
+        monkeypatch.setattr(experiments, "rrt", crash)
+        monkeypatch.setattr(experiments, "choose_landmarks", crash)
+        with pytest.raises(RuntimeError):
+            experiments.timed_astar(graph, "a", "b", 0, None)
+        assert gc.isenabled()
+        with pytest.raises(RuntimeError):
+            experiments.timed_rrt(graph, "a", "b", 0, 2, random_seed=0)
+        assert gc.isenabled()
+        with pytest.raises(RuntimeError):
+            experiments.landmark_preprocessing(graph, 0)
+        assert gc.isenabled()
+    finally:
+        if was_on:
+            gc.enable()
+        else:
+            gc.disable()

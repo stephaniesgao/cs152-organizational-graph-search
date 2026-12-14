@@ -67,15 +67,27 @@ python experiments.py --quick
 
 ## Algorithm notes
 
-- **A\*** is complete (finite graph, positive costs) and optimal when h never overestimates. h = 0 makes it uniform-cost search. Time O((V + E) log V); memory O(V) for the frontier, g-scores and parents.
-- **Landmark heuristic** h(n) = max over landmarks L of |d(L, goal) - d(L, n)|, with hop distances computed on the user's filtered graph. It is admissible and consistent by the triangle inequality, as long as every edge costs at least 1. Preprocessing is one BFS per landmark: O(k(V + E)) time, O(kV) memory. Experiments time it separately.
+These describe this implementation. V and E are the nodes and edges the user is allowed to use, k is the number of landmarks (4), and d is the largest node degree.
+
+- **A\*** is complete: the graph is finite and costs are positive. A closed node is never reopened, so A\* is optimal when h is **consistent** (admissible alone isn't enough here). h = 0, which is uniform-cost search, and the landmark h are both consistent.
+  - Time: each node is expanded at most once, so there are about 2E heap pushes. Old copies stay in the heap and are skipped. Each push is O(log V), and neighbour lists are sorted, giving O((V + E) log V + E·(cost of h)). h costs O(1) for h = 0 and O(k) for landmarks.
+  - Memory: g-scores, parents and the closed set are O(V). The heap can hold old copies, so O(V + E) in the worst case.
+- **Landmark heuristic:** h(n) = max over landmarks L of |d(L, goal) - d(L, n)|, with hop distances measured on the user's filtered graph.
+  - It is admissible and consistent by the triangle inequality, as long as every edge costs at least 1.
+  - Preprocessing is about 2k BFS runs, roughly O(k(V + E log d)) time, with O(kV) memory for the distance tables. This is separate from the search, and the experiments time it separately.
 - **Graph-adapted RRT** runs this loop each iteration:
   1. Sample a random accessible node, or the goal with probability `goal_sample_rate`.
   2. BFS from the sample until it hits the tree. The first tree node reached is the hop-nearest one.
   3. Add that node's BFS predecessor: one real edge closer to the sample.
 
-  Each step adds exactly one new node, so the tree never has cycles. A tree node is picked in proportion to how many nodes are closest to it (a graph version of RRT's Voronoi bias), not in queue order like BFS/DFS.
-- **RRT guarantees:** RRT is not optimal; it returns the first path it finds. With a fixed `max_iterations` it can fail even when a path exists. If the goal is reachable, the chance of success goes to 1 as the budget grows, because every node can be sampled. It costs O(V + E) per iteration for the nearest-node BFS, and O(V) memory. With `goal_sample_rate = 1.0` it walks a shortest path and finds an optimal path in exactly d(start, goal) iterations.
+  Each step adds exactly one new node, so the tree never has cycles. A tree node grows roughly in proportion to how many nodes are closest to it (ties are split at random), which is a graph version of RRT's Voronoi bias. That differs from BFS/DFS, which grow in queue order.
+  - Time: O(V log V) once to sort the allowed nodes, then O(V + E log d) per iteration for the BFS.
+  - Memory: O(V) for the tree, plus O(V) temporary for each BFS.
+- **What RRT guarantees:**
+  - **Not optimal:** it keeps the first path its tree hits and never rewires.
+  - **Can fail on a fixed budget:** with a fixed `max_iterations` it can fail even when a path exists.
+  - **Probabilistically complete:** this holds on our finite graph when the goal is reachable. While the goal isn't in the tree, sampling it always adds a node. That happens with probability p = rate + (1 - rate)/A each iteration, where A is the number of accessible nodes, so p > 0 even at rate 0. At most A - 1 additions are ever needed, so the chance of still failing goes to 0 as the budget grows. This says nothing about path length.
+  - **`goal_sample_rate = 1.0` is a special case:** only the goal is sampled, so every step moves one hop closer to it along a shortest path. It finds an optimal path in exactly d(start, goal) iterations, and never grows at all if the goal is unreachable.
 - **What the experiments show:** a 100% success rate over 30 seeds is evidence, not proof, that RRT always succeeds.
 
 ## Outputs
@@ -90,7 +102,11 @@ python experiments.py --quick
   - `_reachable` means the value only covers queries with a path.
   - `_successes` means it only covers successful RRT runs.
   - RRT medians include failed runs.
-  - `..._plus_preprocessing_s` charges the whole landmark setup to a single query.
+  - Timing columns (all in seconds, all from the same graphs and queries):
+    - `astar_*_runtime_s`: search only.
+    - `landmark_median_preprocessing_s`: building the landmark tables once for a graph and clearance level.
+    - `..._plus_preprocessing_s`: building the tables and then answering one query. It is not spread over many queries; when the tables are reused, each extra query costs only the search-only time.
+    - `rrt_*_runtime_s`: the whole RRT call, including its setup and every nearest-node BFS.
 - **`results/figures/*.png`:** the figures, which state their units and which queries they include.
 
 ## References

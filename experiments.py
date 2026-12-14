@@ -93,11 +93,16 @@ def timed_astar(g, start, goal, clearance, heuristic):
     # one run is too fast to time well, so run it a bunch and take the median.
     # garbage collection is paused so it can't randomly land inside one timing
     runtimes = []
+    gc_was_on = gc.isenabled()
     gc.disable()
-    for _ in range(TIMING_REPEATS):
-        result = astar(g, start, goal, clearance, heuristic=heuristic)
-        runtimes.append(result["runtime"])
-    gc.enable()
+    try:
+        for _ in range(TIMING_REPEATS):
+            result = astar(g, start, goal, clearance, heuristic=heuristic)
+            runtimes.append(result["runtime"])
+    finally:
+        # put garbage collection back how it was, even if something crashed
+        if gc_was_on:
+            gc.enable()
     return result, statistics.median(runtimes)
 
 
@@ -106,27 +111,35 @@ def timed_rrt(g, start, goal, clearance, repeats, **settings):
     # measures the time more reliably (and double-checks it really is the same run)
     runtimes = []
     first = None
+    gc_was_on = gc.isenabled()
     gc.disable()
-    for _ in range(repeats):
-        result = rrt(g, start, goal, clearance, **settings)
-        runtimes.append(result["runtime"])
-        if first is None:
-            first = result
-        assert result["path"] == first["path"] and result["iterations"] == first["iterations"]
-    gc.enable()
+    try:
+        for _ in range(repeats):
+            result = rrt(g, start, goal, clearance, **settings)
+            runtimes.append(result["runtime"])
+            if first is None:
+                first = result
+            assert result["path"] == first["path"] and result["iterations"] == first["iterations"]
+    finally:
+        if gc_was_on:
+            gc.enable()
     return first, statistics.median(runtimes)
 
 
 def landmark_preprocessing(g, clearance):
     # landmark setup, timed separately from the searches
     runtimes = []
+    gc_was_on = gc.isenabled()
     gc.disable()
-    for _ in range(5):
-        t0 = time.perf_counter()
-        landmarks = choose_landmarks(g, NUM_LANDMARKS, clearance, seed=0)
-        distances = compute_landmark_distances(g, landmarks, clearance)
-        runtimes.append(time.perf_counter() - t0)
-    gc.enable()
+    try:
+        for _ in range(5):
+            t0 = time.perf_counter()
+            landmarks = choose_landmarks(g, NUM_LANDMARKS, clearance, seed=0)
+            distances = compute_landmark_distances(g, landmarks, clearance)
+            runtimes.append(time.perf_counter() - t0)
+    finally:
+        if gc_was_on:
+            gc.enable()
     return distances, statistics.median(runtimes)
 
 

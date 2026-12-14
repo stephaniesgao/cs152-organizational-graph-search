@@ -22,8 +22,14 @@ def reconstruct_path(parents, goal):
 # A*: https://doi.org/10.1109/TSSC.1968.300136
 # admissible/consistent heuristics: https://aima.cs.berkeley.edu/ (ch. 3)
 # complete: the graph is finite and costs are positive, so it always ends, and it finds a path if one exists.
-# optimal: if h never overestimates (h = 0 and the landmark h both qualify).
-# time O((V + E) log V) with a consistent h, since each node is expanded once; memory O(V) for frontier, g, parents.
+# optimal: this version never reopens a closed node, so h has to be consistent, not just admissible.
+#   h = 0 and the landmark h are both consistent.
+# time (this implementation): the closed set means each node is expanded at most once, so each edge is
+#   looked at at most twice. that's at most about 2E heap pushes (old copies stay in the heap and are
+#   skipped when popped), each O(log V), plus sorting each node's neighbors and one h call per push:
+#   O((V + E) log V + E * cost of h), where h costs O(1) for h = 0 and O(k) for k landmarks.
+# memory: g_score, parents and closed are O(V); the heap can hold old copies, so O(V + E) worst case.
+#   the landmark tables are built beforehand and counted separately.
 # nodes_expanded doesn't count the goal itself (we stop when it's popped).
 def astar(graph, start, goal, user_clearance, heuristic=None):
     start_time = time.perf_counter()
@@ -99,7 +105,9 @@ def bfs_distances(graph, source, user_clearance):
 
 
 # landmark heuristic: https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory/
-# preprocessing is k BFS runs: O(k (V + E)) time and O(k V) memory for k landmarks
+# preprocessing: about 2k BFS runs (k - 1 while picking landmarks, k for the tables). each BFS is
+#   O(V + E log d) because neighbor lists get sorted (d = biggest degree), and picking also scans the
+#   nodes each round (O(k^2 V)), so roughly O(k (V + E log d)) time. the tables take O(k V) memory. we use k = 4.
 def choose_landmarks(graph, num_landmarks, user_clearance, seed=0):
     # this is for spreading landmarks out: keep picking the node farthest from the ones we have
     authorized = sorted(n for n in graph.nodes if can_access(graph, n, user_clearance))
@@ -154,7 +162,9 @@ def make_landmark_heuristic(landmark_distances, goal):
 # RRT: http://msl.cs.illinois.edu/~lavalle/papers/Lav98c.pdf
 # the step is always a node outside the tree (everything the BFS passed first was outside it),
 # so each extension adds exactly one new node with one parent and the tree can't get a cycle.
-# time O(V + E) per iteration for the BFS; memory O(V) for the tree plus the BFS's temporary dict.
+# time: sorting the allowed nodes once is O(V log V), then each iteration's BFS is O(V + E log d) in the
+#   worst case, so O(V log V + I (V + E log d)) for I iterations.
+# memory: O(V) for the tree, plus O(V) for the BFS's temporary came_from dict.
 # here it's adapted to a graph: distance = hops, and steering = moving one edge
 def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     # BFS out from the sample one level at a time. the first tree node we hit is
@@ -189,12 +199,20 @@ def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     return None, None, nodes_visited
 
 
-# not optimal: it returns the first path the random tree hits, which can be a detour.
+# not optimal: it keeps the first path the tree hits and never rewires, so it can be a detour.
 # not complete with a fixed budget: it can run out of iterations even when a path exists.
-# but if the goal is reachable, every iteration has a chance of at least goal_sample_rate + (1 - rate)/V
-# of growing the tree, and it needs at most V growth steps, so P(success) -> 1 as max_iterations grows.
-# with goal_sample_rate = 1.0 every step moves one hop closer to the goal along a shortest path,
-# so it finds an optimal path in exactly d(start, goal) iterations (if the goal is reachable).
+# probabilistically complete (finite graph, goal reachable from start), with A = number of allowed nodes:
+#   - while the goal isn't in the tree, sampling the goal always adds one new node (the BFS from the
+#     goal reaches the tree, and the step is outside it).
+#   - the goal gets sampled with chance p = rate + (1 - rate) / A every iteration, whatever happened
+#     before. p > 0 for any rate, and when rate < 1 every allowed node has chance (1 - rate) / A.
+#   - the tree only grows inside the start's piece of the graph, so after at most A - 1 additions
+#     the goal must be in it.
+#   so P(not found after N iterations) <= P(fewer than A - 1 successes in N tries at chance p),
+#   which goes to 0 as N grows. this is only about finding *a* path, not a short one.
+# goal_sample_rate = 1.0 is a special case: only the goal is sampled, so every step moves one hop
+#   closer to it along a shortest path and it finds an optimal path in exactly d(start, goal)
+#   iterations. if the goal is unreachable the tree never grows at all.
 def rrt(graph, start, goal, user_clearance, max_iterations=1000,
         goal_sample_rate=0.1, random_seed=None):
     start_time = time.perf_counter()
