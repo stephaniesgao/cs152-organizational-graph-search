@@ -4,8 +4,6 @@
 
 **Working title:** A* vs. Beam Search for Cost-Constrained Organizational Knowledge Acquisition
 
-**Application prototype:** Latent
-
 **Research question:** How do A* and Beam Search compare when selecting a low-token-cost collection of documents that satisfies a task's information requirements, after candidate documents have been discovered through an access-controlled organizational knowledge graph?
 
 The project investigates two related but distinct problems:
