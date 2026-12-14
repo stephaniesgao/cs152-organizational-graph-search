@@ -80,7 +80,8 @@ def print_result(graph, name, problem, result, discovered):
         print("Task complete:", len(result["documents"]), "document(s),", result["cost"], "tokens")
     elif status == "reachable_part_only":
         print("Task NOT complete: no eligible document you can reach covers", ", ".join(sorted(result["unreachable"])))
-        print("Package covering the reachable requirements:", len(result["documents"]), "document(s),", result["cost"], "tokens")
+        print("Package covering the reachable requirements:", len(result["documents"]), "document(s),",
+              result["cost"], "tokens")
     elif status == "nothing_fits_budget":
         print("No package covering the reachable requirements fits the token budget",
               "(A* only cuts states that can't fit, so none exists).")

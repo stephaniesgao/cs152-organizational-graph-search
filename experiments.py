@@ -282,7 +282,8 @@ def main():
     summary = summarize(rows, ["clearance"])
     save_csv("exp_c_clearance_benchmark_summary", summary)
     plot(summary, "clearance", clearance_panels, "user clearance",
-         "C. Clearance, the 8 benchmark tasks (%d-document base company, 2 hops)" % size["base"], "c_clearance_benchmark.png")
+         "C. Clearance, the 8 benchmark tasks (%d-document base company, 2 hops)" % size["base"],
+         "c_clearance_benchmark.png")
     rows = []
     for start, reqs in random_tasks(graphs["150"], TASKS, 4, seed=3):
         for clearance in [1, 2, 3, 4]:

@@ -49,7 +49,7 @@ def check_package(problem, result):
     # a package has to be complete, within budget, and every document has to add something new
     covered = frozenset()
     for doc_id in result["documents"]:
-        tokens, covers = problem["documents"][doc_id]
+        covers = problem["documents"][doc_id][1]
         assert not covers <= covered, doc_id + " didn't add anything new"
         covered = covered | covers
     assert covered == problem["requirements"]
@@ -204,7 +204,9 @@ def test_beam_width_has_to_be_positive():
 def test_no_requirements():
     problem = make_problem({"a": (100, ["x"])}, [])
     for result in [astar(problem), beam_search(problem, 1)]:
-        assert result["found"] and result["documents"] == [] and result["cost"] == 0
+        assert result["found"]
+        assert result["documents"] == []
+        assert result["cost"] == 0
 
 
 def test_impossible_task_still_covers_what_it_can():
@@ -219,7 +221,8 @@ def test_impossible_task_still_covers_what_it_can():
 def test_no_documents():
     problem = make_problem({}, ["x"])
     for result in [astar(problem), beam_search(problem, 1)]:
-        assert not result["found"] and result["documents"] == []
+        assert not result["found"]
+        assert result["documents"] == []
 
 
 def test_zero_cost_documents_not_allowed():
@@ -261,10 +264,12 @@ def test_status_tells_the_outcomes_apart():
     # budget 10: a package exists (W + R) but width 1 throws it away
     beam_result = beam_search(make_problem(documents, ["a", "b", "c"], budget=10), 1)
     assert beam_result["status"] == "beam_found_nothing"
-    assert beam_result["documents"] == [] and not beam_result["found"]
+    assert beam_result["documents"] == []
+    assert not beam_result["found"]
     # unreachable requirement and a budget at the same time: both are reported
     both = astar(make_problem(documents, ["a", "b", "c", "z"], budget=8))
-    assert both["status"] == "nothing_fits_budget" and both["unreachable"] == frozenset({"z"})
+    assert both["status"] == "nothing_fits_budget"
+    assert both["unreachable"] == frozenset({"z"})
 
 
 def test_beam_rejects_bad_width_and_heuristic():
@@ -305,7 +310,8 @@ def test_discovery_routes_are_real_and_allowed():
         for clearance in [1, 2, 3, 4]:
             for hops in [1, 2, 3]:
                 for doc_id, route in discover_documents(graph, task["start"], clearance, hops).items():
-                    assert route[0] == task["start"] and route[-1] == doc_id
+                    assert route[0] == task["start"]
+                    assert route[-1] == doc_id
                     assert len(route) - 1 <= hops
                     for node in route:
                         assert can_access(graph, node, clearance)

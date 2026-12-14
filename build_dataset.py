@@ -242,7 +242,7 @@ def minimal_covers(documents, requirements, chosen=None, covered=frozenset()):
         chosen = []
     if requirements <= covered:
         return [frozenset(chosen)]
-    need = sorted(requirements - covered)[0]
+    need = min(requirements - covered)  # first missing requirement, alphabetically
     result = []
     for doc_id in sorted(documents):
         if need in documents[doc_id] and doc_id not in chosen and still_needed(documents, chosen + [doc_id]):
@@ -283,7 +283,9 @@ def task_answer_key(graph, task, clearance):
     dominated = []
     for doc_id in covers:
         for other in covers:
-            if other != doc_id and covers[other] >= covers[doc_id] and (tokens[other], other) < (tokens[doc_id], doc_id):
+            covers_as_much = covers[other] >= covers[doc_id]
+            cheaper = (tokens[other], other) < (tokens[doc_id], doc_id)
+            if other != doc_id and covers_as_much and cheaper:
                 dominated.append(doc_id)
                 break
 
@@ -323,7 +325,8 @@ def answer_key(data):
 
 # (list, field, what it has to point to). None means anything that exists
 REFERENCES = [
-    ("employees", "department", "department"), ("employees", "projects", "project"), ("employees", "expertise", "topic"),
+    ("employees", "department", "department"), ("employees", "projects", "project"),
+    ("employees", "expertise", "topic"),
     ("projects", "owner", "department"), ("projects", "participants", "department"),
     ("projects", "depends_on", "project"), ("projects", "related", "project"),
     ("decisions", "projects", "project"), ("decisions", "responsible", "employee"),
@@ -415,8 +418,9 @@ def describe(data):
     org = graph.subgraph([n for n in graph if graph.nodes[n]["type"] != "topic"]).to_undirected()
     parts = nx.number_connected_components(org)
     tokens = sorted(doc["tokens"] for doc in data["documents"])
+    relationships = len(data["relationships"])
     lines = ["  %d nodes, %d relationships (%d organizational, %d topic links)"
-             % (graph.number_of_nodes(), len(data["relationships"]), len(data["relationships"]) - topic_links, topic_links)]
+             % (graph.number_of_nodes(), relationships, relationships - topic_links, topic_links)]
     for list_name in ENTITY_LISTS:
         lines.append("  %s: %d" % (list_name, len(data[list_name])))
     lines.append("  relationships by type: " + ", ".join("%s %d" % (k, counts[k]) for k in sorted(counts)))
@@ -427,7 +431,11 @@ def describe(data):
         lines.append("  without topics the company is in %d pieces" % parts)
     lines.append("  tokens per document: min %d, median %d, max %d" % (tokens[0], tokens[len(tokens) // 2], tokens[-1]))
     for level in [1, 2, 3, 4]:
-        lines.append("  documents at clearance %d: %d" % (level, sum(1 for d in data["documents"] if d["clearance"] == level)))
+        count = 0
+        for doc in data["documents"]:
+            if doc["clearance"] == level:
+                count += 1
+        lines.append("  documents at clearance %d: %d" % (level, count))
     return lines
 
 
