@@ -42,11 +42,11 @@ def choose_task(data):
 
 def choose_start(graph, start):
     if start is not None:
-        text = input("Start from " + start + " (" + graph.nodes[start]["label"] + ")? Enter for yes, or type another id: ")
+        text = input("Start from " + start + " (" + graph.nodes[start]["label"] + ")? (y, or type another id): ")
     else:
         text = input("Starting point id (e.g. PRJ-01, EMP-18, DEP-INFRA): ")
     text = text.strip().upper()
-    if text == "" and start is not None:
+    if text in ["", "Y", "YES"] and start is not None:
         return start
     while text not in graph or graph.nodes[text]["type"] == "topic":
         text = input("That id doesn't exist, try again: ").strip().upper()
@@ -56,7 +56,7 @@ def choose_start(graph, start):
 def print_result(graph, name, problem, result, discovered):
     print("\n==", name, "==")
     if result["found"]:
-        print("Found a package:", len(result["documents"]), "documents,", result["cost"], "tokens")
+        print("Found a package:", len(result["documents"]), "document(s),", result["cost"], "tokens")
     elif problem["impossible"]:
         print("Can't cover everything: nothing you can reach covers", ", ".join(sorted(problem["impossible"])))
         print("(a higher clearance or a different starting point might help)")
