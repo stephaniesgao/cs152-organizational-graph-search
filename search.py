@@ -168,10 +168,13 @@ def beam_search(problem, width, heuristic_kind="max"):
         raise ValueError("beam width has to be a whole number >= 1")
     heuristic(problem, frozenset(), heuristic_kind)  # rejects an unknown heuristic_kind straight away, like A* does
     start_time = time.perf_counter()
+    # nothing to cover: the start state is already the goal, so return without expanding it (like A*)
+    if not problem["reachable_goal"]:
+        result = make_result(problem, "beam", [], 0, 0, 1, start_time)
+        result["beam_sizes"] = []
+        return result
     beam = [(0, frozenset(), [])]  # (g, covered, documents)
     best_solution = None  # cheapest complete package so far, as (g, documents)
-    if not problem["reachable_goal"]:
-        best_solution = (0, [])
     expanded = 0
     generated = 0
     peak_frontier_size = 1

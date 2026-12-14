@@ -280,9 +280,7 @@ def test_beam_rejects_bad_width_and_heuristic():
         beam_search(empty, 3, "sum")
 
 
-# beam search should handle an empty goal like A* does: return straight away without expanding
-# anything. this fails right now, see the review notes for how to fix beam_search
-@pytest.mark.xfail(reason="beam_search expands the start state even when there's nothing to cover", strict=True)
+# beam search should handle an empty goal like A* does: return straight away without expanding anything
 def test_empty_goal_needs_no_expansion():
     problem = make_problem({"a": (100, ["x"])}, [])
     assert astar(problem)["expanded"] == 0
