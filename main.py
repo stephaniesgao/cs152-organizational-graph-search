@@ -1,4 +1,4 @@
-# Latent: command line demo. pick a task, a starting point, your clearance and an algorithm,
+# Organizational knowledge acquisition: command line demo. pick a task, a starting point, your clearance and an algorithm,
 # and it finds the cheapest set of documents covering what the task needs.
 # run with: python main.py   (or python main.py 150 for the bigger company)
 
@@ -144,7 +144,7 @@ def main():
         name = sys.argv[1]
     data = load_dataset("data/company_" + name + ".json")
     graph = load_graph("data/company_" + name + ".json")
-    print("Latent - finding context in the", data["company"]["name"], "knowledge base")
+    print("Finding context in the", data["company"]["name"], "knowledge base")
     while True:
         run_once(graph, data)
         if input("\nAnother search? (y/n): ").strip().lower() != "y":
