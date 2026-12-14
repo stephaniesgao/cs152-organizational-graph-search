@@ -1,5 +1,5 @@
 # command line demo: pick your clearance, a task, a starting point and an algorithm,
-# and it finds the cheapest set of documents covering what the task needs.
+# and it finds a set of documents covering what the task needs (A* finds the cheapest one).
 # run with: python main.py   (or python main.py 100 / 150 / 200 for the bigger companies)
 
 import sys
@@ -80,9 +80,10 @@ def print_result(graph, name, problem, result, discovered):
         print("Task complete:", len(result["documents"]), "document(s),", result["cost"], "tokens")
     elif status == "reachable_part_only":
         print("Task NOT complete: no eligible document you can reach covers", ", ".join(sorted(result["unreachable"])))
-        print("Cheapest package for the rest:", len(result["documents"]), "document(s),", result["cost"], "tokens")
+        print("Package covering the reachable requirements:", len(result["documents"]), "document(s),", result["cost"], "tokens")
     elif status == "nothing_fits_budget":
-        print("No package covering the reachable requirements fits the token budget (A* checked every option).")
+        print("No package covering the reachable requirements fits the token budget",
+              "(A* only cuts states that can't fit, so none exists).")
     else:
         print("Beam search found no package within the budget. That doesn't mean none exists:",
               "it may have thrown it away. Try a wider beam or A*.")

@@ -52,8 +52,8 @@ requirements, not graph nodes.
 - **Budget:** the search always tries to cover the whole reachable goal. It does not look for the best
   partial package that fits a budget (that would be a different problem, maximum coverage). If no
   complete package fits, it returns an empty package.
-- **Result status:** `complete`, `reachable_part_only`, `nothing_fits_budget` (A\* checked every option)
-  or `beam_found_nothing` (beam search may have thrown a valid package away, so this does not prove
+- **Result status:** `complete`, `reachable_part_only`, `nothing_fits_budget` (A\* only prunes states
+  that can't fit, so no package fits) or `beam_found_nothing` (beam search may have thrown a valid package away, so this does not prove
   none exists). The requirements no document covers are also listed in `unreachable`, since that can
   happen together with a budget failure.
 - **Clearance:** 1 General, 2 Internal, 3 Confidential, 4 Restricted. A user sees an entity if their
@@ -104,7 +104,6 @@ This is weighted set cover, which is NP-hard (Karp, 1972). With R requirements t
   - Beam search runs at most R levels, since every step covers at least one new requirement. Each level
     expands at most k states, so at most k·R expansions and k·R·C successors. Per level it also holds the
     next-level dictionary (up to k·C states) and sorts it.
-- **Runtime** in the experiments is only the search itself. Discovery and building the problem are not included.
 
 ## Data
 
@@ -153,7 +152,7 @@ demonstration for the project, not something a real user could do.
 
 It shows the chosen documents, what each covers, the relationship route that found it, the total
 tokens, which requirements are covered or missing, and the search statistics. Use `python main.py 150`
-for the bigger company.
+(152 documents) or `python main.py 200` (203 documents) for the bigger companies.
 
 Tests:
 
@@ -222,19 +221,13 @@ What the summary columns are out of:
 
 ## Interpretation and limitations
 
-- The task topics are predefined metadata, not inferred from free text; the costs are synthetic token
-  estimates of context use, not retrieval latency.
-- Discovery uses a directed NetworkX graph but follows edges in either direction, excluding topic nodes.
-  The default depth is two hops; some experiments use three. A\* is optimal only over the resulting
-  eligible candidates, not necessarily over all documents in the company.
-- Search timings exclude graph discovery and problem construction. Peak frontier counts are not total
-  memory use; the beam-search metric includes the temporary deduplicated next level.
-- Authorization is a simulated clearance model, not a production security boundary. The CLI asks for
-  clearance before showing starting points, but the user chooses their own clearance.
-- The dataset is synthetic; coverage and relevance are defined by the annotated topics. Results do not
-  establish real-world answer quality.
-- Beam search can return more expensive packages, and can fail under a tight budget.
-- Under a budget, the search returns nothing rather than the best partial package.
+- Synthetic data: topics are predefined metadata and token counts are estimates of context use, not
+  retrieval latency. Results say nothing about real-world answer quality.
+- A\* is optimal only among the candidates discovery finds (start entity, clearance, hop limit).
+- Authorization is a simulated clearance model, not a security boundary; the user picks their own clearance.
+- Search timings leave out discovery and problem construction, and peak frontier size is not total memory.
+- Beam search can return more expensive packages and can fail under a tight budget; under a budget,
+  both searches return nothing rather than the best partial package.
 - Some experiment groups are small (for example only 11–14 of the 40 tasks in A are feasible).
 
 ## Files

@@ -1,193 +1,193 @@
 task,start,start_accessible,clearance,hops,num_requirements,requirements,eligible_documents,unreachable_requirements,feasible,optimal_cost,budget,algorithm,status,found,cost,cost_ratio,covered,expanded,generated,peak_frontier_size,runtime_s
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,A* (h=0),reachable_part_only,False,3500,,3,3,6,4,8.541999999778227e-06
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,A*,reachable_part_only,False,3500,,3,3,6,4,1.0500000000135401e-05
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=1,reachable_part_only,False,3500,,3,2,5,2,1.0999999998873022e-05
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=3,reachable_part_only,False,3500,,3,3,6,2,1.1917000000138955e-05
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=5,reachable_part_only,False,3500,,3,3,6,2,1.1749999998755811e-05
-TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=10,reachable_part_only,False,3500,,3,3,6,2,1.1916000000056215e-05
-TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,A* (h=0),complete,True,6100,1.0,4,15,121,20,9.658299999948383e-05
-TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,A*,complete,True,6100,1.0,4,13,109,20,9.958300000079134e-05
-TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=1,complete,True,6200,1.0163934426229508,4,3,31,7,5.383399999914218e-05
-TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=3,complete,True,6200,1.0163934426229508,4,7,65,8,9.529199999924742e-05
-TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=5,complete,True,6200,1.0163934426229508,4,11,99,9,0.0001386669999998702
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,A* (h=0),reachable_part_only,False,3500,,3,3,6,4,8.583999999700609e-06
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,A*,reachable_part_only,False,3500,,3,3,6,4,1.0624999999819806e-05
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=1,reachable_part_only,False,3500,,3,2,5,2,1.158300000092538e-05
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=3,reachable_part_only,False,3500,,3,3,6,2,1.2082999999663002e-05
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=5,reachable_part_only,False,3500,,3,3,6,2,1.1708000000609786e-05
+TASK-1,PRJ-01,True,1,2,4,launch_strategy customer_feedback pricing project_timeline,3,1,False,,,beam k=10,reachable_part_only,False,3500,,3,3,6,2,1.1791999998678193e-05
+TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,A* (h=0),complete,True,6100,1.0,4,15,121,20,9.904200000043772e-05
+TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,A*,complete,True,6100,1.0,4,13,109,20,9.924999999988415e-05
+TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=1,complete,True,6200,1.0163934426229508,4,3,31,7,5.458299999894223e-05
+TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=3,complete,True,6200,1.0163934426229508,4,7,65,8,9.76669999985802e-05
+TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=5,complete,True,6200,1.0163934426229508,4,11,99,9,0.00013812499999943384
 TASK-1,PRJ-01,True,2,2,4,launch_strategy customer_feedback pricing project_timeline,13,0,True,6100,,beam k=10,complete,True,6100,1.0,4,14,115,9,0.00015620900000001825
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,A* (h=0),complete,True,6100,1.0,4,15,149,27,0.00011854199999916659
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,A*,complete,True,6100,1.0,4,13,136,27,0.0001235830000005933
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=1,complete,True,6200,1.0163934426229508,4,3,39,8,6.449999999880163e-05
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=3,complete,True,6200,1.0163934426229508,4,7,82,10,0.0001188330000001514
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=5,complete,True,6200,1.0163934426229508,4,11,124,11,0.0001687090000004332
-TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=10,complete,True,6100,1.0,4,14,144,11,0.00018825000000077807
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,A* (h=0),complete,True,5000,1.0,4,15,165,31,0.000127416999999852
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,A*,complete,True,5000,1.0,4,13,151,31,0.00013299999999993872
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=1,complete,True,5700,1.14,4,4,49,8,7.970899999953929e-05
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=3,complete,True,5700,1.14,4,10,113,10,0.00015325000000032674
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=5,complete,True,5700,1.14,4,15,163,11,0.00021420799999916085
-TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=10,complete,True,5000,1.0,4,14,160,11,0.0002052910000003294
-TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,A* (h=0),reachable_part_only,False,4100,,2,2,3,2,4.584000000917854e-06
-TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,A*,reachable_part_only,False,4100,,2,1,2,2,4.332999999689946e-06
-TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=1,reachable_part_only,False,4100,,2,1,2,2,4.791000000281542e-06
-TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=3,reachable_part_only,False,4100,,2,1,2,2,4.374999999612328e-06
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,A* (h=0),complete,True,6100,1.0,4,15,149,27,0.00011749999999999261
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,A*,complete,True,6100,1.0,4,13,136,27,0.0001235419999989773
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=1,complete,True,6200,1.0163934426229508,4,3,39,8,6.608400000018833e-05
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=3,complete,True,6200,1.0163934426229508,4,7,82,10,0.0001197079999997186
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=5,complete,True,6200,1.0163934426229508,4,11,124,11,0.00016637499999916372
+TASK-1,PRJ-01,True,3,2,4,launch_strategy customer_feedback pricing project_timeline,16,0,True,6100,,beam k=10,complete,True,6100,1.0,4,14,144,11,0.00018912500000034527
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,A* (h=0),complete,True,5000,1.0,4,15,165,31,0.0001278750000004436
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,A*,complete,True,5000,1.0,4,13,151,31,0.00013262499999910915
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=1,complete,True,5700,1.14,4,4,49,8,8.120900000108122e-05
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=3,complete,True,5700,1.14,4,10,113,10,0.0001576659999997787
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=5,complete,True,5700,1.14,4,15,163,11,0.0002153749999997956
+TASK-1,PRJ-01,True,4,2,4,launch_strategy customer_feedback pricing project_timeline,18,0,True,5000,,beam k=10,complete,True,5000,1.0,4,14,160,11,0.00020629199999966374
+TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,A* (h=0),reachable_part_only,False,4100,,2,2,3,2,4.541999999219115e-06
+TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,A*,reachable_part_only,False,4100,,2,1,2,2,4.2919999998503044e-06
+TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=1,reachable_part_only,False,4100,,2,1,2,2,4.750000000441901e-06
+TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=3,reachable_part_only,False,4100,,2,1,2,2,4.457999999374351e-06
 TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=5,reachable_part_only,False,4100,,2,1,2,2,4.2499999999279225e-06
-TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=10,reachable_part_only,False,4100,,2,1,2,2,4.332999999689946e-06
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,53,10,4.579099999979519e-05
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,A*,complete,True,5100,1.0,4,9,42,10,4.5124999999757165e-05
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,14,6,3.295900000033214e-05
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,32,8,5.5875000001037733e-05
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,42,10,6.829199999991431e-05
-TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,45,10,7.141599999904713e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,69,14,5.683400000044969e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,A*,complete,True,5100,1.0,4,9,55,14,5.479100000016501e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,18,6,4.34169999987688e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,42,8,6.800000000062312e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,55,10,8.5874999999902e-05
-TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,58,10,8.904199999903994e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,84,16,6.479199999986918e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,A*,complete,True,5100,1.0,4,9,67,16,6.304199999895843e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,21,6,4.2708999998808395e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,52,8,7.870800000020495e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,67,10,9.745799999905103e-05
-TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,71,10,0.00010104200000071728
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,A* (h=0),reachable_part_only,False,3800,,2,3,4,2,6.166999998669098e-06
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,A*,reachable_part_only,False,3800,,2,3,4,2,7.2089999996194365e-06
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=1,reachable_part_only,False,3800,,2,2,3,2,8.208000000564653e-06
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=3,reachable_part_only,False,3800,,2,3,4,2,9.041000000209465e-06
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=5,reachable_part_only,False,3800,,2,3,4,2,8.749999999224656e-06
-TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=10,reachable_part_only,False,3800,,2,3,4,2,8.749999999224656e-06
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,A* (h=0),reachable_part_only,False,5500,,3,7,36,12,2.9665999999650694e-05
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,A*,reachable_part_only,False,5500,,3,5,27,12,2.854200000079743e-05
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=1,reachable_part_only,False,5500,,3,2,15,4,2.4916999999291534e-05
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=3,reachable_part_only,False,5500,,3,4,26,4,3.658299999997894e-05
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=5,reachable_part_only,False,5500,,3,5,27,4,3.791600000013773e-05
-TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=10,reachable_part_only,False,5500,,3,5,27,4,3.8166000001282896e-05
+TASK-2,PRJ-10,True,1,2,4,incident_history security customer_feedback compliance,2,2,False,,,beam k=10,reachable_part_only,False,4100,,2,1,2,2,4.2919999998503044e-06
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,53,10,4.654199999976072e-05
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,A*,complete,True,5100,1.0,4,9,42,10,4.525000000121793e-05
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,14,6,3.3375000001001354e-05
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,32,8,5.7667000000094504e-05
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,42,10,7.06249999993247e-05
+TASK-2,PRJ-10,True,2,2,4,incident_history security customer_feedback compliance,7,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,45,10,7.370799999861788e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,69,14,5.737500000080331e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,A*,complete,True,5100,1.0,4,9,55,14,5.5375000000523755e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,18,6,3.9458000001602045e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,42,8,6.85000000011371e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,55,10,8.529200000140236e-05
+TASK-2,PRJ-10,True,3,2,4,incident_history security customer_feedback compliance,9,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,58,10,9.020899999967469e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,A* (h=0),complete,True,5100,1.0,4,12,84,16,6.616699999995035e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,A*,complete,True,5100,1.0,4,9,67,16,6.491700000132994e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=1,complete,True,5100,1.0,4,3,21,6,4.266700000066237e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=3,complete,True,5100,1.0,4,7,52,8,8.025000000166926e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=5,complete,True,5100,1.0,4,9,67,10,9.937499999956856e-05
+TASK-2,PRJ-10,True,4,2,4,incident_history security customer_feedback compliance,11,0,True,5100,,beam k=10,complete,True,5100,1.0,4,10,71,10,0.0001035829999995741
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,A* (h=0),reachable_part_only,False,3800,,2,3,4,2,6.457999999653907e-06
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,A*,reachable_part_only,False,3800,,2,3,4,2,8.042000001040606e-06
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=1,reachable_part_only,False,3800,,2,2,3,2,8.62499999954025e-06
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=3,reachable_part_only,False,3800,,2,3,4,2,9.25000000151499e-06
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=5,reachable_part_only,False,3800,,2,3,4,2,9.041000000209465e-06
+TASK-3,PRJ-03,True,1,2,4,infrastructure compliance financial_planning security,2,2,False,,,beam k=10,reachable_part_only,False,3800,,2,3,4,2,9.000000000369823e-06
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,A* (h=0),reachable_part_only,False,5500,,3,7,36,12,3.066700000076139e-05
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,A*,reachable_part_only,False,5500,,3,5,27,12,2.8874999999928264e-05
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=1,reachable_part_only,False,5500,,3,2,15,4,2.462500000000034e-05
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=3,reachable_part_only,False,5500,,3,4,26,4,3.679199999950811e-05
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=5,reachable_part_only,False,5500,,3,5,27,4,3.8040999999822134e-05
+TASK-3,PRJ-03,True,2,2,4,infrastructure compliance financial_planning security,8,1,False,,,beam k=10,reachable_part_only,False,5500,,3,5,27,4,3.82499999993513e-05
 TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,A* (h=0),complete,True,6900,1.0,4,11,112,16,8.050000000103807e-05
-TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,A*,complete,True,6900,1.0,4,9,99,16,7.85420000006809e-05
-TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=1,complete,True,6900,1.0,4,3,45,6,7.00419999990487e-05
-TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=3,complete,True,6900,1.0,4,7,82,6,0.00010908399999998153
-TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=5,complete,True,6900,1.0,4,11,114,7,0.00014837500000020043
-TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=10,complete,True,6900,1.0,4,14,140,7,0.00017579100000020276
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,A* (h=0),complete,True,6300,1.0,4,11,136,16,9.366699999979744e-05
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,A*,complete,True,6300,1.0,4,9,121,16,9.008399999999028e-05
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=1,complete,True,6300,1.0,4,3,45,6,7.008299999888834e-05
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=3,complete,True,6300,1.0,4,7,98,6,0.00012720800000032284
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=5,complete,True,6300,1.0,4,11,140,7,0.0001749170000007183
-TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=10,complete,True,6300,1.0,4,14,172,7,0.00020687499999993975
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,A* (h=0),reachable_part_only,False,4500,,2,3,6,3,8.08299999910389e-06
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,A*,reachable_part_only,False,4500,,2,3,6,3,9.125000000054229e-06
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=1,reachable_part_only,False,4500,,2,2,4,2,9.584000000728565e-06
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=3,reachable_part_only,False,4500,,2,3,6,2,1.1208000000095808e-05
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=5,reachable_part_only,False,4500,,2,3,6,2,1.0874999999188617e-05
-TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=10,reachable_part_only,False,4500,,2,3,6,2,1.0832999999266235e-05
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,A* (h=0),complete,True,6500,1.0,4,14,142,17,9.854199999992375e-05
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,A*,complete,True,6500,1.0,4,10,108,17,8.912500000057832e-05
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=1,complete,True,6500,1.0,4,3,34,7,5.954099999883056e-05
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=3,complete,True,6500,1.0,4,7,72,9,0.00010695799999993483
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=5,complete,True,6500,1.0,4,10,99,10,0.00013987500000034458
-TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=10,complete,True,6500,1.0,4,12,122,11,0.00016208399999939616
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,A* (h=0),complete,True,5200,1.0,4,14,168,21,0.00011287500000101147
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,A*,complete,True,5200,1.0,4,7,103,20,8.05419999991841e-05
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=1,complete,True,6500,1.25,4,3,41,9,6.941699999885032e-05
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=3,complete,True,6500,1.25,4,7,88,10,0.00012529199999988805
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=5,complete,True,5200,1.0,4,6,90,11,0.0001231669999999241
-TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=10,complete,True,5200,1.0,4,10,143,11,0.00018099999999954264
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,A* (h=0),complete,True,5200,1.0,4,15,188,23,0.00013037499999946078
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,A*,complete,True,5200,1.0,4,8,126,22,9.60839999990526e-05
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=1,complete,True,8000,1.5384615384615385,4,4,57,9,9.966700000063611e-05
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=3,complete,True,6400,1.2307692307692308,4,7,106,9,0.00014504199999976208
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=5,complete,True,5200,1.0,4,6,96,11,0.0001319170000009251
-TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=10,complete,True,5200,1.0,4,10,149,11,0.000183832999999467
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,A* (h=0),reachable_part_only,False,1500,,1,1,1,1,2.708000000239963e-06
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,A*,reachable_part_only,False,1500,,1,1,1,1,2.87499999984675e-06
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=1,reachable_part_only,False,1500,,1,1,1,1,2.87499999984675e-06
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=3,reachable_part_only,False,1500,,1,1,1,1,2.750000000162345e-06
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=5,reachable_part_only,False,1500,,1,1,1,1,2.87499999984675e-06
-TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=10,reachable_part_only,False,1500,,1,1,1,1,2.7920000000847267e-06
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,A* (h=0),complete,True,6400,1.0,4,11,44,10,3.929200000030164e-05
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,A*,complete,True,6400,1.0,4,8,36,10,3.908300000077247e-05
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=1,complete,True,6400,1.0,4,3,14,5,3.1249999999261036e-05
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=3,complete,True,6400,1.0,4,7,30,6,5.1459000001585764e-05
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=5,complete,True,6400,1.0,4,11,45,7,7.116699999976106e-05
-TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=10,complete,True,6400,1.0,4,13,51,7,7.725000000036175e-05
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,A* (h=0),complete,True,5900,1.0,4,11,96,13,6.912500000133548e-05
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,A*,complete,True,5900,1.0,4,8,80,13,6.354200000124877e-05
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=1,complete,True,5900,1.0,4,3,32,6,5.3749999999297415e-05
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=3,complete,True,5900,1.0,4,7,66,6,9.041700000089747e-05
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=5,complete,True,5900,1.0,4,11,100,7,0.0001286250000003264
-TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=10,complete,True,5900,1.0,4,14,124,7,0.00015516599999898517
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,A* (h=0),complete,True,5600,1.0,4,11,110,14,7.279199999921104e-05
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,A*,complete,True,5600,1.0,4,8,76,14,6.404099999990365e-05
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=1,complete,True,5600,1.0,4,3,32,6,5.4249999999811394e-05
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=3,complete,True,5600,1.0,4,7,67,6,9.36670000015738e-05
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=5,complete,True,5600,1.0,4,11,103,7,0.00013791599999990467
-TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=10,complete,True,5600,1.0,4,14,142,7,0.00017716700000036667
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,A* (h=0),reachable_part_only,False,5400,,2,3,4,2,6.2500000002074785e-06
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,A*,reachable_part_only,False,5400,,2,3,4,2,7.249999999459078e-06
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=1,reachable_part_only,False,5400,,2,2,3,2,8.250000000487034e-06
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=3,reachable_part_only,False,5400,,2,3,4,2,9.16699999997661e-06
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=5,reachable_part_only,False,5400,,2,3,4,2,8.959000000530182e-06
-TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=10,reachable_part_only,False,5400,,2,3,4,2,8.874999998909061e-06
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,A* (h=0),complete,True,9200,1.0,5,18,105,17,8.5874999999902e-05
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,A*,complete,True,9200,1.0,5,14,88,17,8.670799999954681e-05
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=1,complete,True,9200,1.0,5,3,22,6,4.837500000043349e-05
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=3,complete,True,9200,1.0,5,7,49,10,9.212499999833312e-05
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=5,complete,True,9200,1.0,5,11,73,10,0.00012212499999897375
-TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=10,complete,True,9200,1.0,5,17,107,11,0.00017029099999987807
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A* (h=0),complete,True,7200,1.0,5,18,183,21,0.00014020799999947542
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A*,complete,True,7200,1.0,5,9,114,21,9.504099999979587e-05
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=1,complete,True,11000,1.5277777777777777,5,4,44,8,8.820900000117149e-05
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=3,complete,True,8700,1.2083333333333333,5,7,77,11,0.00013354100000029234
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=5,complete,True,7200,1.0,5,7,77,13,0.00012808299999989003
-TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=10,complete,True,7200,1.0,5,10,124,14,0.0001855420000005381
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A* (h=0),complete,True,7200,1.0,5,18,183,21,0.000140583000000305
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A*,complete,True,7200,1.0,5,9,114,21,9.470800000066504e-05
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=1,complete,True,11000,1.5277777777777777,5,4,44,8,8.650000000010039e-05
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=3,complete,True,8700,1.2083333333333333,5,7,77,11,0.00013183299999930398
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=5,complete,True,7200,1.0,5,7,77,13,0.00012725000000024522
-TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=10,complete,True,7200,1.0,5,10,124,14,0.00018349999999855982
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,A* (h=0),complete,True,9600,1.0,4,11,24,8,2.537499999988313e-05
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,A*,complete,True,9600,1.0,4,7,16,7,2.462500000000034e-05
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=1,complete,True,9600,1.0,4,3,9,4,2.3583999999132743e-05
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=3,complete,True,9600,1.0,4,7,16,5,3.458399999978212e-05
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=5,complete,True,9600,1.0,4,10,23,6,4.5874999999639954e-05
-TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=10,complete,True,9600,1.0,4,11,25,6,4.812499999928832e-05
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,142,15,9.850000000000136e-05
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,A*,complete,True,8100,1.0,4,12,118,15,9.145799999998871e-05
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,35,8,5.9584000000612036e-05
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,57,9,8.5874999999902e-05
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,78,10,0.00011012499999907277
-TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,104,10,0.00013745899999939581
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,150,15,9.95409999990926e-05
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,A*,complete,True,8100,1.0,4,12,125,15,9.299999999967667e-05
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,36,8,6.104100000037249e-05
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,60,9,8.899999999911756e-05
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,82,10,0.00011425000000109264
-TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,111,10,0.0001447080000005485
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,158,15,0.00010320799999874453
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,A*,complete,True,8100,1.0,4,12,132,15,9.550000000047021e-05
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,37,8,6.3416999999788e-05
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,63,9,9.225000000157024e-05
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,86,10,0.00011879100000022902
-TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,118,10,0.0001547920000000147
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,3,8,5,1.0582999999897424e-05
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,A*,complete,True,3800,1.0,3,3,8,5,1.2667000000021744e-05
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,6,2,1.2166999999507766e-05
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=3,complete,True,3800,1.0,3,3,8,2,1.4166999999787322e-05
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=5,complete,True,3800,1.0,3,3,8,2,1.333300000005977e-05
-TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=10,complete,True,3800,1.0,3,3,8,2,1.3541999999588938e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,4,34,17,2.8084000000205833e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,A*,complete,True,3800,1.0,3,3,24,17,2.991600000079586e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,22,4,3.104199999981461e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,34,4,4.4332999999951994e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=5,complete,True,3800,1.0,3,5,43,4,5.279099999988546e-05
-TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=10,complete,True,3800,1.0,3,5,43,4,5.237499999921624e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,6,68,18,4.7249999999721126e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,A*,complete,True,3800,1.0,3,3,35,18,3.5500000000965315e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,31,5,4.133300000042084e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,50,5,6.062499999970328e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=5,complete,True,3800,1.0,3,6,68,5,7.849999999898216e-05
-TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=10,complete,True,3800,1.0,3,6,68,5,7.749999999973056e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,6,72,18,4.825000000074908e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,A*,complete,True,3800,1.0,3,3,37,18,3.641700000045489e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,32,5,4.1916999999003224e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,53,5,6.38750000003796e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=5,complete,True,3800,1.0,3,6,72,5,8.21249999987117e-05
-TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=10,complete,True,3800,1.0,3,6,72,5,8.262499999922568e-05
+TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,A*,complete,True,6900,1.0,4,9,99,16,8.037499999957731e-05
+TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=1,complete,True,6900,1.0,4,3,45,6,6.85839999992055e-05
+TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=3,complete,True,6900,1.0,4,7,82,6,0.00010908299999989879
+TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=5,complete,True,6900,1.0,4,11,114,7,0.00014762500000031764
+TASK-3,PRJ-03,True,3,2,4,infrastructure compliance financial_planning security,18,0,True,6900,,beam k=10,complete,True,6900,1.0,4,14,140,7,0.00017683299999937674
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,A* (h=0),complete,True,6300,1.0,4,11,136,16,9.20830000001871e-05
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,A*,complete,True,6300,1.0,4,9,121,16,8.908299999887959e-05
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=1,complete,True,6300,1.0,4,3,45,6,7.070799999908672e-05
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=3,complete,True,6300,1.0,4,7,98,6,0.00012629199999913965
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=5,complete,True,6300,1.0,4,11,140,7,0.00017350000000071475
+TASK-3,PRJ-03,True,4,2,4,infrastructure compliance financial_planning security,22,0,True,6300,,beam k=10,complete,True,6300,1.0,4,14,172,7,0.00020820800000009854
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,A* (h=0),reachable_part_only,False,4500,,2,3,6,3,7.957999999419485e-06
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,A*,reachable_part_only,False,4500,,2,3,6,3,9.16599999989387e-06
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=1,reachable_part_only,False,4500,,2,2,4,2,1.0624999999819806e-05
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=3,reachable_part_only,False,4500,,2,3,6,2,1.0833000001042592e-05
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=5,reachable_part_only,False,4500,,2,3,6,2,1.0624999999819806e-05
+TASK-4,PRJ-06,True,1,2,4,data_analytics customer_feedback financial_planning product_strategy,3,2,False,,,beam k=10,reachable_part_only,False,4500,,2,3,6,2,1.0666999999742188e-05
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,A* (h=0),complete,True,6500,1.0,4,14,142,17,9.916700000012213e-05
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,A*,complete,True,6500,1.0,4,10,108,17,8.920800000034035e-05
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=1,complete,True,6500,1.0,4,3,34,7,5.879199999903051e-05
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=3,complete,True,6500,1.0,4,7,72,9,0.00010508299999933968
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=5,complete,True,6500,1.0,4,10,99,10,0.00013683300000089105
+TASK-4,PRJ-06,True,2,2,4,data_analytics customer_feedback financial_planning product_strategy,17,0,True,6500,,beam k=10,complete,True,6500,1.0,4,12,122,11,0.00016258399999991013
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,A* (h=0),complete,True,5200,1.0,4,14,168,21,0.00011429200000101503
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,A*,complete,True,5200,1.0,4,7,103,20,8.158400000013444e-05
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=1,complete,True,6500,1.25,4,3,41,9,6.85839999992055e-05
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=3,complete,True,6500,1.25,4,7,88,10,0.00012549999999933448
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=5,complete,True,5200,1.0,4,6,90,11,0.00012270799999924975
+TASK-4,PRJ-06,True,3,2,4,data_analytics customer_feedback financial_planning product_strategy,20,0,True,5200,,beam k=10,complete,True,5200,1.0,4,10,143,11,0.00018095799999962026
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,A* (h=0),complete,True,5200,1.0,4,15,188,23,0.00013266699999903153
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,A*,complete,True,5200,1.0,4,8,126,22,9.845800000007898e-05
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=1,complete,True,8000,1.5384615384615385,4,4,57,9,8.96250000010923e-05
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=3,complete,True,6400,1.2307692307692308,4,7,106,9,0.00014520799999928613
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=5,complete,True,5200,1.0,4,6,96,11,0.00013212500000037153
+TASK-4,PRJ-06,True,4,2,4,data_analytics customer_feedback financial_planning product_strategy,21,0,True,5200,,beam k=10,complete,True,5200,1.0,4,10,149,11,0.00018679199999915852
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,A* (h=0),reachable_part_only,False,1500,,1,1,1,1,2.6670000004003214e-06
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,A*,reachable_part_only,False,1500,,1,1,1,1,2.875000001623107e-06
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=1,reachable_part_only,False,1500,,1,1,1,1,3.124999999215561e-06
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=3,reachable_part_only,False,1500,,1,1,1,1,2.9160000014627485e-06
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=5,reachable_part_only,False,1500,,1,1,1,1,2.916999999769132e-06
+TASK-5,EMP-18,True,1,2,4,pricing customer_research financial_planning launch_strategy,1,3,False,,,beam k=10,reachable_part_only,False,1500,,1,1,1,1,2.875000001623107e-06
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,A* (h=0),complete,True,6400,1.0,4,11,44,10,4.0165999999786095e-05
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,A*,complete,True,6400,1.0,4,8,36,10,3.908400000085521e-05
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=1,complete,True,6400,1.0,4,3,14,5,3.2040999998983466e-05
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=3,complete,True,6400,1.0,4,7,30,6,5.312500000087539e-05
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=5,complete,True,6400,1.0,4,11,45,7,7.208300000094425e-05
+TASK-5,EMP-18,True,2,2,4,pricing customer_research financial_planning launch_strategy,7,0,True,6400,,beam k=10,complete,True,6400,1.0,4,13,51,7,7.908299999925816e-05
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,A* (h=0),complete,True,5900,1.0,4,11,96,13,7.012499999881072e-05
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,A*,complete,True,5900,1.0,4,8,80,13,6.541599999998482e-05
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=1,complete,True,5900,1.0,4,3,32,6,5.670799999890619e-05
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=3,complete,True,5900,1.0,4,7,66,6,9.295799999975429e-05
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=5,complete,True,5900,1.0,4,11,100,7,0.00013112500000111993
+TASK-5,EMP-18,True,3,2,4,pricing customer_research financial_planning launch_strategy,15,0,True,5900,,beam k=10,complete,True,5900,1.0,4,14,124,7,0.00015687500000005627
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,A* (h=0),complete,True,5600,1.0,4,11,110,14,7.433300000059262e-05
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,A*,complete,True,5600,1.0,4,8,76,14,6.370900000085555e-05
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=1,complete,True,5600,1.0,4,3,32,6,5.5375000000523755e-05
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=3,complete,True,5600,1.0,4,7,67,6,9.06250000003439e-05
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=5,complete,True,5600,1.0,4,11,103,7,0.00013762500000069622
+TASK-5,EMP-18,True,4,2,4,pricing customer_research financial_planning launch_strategy,17,0,True,5600,,beam k=10,complete,True,5600,1.0,4,14,142,7,0.00017595899999989228
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,A* (h=0),reachable_part_only,False,5400,,2,3,4,2,6.416999999814266e-06
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,A*,reachable_part_only,False,5400,,2,3,4,2,7.3329999992211015e-06
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=1,reachable_part_only,False,5400,,2,2,3,2,8.582999999617869e-06
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=3,reachable_part_only,False,5400,,2,3,4,2,9.290999999578275e-06
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=5,reachable_part_only,False,5400,,2,3,4,2,8.9170000006078e-06
+TASK-6,PRJ-09,True,1,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,2,3,False,,,beam k=10,reachable_part_only,False,5400,,2,3,4,2,9.000000000369823e-06
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,A* (h=0),complete,True,9200,1.0,5,18,105,17,8.591599999974164e-05
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,A*,complete,True,9200,1.0,5,14,88,17,8.616599999911045e-05
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=1,complete,True,9200,1.0,5,3,22,6,4.787499999991951e-05
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=3,complete,True,9200,1.0,5,7,49,10,9.004099999998516e-05
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=5,complete,True,9200,1.0,5,11,73,10,0.00012104199999996013
+TASK-6,PRJ-09,True,2,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,10,0,True,9200,,beam k=10,complete,True,9200,1.0,5,17,107,11,0.00017129100000090602
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A* (h=0),complete,True,7200,1.0,5,18,183,21,0.00013333300000084591
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A*,complete,True,7200,1.0,5,9,114,21,9.516600000125663e-05
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=1,complete,True,11000,1.5277777777777777,5,4,44,8,8.783400000034192e-05
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=3,complete,True,8700,1.2083333333333333,5,7,77,11,0.00013225000000005593
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=5,complete,True,7200,1.0,5,7,77,13,0.00012666699999996922
+TASK-6,PRJ-09,True,3,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=10,complete,True,7200,1.0,5,10,124,14,0.00018337500000065177
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A* (h=0),complete,True,7200,1.0,5,18,183,21,0.00013141700000041112
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,A*,complete,True,7200,1.0,5,9,114,21,9.450000000121861e-05
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=1,complete,True,11000,1.5277777777777777,5,4,44,8,8.583400000006236e-05
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=3,complete,True,8700,1.2083333333333333,5,7,77,11,0.0001299169999988692
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=5,complete,True,7200,1.0,5,7,77,13,0.00012595799999992607
+TASK-6,PRJ-09,True,4,2,5,product_strategy customer_research financial_planning data_analytics project_timeline,18,0,True,7200,,beam k=10,complete,True,7200,1.0,5,10,124,14,0.00018404099999891343
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,A* (h=0),complete,True,9600,1.0,4,11,24,8,2.5875000000397108e-05
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,A*,complete,True,9600,1.0,4,7,16,7,2.4791999999607128e-05
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=1,complete,True,9600,1.0,4,3,9,4,2.3957999999879576e-05
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=3,complete,True,9600,1.0,4,7,16,5,3.504100000029098e-05
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=5,complete,True,9600,1.0,4,10,23,6,4.649999999983834e-05
+TASK-7,PRJ-02,True,1,2,4,technical_architecture data_analytics infrastructure project_timeline,4,0,True,9600,,beam k=10,complete,True,9600,1.0,4,11,25,6,4.841600000027313e-05
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,142,15,0.00010004199999968932
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,A*,complete,True,8100,1.0,4,12,118,15,8.999999999836916e-05
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,35,8,6.087499999907209e-05
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,57,9,8.666699999970717e-05
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,78,10,0.00011445799999876272
+TASK-7,PRJ-02,True,2,2,4,technical_architecture data_analytics infrastructure project_timeline,15,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,104,10,0.00014037500000085856
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,150,15,0.00010120800000024133
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,A*,complete,True,8100,1.0,4,12,125,15,9.383399999940423e-05
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,36,8,6.2292000000852e-05
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,60,9,9.045800000073712e-05
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,82,10,0.00011566699999931984
+TASK-7,PRJ-02,True,3,2,4,technical_architecture data_analytics infrastructure project_timeline,16,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,111,10,0.0001470409999999589
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,A* (h=0),complete,True,8100,1.0,4,15,158,15,0.00010391699999878767
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,A*,complete,True,8100,1.0,4,12,132,15,9.758299999873543e-05
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=1,complete,True,8100,1.0,4,3,37,8,6.2833999999512e-05
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=3,complete,True,8100,1.0,4,5,63,9,9.129199999868831e-05
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=5,complete,True,8100,1.0,4,7,86,10,0.00011829199999979778
+TASK-7,PRJ-02,True,4,2,4,technical_architecture data_analytics infrastructure project_timeline,17,0,True,8100,,beam k=10,complete,True,8100,1.0,4,10,118,10,0.00015237499999898318
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,3,8,5,1.0375000000450996e-05
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,A*,complete,True,3800,1.0,3,3,8,5,1.2708999999944126e-05
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,6,2,1.2667000000021744e-05
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=3,complete,True,3800,1.0,3,3,8,2,1.4082999999942558e-05
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=5,complete,True,3800,1.0,3,3,8,2,1.3666999999273344e-05
+TASK-8,DEP-INFRA,True,1,2,3,infrastructure technical_architecture security,4,0,True,3800,,beam k=10,complete,True,3800,1.0,3,3,8,2,1.3750000000811724e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,4,34,17,2.8708000000321476e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,A*,complete,True,3800,1.0,3,3,24,17,3.0499999999378247e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,22,4,3.1334000000882156e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,34,4,4.4874999998612e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=5,complete,True,3800,1.0,3,5,43,4,5.370800000115139e-05
+TASK-8,DEP-INFRA,True,2,2,3,infrastructure technical_architecture security,12,0,True,3800,,beam k=10,complete,True,3800,1.0,3,5,43,4,5.29169999996526e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,6,68,18,4.791699999984189e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,A*,complete,True,3800,1.0,3,3,35,18,3.5999999999702936e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,31,5,4.14170000002656e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,50,5,6.141699999950845e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=5,complete,True,3800,1.0,3,6,68,5,7.94170000002481e-05
+TASK-8,DEP-INFRA,True,3,2,3,infrastructure technical_architecture security,17,0,True,3800,,beam k=10,complete,True,3800,1.0,3,6,68,5,7.837499999929776e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,A* (h=0),complete,True,3800,1.0,3,6,72,18,4.949999999936949e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,A*,complete,True,3800,1.0,3,3,37,18,3.704199999887692e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=1,complete,True,3800,1.0,3,2,32,5,4.379100000129199e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=3,complete,True,3800,1.0,3,4,53,5,6.47499999999468e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=5,complete,True,3800,1.0,3,6,72,5,8.433300000021404e-05
+TASK-8,DEP-INFRA,True,4,2,3,infrastructure technical_architecture security,18,0,True,3800,,beam k=10,complete,True,3800,1.0,3,6,72,5,8.31659999995793e-05

@@ -164,8 +164,9 @@ def astar(problem, heuristic_kind="max"):
 # beam search (Lowerre 1976; AIMA ch. 4: https://aima.cs.berkeley.edu/)
 # same successors, costs and f = g + h as A*, but each level only keeps the best `width` states
 def beam_search(problem, width, heuristic_kind="max"):
-    if width < 1:
-        raise ValueError("beam width has to be at least 1")
+    if not isinstance(width, int) or width < 1:
+        raise ValueError("beam width has to be a whole number >= 1")
+    heuristic(problem, frozenset(), heuristic_kind)  # rejects an unknown heuristic_kind straight away, like A* does
     start_time = time.perf_counter()
     beam = [(0, frozenset(), [])]  # (g, covered, documents)
     best_solution = None  # cheapest complete package so far, as (g, documents)

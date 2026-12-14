@@ -267,6 +267,19 @@ def test_status_tells_the_outcomes_apart():
     assert both["status"] == "nothing_fits_budget" and both["unreachable"] == frozenset({"z"})
 
 
+def test_beam_rejects_bad_width_and_heuristic():
+    problem = make_problem({"a": (100, ["x"])}, ["x"])
+    for width in [0, 2.5, "3"]:
+        with pytest.raises(ValueError):
+            beam_search(problem, width)
+    # even with nothing to cover, an unknown heuristic is rejected by both algorithms
+    empty = make_problem({"a": (100, ["x"])}, [])
+    with pytest.raises(ValueError):
+        astar(empty, "sum")
+    with pytest.raises(ValueError):
+        beam_search(empty, 3, "sum")
+
+
 # beam search should handle an empty goal like A* does: return straight away without expanding
 # anything. this fails right now, see the review notes for how to fix beam_search
 @pytest.mark.xfail(reason="beam_search expands the start state even when there's nothing to cover", strict=True)

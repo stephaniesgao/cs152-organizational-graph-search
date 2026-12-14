@@ -210,7 +210,7 @@ def plot(summary, x, panels, x_label, title, filename, order=None):
     plt.close(fig)
 
 
-def plot_width(summary):
+def plot_width(summary, documents):
     # one bar per algorithm since this experiment has a single setting
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
     panels = [("mean_cost_ratio", "mean cost / optimal (successful runs)"),
@@ -222,7 +222,7 @@ def plot_width(summary):
         ax.set_xticklabels([line["algorithm"] for line in summary], rotation=30)
         ax.set_ylabel(label)
         ax.grid(alpha=0.3, axis="y")
-    fig.suptitle("D. Beam width (200-document company, 6 requirements, clearance 4, 3 hops)")
+    fig.suptitle("D. Beam width (%d-document company, 6 requirements, clearance 4, 3 hops)" % documents)
     fig.tight_layout()
     fig.savefig("results/figures/d_beam_width.png", dpi=150)
     plt.close(fig)
@@ -236,6 +236,9 @@ def main():
     for name in ["base", "100", "150", "200"]:
         data[name] = load_dataset("data/company_" + name + ".json")
         graphs[name] = build_graph(data[name])
+    size = {}  # real number of documents in each company, for the figure titles
+    for name in data:
+        size[name] = len(data[name]["documents"])
     effort = [("median_expanded_feasible", "median states expanded (feasible tasks)"),
               ("median_runtime_s_feasible", "median search time, s (feasible tasks)"),
               ("mean_cost_ratio", "mean cost / optimal (successful runs)")]
@@ -246,9 +249,8 @@ def main():
     rows = []
     tasks = random_tasks(graphs["base"], TASKS, 5, seed=1)
     for name in ["base", "100", "150", "200"]:
-        size = len(data[name]["documents"])
         for start, reqs in tasks:
-            rows += run_task(graphs[name], start, reqs, 3, 2, {"documents": size})
+            rows += run_task(graphs[name], start, reqs, 3, 2, {"documents": size[name]})
     save_csv("exp_a_size", rows)
     summary = summarize(rows, ["documents"])
     save_csv("exp_a_size_summary", summary)
@@ -265,7 +267,7 @@ def main():
     summary = summarize(rows, ["num_requirements"])
     save_csv("exp_b_requirements_summary", summary)
     plot(summary, "num_requirements", effort, "number of requirements",
-         "B. Task size (same 40 tasks, nested requirements, 150-document company, clearance 4, 3 hops)",
+         "B. Task size (same 40 tasks, nested requirements, %d-document company, clearance 4, 3 hops)" % size["150"],
          "b_requirements.png")
 
     print("C. clearance")
@@ -280,7 +282,7 @@ def main():
     summary = summarize(rows, ["clearance"])
     save_csv("exp_c_clearance_benchmark_summary", summary)
     plot(summary, "clearance", clearance_panels, "user clearance",
-         "C. Clearance, the 8 benchmark tasks (base company, 2 hops)", "c_clearance_benchmark.png")
+         "C. Clearance, the 8 benchmark tasks (%d-document base company, 2 hops)" % size["base"], "c_clearance_benchmark.png")
     rows = []
     for start, reqs in random_tasks(graphs["150"], TASKS, 4, seed=3):
         for clearance in [1, 2, 3, 4]:
@@ -289,7 +291,7 @@ def main():
     summary = summarize(rows, ["clearance"])
     save_csv("exp_c_clearance_random_summary", summary)
     plot(summary, "clearance", clearance_panels, "user clearance",
-         "C. Clearance, the same 40 random tasks at each level (150-document company, 3 hops)",
+         "C. Clearance, the same 40 random tasks at each level (%d-document company, 3 hops)" % size["150"],
          "c_clearance_random.png")
 
     print("D. beam width")
@@ -299,7 +301,7 @@ def main():
     save_csv("exp_d_width", rows)
     summary = summarize(rows, [])
     save_csv("exp_d_width_summary", summary)
-    plot_width(summary)
+    plot_width(summary, size["200"])
 
     print("E. redundancy")
     rows = []
@@ -312,7 +314,7 @@ def main():
     summary = summarize(rows, ["variant"])
     save_csv("exp_e_redundancy_summary", summary)
     plot(summary, "variant", [effort[0], effort[2], ("optimal_rate", "share of feasible tasks solved optimally")],
-         "document coverage (synthetic variants)", "E. Redundancy (150-document company, 5 requirements)",
+         "document coverage (synthetic variants)", "E. Redundancy (%d-document company, 5 requirements)" % size["150"],
          "e_redundancy.png", order=["single", "original", "overlapping"])
 
     print("F. token budget")
@@ -327,7 +329,7 @@ def main():
     summary = summarize(rows, ["budget_percent"])
     save_csv("exp_f_budget_summary", summary)
     plot(summary, "budget_percent", [("success_rate", "success rate (of feasible tasks)"), effort[0]],
-         "token budget (% of the optimal cost)", "F. Token budget (150-document company, 6 requirements)",
+         "token budget (% of the optimal cost)", "F. Token budget (%d-document company, 6 requirements)" % size["150"],
          "f_budget.png")
 
 
