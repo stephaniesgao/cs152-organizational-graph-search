@@ -1,346 +1,52 @@
-# the company graph, the clearance rules, and the random graphs for experiments
+# loads a knowledge-base JSON file (made by build_dataset.py) into a NetworkX graph
 
-import random
+from __future__ import annotations
 
-import networkx as nx  # https://networkx.org/documentation/stable/reference/classes/graph.html
+import json
 
-CLEARANCE_NAMES = {0: "Public", 1: "Internal", 2: "Confidential", 3: "Executive"}
+import networkx as nx  # https://networkx.org/documentation/stable/reference/classes/digraph.html
 
-NODE_TYPES = ["project", "document", "decision", "team", "person"]
-
-RELATIONS = {
-    "documented_in": "a project or decision is described in a document",
-    "supports_decision": "a document or decision provides evidence for a decision",
-    "owned_by": "a project, document or decision is owned by a team or person",
-    "authored_by": "a document was written by a person",
-    "depends_on": "a project or decision cannot proceed without another one",
-    "reviewed_by": "a person reviewed or signed off on a project or decision",
-    "related_to": "two entities are on the same topic",
-    "member_of": "a person belongs to a team",
+# each list in the JSON and the node type its entries become
+ENTITY_LISTS = {
+    "departments": "department",
+    "employees": "employee",
+    "projects": "project",
+    "decisions": "decision",
+    "documents": "document",
+    "topics": "topic",
 }
 
 
-# authorization rules
-
-def can_access(graph, node, user_clearance):
-    # you can see a node if your clearance is at least as high as the node's
-    if node not in graph:
-        return False
-    return user_clearance >= graph.nodes[node]["clearance"]
+def load_dataset(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
 
 
-def authorized_neighbors(graph, node, user_clearance):
-    # neighbors you're allowed to move to, sorted so results are the same every run
-    result = []
-    for neighbor in graph.neighbors(node):
-        if can_access(graph, neighbor, user_clearance):
-            result.append(neighbor)
-    return sorted(result)
-
-
-def is_valid_path(graph, path, user_clearance):
-    # checks every node is allowed and every step is a real edge
-    if not path:
-        return False
-    for node in path:
-        if not can_access(graph, node, user_clearance):
-            return False
-    for i in range(len(path) - 1):
-        if not graph.has_edge(path[i], path[i + 1]):
-            return False
-    return True
-
-
-def path_cost(graph, path):
-    # adds up the edge costs (all 1 here, so it's just the number of hops)
-    total = 0
-    for i in range(len(path) - 1):
-        total += graph.edges[path[i], path[i + 1]].get("weight", 1)
-    return total
-
-
-def subgraph_for_clearance(graph, user_clearance):
-    # just the part of the graph this user can see (used in tests and plots)
-    allowed = []
-    for node in graph.nodes:
-        if can_access(graph, node, user_clearance):
-            allowed.append(node)
-    # copy so changing it doesn't change the original
-    # https://networkx.org/documentation/stable/reference/classes/generated/networkx.Graph.subgraph.html
-    return graph.subgraph(allowed).copy()
-
-
-# hand-built graph of a fictional software company
-
-# (name, type, clearance)
-ORG_NODES = [
-    # projects
-    ("Authentication Migration Project", "project", 0),
-    ("Billing Platform Project", "project", 1),
-    ("Customer Analytics Project", "project", 1),
-    ("Infrastructure Modernization Project", "project", 1),
-    ("Data Governance Project", "project", 2),
-    ("Public Website Project", "project", 0),
-    # documents
-    ("API Specification Document", "document", 0),
-    ("Release Notes Document", "document", 0),
-    ("Public Developer Guide Document", "document", 0),
-    ("Security Review Document", "document", 1),
-    ("Authentication Architecture Document", "document", 1),
-    ("Billing Requirements Document", "document", 1),
-    ("Analytics Dashboard Spec Document", "document", 1),
-    ("Incident Postmortem Document", "document", 1),
-    ("Data Retention Policy Document", "document", 1),
-    ("Confidential Meeting Notes Document", "document", 2),
-    ("Infrastructure Audit Document", "document", 2),
-    ("Vendor Contract Document", "document", 3),
-    ("Board Strategy Memo Document", "document", 3),
-    # decisions
-    ("Adopt OAuth 2.0 Decision", "decision", 0),
-    ("Choose Database Architecture Decision", "decision", 1),
-    ("Approve Migration Decision", "decision", 2),
-    ("Data Retention Decision", "decision", 2),
-    ("Change Billing Provider Decision", "decision", 3),
-    ("Executive Budget Decision", "decision", 3),
-    # teams
-    ("Engineering Team", "team", 0),
-    ("Product Team", "team", 0),
-    ("Security Team", "team", 1),
-    ("Infrastructure Team", "team", 1),
-    ("Data Team", "team", 1),
-    ("Executive Team", "team", 3),
-    # people
-    ("Engineering Lead", "person", 0),
-    ("Product Manager", "person", 0),
-    ("Technical Writer", "person", 0),
-    ("Security Architect", "person", 1),
-    ("Infrastructure Engineer", "person", 1),
-    ("Data Analyst", "person", 1),
-    ("Billing Engineer", "person", 1),
-    ("Compliance Officer", "person", 2),
-    ("Chief Technology Officer", "person", 3),
-    ("Chief Financial Officer", "person", 3),
-]
-
-# (node_a, node_b, relation)
-ORG_EDGES = [
-    # auth migration: a different route to the OAuth decision at each clearance level
-    ("Authentication Migration Project", "Chief Technology Officer", "reviewed_by"),
-    ("Adopt OAuth 2.0 Decision", "Chief Technology Officer", "reviewed_by"),
-    ("Authentication Migration Project", "Confidential Meeting Notes Document", "documented_in"),
-    ("Confidential Meeting Notes Document", "Approve Migration Decision", "supports_decision"),
-    ("Adopt OAuth 2.0 Decision", "Approve Migration Decision", "depends_on"),
-    ("Authentication Migration Project", "Authentication Architecture Document", "documented_in"),
-    ("Authentication Architecture Document", "Security Architect", "authored_by"),
-    ("Security Review Document", "Security Architect", "authored_by"),
-    ("Security Review Document", "Adopt OAuth 2.0 Decision", "supports_decision"),
-    ("Authentication Migration Project", "Engineering Team", "owned_by"),
-    ("API Specification Document", "Engineering Lead", "authored_by"),
-    ("API Specification Document", "Release Notes Document", "related_to"),
-    ("Adopt OAuth 2.0 Decision", "Release Notes Document", "documented_in"),
-    # team membership
-    ("Engineering Lead", "Engineering Team", "member_of"),
-    ("Billing Engineer", "Engineering Team", "member_of"),
-    ("Product Manager", "Product Team", "member_of"),
-    ("Technical Writer", "Product Team", "member_of"),
-    ("Security Architect", "Security Team", "member_of"),
-    ("Compliance Officer", "Security Team", "member_of"),
-    ("Infrastructure Engineer", "Infrastructure Team", "member_of"),
-    ("Data Analyst", "Data Team", "member_of"),
-    ("Chief Technology Officer", "Executive Team", "member_of"),
-    ("Chief Financial Officer", "Executive Team", "member_of"),
-    # Billing Platform
-    ("Billing Platform Project", "Engineering Team", "owned_by"),
-    ("Billing Platform Project", "Billing Requirements Document", "documented_in"),
-    ("Billing Requirements Document", "Billing Engineer", "authored_by"),
-    ("Billing Requirements Document", "Product Manager", "reviewed_by"),
-    ("Billing Platform Project", "Change Billing Provider Decision", "depends_on"),
-    ("Vendor Contract Document", "Change Billing Provider Decision", "supports_decision"),
-    ("Change Billing Provider Decision", "Chief Financial Officer", "reviewed_by"),
-    ("Vendor Contract Document", "Chief Financial Officer", "owned_by"),
-    # Customer Analytics
-    ("Customer Analytics Project", "Data Team", "owned_by"),
-    ("Customer Analytics Project", "Analytics Dashboard Spec Document", "documented_in"),
-    ("Analytics Dashboard Spec Document", "Data Analyst", "authored_by"),
-    ("Customer Analytics Project", "Product Manager", "reviewed_by"),
-    ("Customer Analytics Project", "Choose Database Architecture Decision", "depends_on"),
-    # Infrastructure Modernization
-    ("Infrastructure Modernization Project", "Infrastructure Team", "owned_by"),
-    ("Infrastructure Modernization Project", "Infrastructure Audit Document", "documented_in"),
-    ("Infrastructure Audit Document", "Infrastructure Engineer", "authored_by"),
-    ("Infrastructure Audit Document", "Choose Database Architecture Decision", "supports_decision"),
-    ("Incident Postmortem Document", "Infrastructure Engineer", "authored_by"),
-    ("Incident Postmortem Document", "Infrastructure Modernization Project", "related_to"),
-    ("Choose Database Architecture Decision", "Infrastructure Engineer", "reviewed_by"),
-    ("Infrastructure Modernization Project", "Executive Budget Decision", "depends_on"),
-    ("Board Strategy Memo Document", "Executive Budget Decision", "supports_decision"),
-    ("Board Strategy Memo Document", "Chief Technology Officer", "authored_by"),
-    ("Infrastructure Modernization Project", "Authentication Migration Project", "related_to"),
-    # data governance: the retention policy can only be reached through confidential nodes
-    ("Data Governance Project", "Data Team", "owned_by"),
-    ("Data Governance Project", "Data Retention Policy Document", "documented_in"),
-    ("Data Retention Policy Document", "Compliance Officer", "authored_by"),
-    ("Data Retention Policy Document", "Data Retention Decision", "supports_decision"),
-    ("Data Retention Decision", "Chief Financial Officer", "reviewed_by"),
-    # Public Website
-    ("Public Website Project", "Product Team", "owned_by"),
-    ("Public Website Project", "Public Developer Guide Document", "documented_in"),
-    ("Public Developer Guide Document", "Technical Writer", "authored_by"),
-    ("Public Developer Guide Document", "API Specification Document", "related_to"),
-]
-
-
-def build_org_graph():
-    graph = nx.Graph()
-    for name, node_type, clearance in ORG_NODES:
-        graph.add_node(name, type=node_type, clearance=clearance)
-    for a, b, relation in ORG_EDGES:
-        graph.add_edge(a, b, relation=relation, weight=1)
+def build_graph(dataset: dict) -> nx.DiGraph:
+    graph = nx.DiGraph()
+    for list_name, node_type in ENTITY_LISTS.items():
+        for entity in dataset[list_name]:
+            attributes = dict(entity)
+            attributes["type"] = node_type
+            # departments, employees and topics are visible to everyone; the rest carry a clearance
+            attributes["clearance"] = entity.get("clearance", 1)
+            if node_type == "document":
+                attributes["topics"] = frozenset(entity["topics"])
+            label = entity.get("title", entity.get("name"))
+            attributes["label"] = label
+            graph.add_node(entity["id"], **attributes)
+    for rel in dataset["relationships"]:
+        graph.add_edge(rel["source"], rel["target"], type=rel["type"],
+                       description=rel.get("description", ""))
     return graph
 
 
-# test queries (experiments run each one at every clearance level)
-EXAMPLE_QUERIES = [
-    {"name": "auth_to_oauth",
-     "start": "Authentication Migration Project", "goal": "Adopt OAuth 2.0 Decision",
-     "scenario": "staircase: optimal length grows at every lower clearance"},
-    {"name": "infra_to_database",
-     "start": "Infrastructure Modernization Project",
-     "goal": "Choose Database Architecture Decision",
-     "scenario": "confidential shortcut; two equal internal detours"},
-    {"name": "analytics_to_retention_policy",
-     "start": "Customer Analytics Project", "goal": "Data Retention Policy Document",
-     "scenario": "goal is Internal but every route to it is Confidential"},
-    {"name": "pm_to_billing_provider",
-     "start": "Product Manager", "goal": "Change Billing Provider Decision",
-     "scenario": "goal itself is Executive-only"},
-    {"name": "writer_to_api_spec",
-     "start": "Technical Writer", "goal": "API Specification Document",
-     "scenario": "fully public path: same length at every clearance"},
-    {"name": "pm_to_engineering_lead",
-     "start": "Product Manager", "goal": "Engineering Lead",
-     "scenario": "two equally short paths; public-only route is longer"},
-    {"name": "security_team_self",
-     "start": "Security Team", "goal": "Security Team",
-     "scenario": "start equals goal (length 0 when authorized)"},
-    {"name": "lead_to_cfo",
-     "start": "Engineering Lead", "goal": "Chief Financial Officer",
-     "scenario": "restricted executive goal far from the start"},
-]
+def load_graph(path: str) -> nx.DiGraph:
+    return build_graph(load_dataset(path))
 
 
-# synthetic graphs for experiments
-
-# this is for labeling random edges based on what types of nodes they connect
-RELATION_BY_TYPES = {
-    ("person", "team"): "member_of",
-    ("document", "person"): "authored_by",
-    ("document", "project"): "documented_in",
-    ("decision", "document"): "supports_decision",
-    ("project", "team"): "owned_by",
-    ("decision", "person"): "reviewed_by",
-    ("decision", "project"): "depends_on",
-}
-
-
-def relation_for(type_a, type_b):
-    pair = tuple(sorted([type_a, type_b]))
-    return RELATION_BY_TYPES.get(pair, "related_to")
-
-
-def random_clearance(rng):
-    # roughly 45% public, 30% internal, 15% confidential, 10% executive
-    r = rng.random()
-    if r < 0.45:
-        return 0
-    if r < 0.75:
-        return 1
-    if r < 0.90:
-        return 2
-    return 3
-
-
-def add_random_tree(graph, nodes, rng):
-    # random tree so every node is connected
-    for i in range(1, len(nodes)):
-        parent = nodes[rng.randrange(i)]
-        graph.add_edge(nodes[i], parent)
-
-
-def add_random_edges(graph, nodes, count, rng):
-    # adds random extra edges (capped so small groups don't run out of room)
-    max_edges = len(nodes) * (len(nodes) - 1) // 2
-    existing = graph.subgraph(nodes).number_of_edges()
-    count = min(count, max_edges - existing)
-    added = 0
-    while added < count:
-        a = rng.choice(nodes)
-        b = rng.choice(nodes)
-        # skip self-loops and edges we already have
-        if a != b and not graph.has_edge(a, b):
-            graph.add_edge(a, b)
-            added += 1
-
-
-def build_synthetic_graph(num_nodes, structure, seed):
-    # structure is "sparse", "dense", or "community" (5 departments with a few links between them)
-    if structure not in ("sparse", "dense", "community"):
-        raise ValueError("unknown structure: " + str(structure))
-    rng = random.Random(seed)
-    graph = nx.Graph()
-
-    nodes = []
-    for i in range(num_nodes):
-        node_type = rng.choice(NODE_TYPES)
-        name = node_type.capitalize() + " " + str(i)
-        graph.add_node(name, type=node_type, clearance=random_clearance(rng))
-        nodes.append(name)
-
-    if structure == "sparse":
-        add_random_tree(graph, nodes, rng)
-        add_random_edges(graph, nodes, num_nodes // 4, rng)
-    elif structure == "dense":
-        add_random_tree(graph, nodes, rng)
-        # average degree 8 means 4 edges per node in total
-        add_random_edges(graph, nodes, 3 * num_nodes, rng)
-    else:
-        num_groups = 5
-        groups = []
-        for g in range(num_groups):
-            groups.append([])
-        for i in range(num_nodes):
-            group = i % num_groups
-            graph.nodes[nodes[i]]["group"] = group
-            groups[group].append(nodes[i])
-
-        # lots of links inside each department
-        for members in groups:
-            add_random_tree(graph, members, rng)
-            add_random_edges(graph, members, 2 * len(members), rng)
-
-        # a few links between departments. these usually go through restricted
-        # nodes, like in real companies where managers or confidential docs connect teams
-        bridges = []
-        for g in range(num_groups - 1):
-            bridges.append((g, g + 1))
-        for k in range(num_groups):
-            g1 = rng.randrange(num_groups)
-            g2 = rng.randrange(num_groups)
-            if g1 != g2:
-                bridges.append((g1, g2))
-        for g1, g2 in bridges:
-            if not groups[g1] or not groups[g2]:
-                continue
-            a = rng.choice(groups[g1])
-            b = rng.choice(groups[g2])
-            graph.add_edge(a, b)
-            for endpoint in (a, b):
-                if rng.random() < 0.7:
-                    graph.nodes[endpoint]["clearance"] = rng.choice([2, 3])
-
-    # label every edge based on the node types
-    for a, b in graph.edges:
-        relation = relation_for(graph.nodes[a]["type"], graph.nodes[b]["type"])
-        graph.edges[a, b]["relation"] = relation
-        graph.edges[a, b]["weight"] = 1
-    return graph
+def relation_between(graph: nx.DiGraph, a: str, b: str) -> str:
+    # describes the edge between two neighbors in reading order, e.g. "authored_by" or "<- authored_by"
+    if graph.has_edge(a, b):
+        return graph.edges[a, b]["type"]
+    return "<- " + graph.edges[b, a]["type"]

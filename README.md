@@ -1,20 +1,84 @@
-# Access-Constrained Search in Organizational Knowledge Graphs
+# A* vs. Beam Search for Cost-Constrained Organizational Knowledge Acquisition
 
-CS152 (Artificial Intelligence) final project. Compares **A\*** and a
-**graph-adapted Rapidly-exploring Random Tree (RRT)**, both implemented from
-scratch, for finding authorized paths between known entities (projects,
-documents, decisions, teams, people) in a synthetic organizational knowledge
-graph. Every node has a required clearance (0 Public, 1 Internal,
-2 Confidential, 3 Executive); nodes above the user's clearance act as
-obstacles and never appear in a returned path.
+CS152 (Artificial Intelligence) final project. An agent gets a task, such as "I'm preparing the
+Dispatch 3.0 launch, what should I know?", and has to collect a set of company documents that
+together cover every kind of information the task needs. It may only use documents the user is
+cleared to see, and it tries to use as few tokens of context as possible. **A\*** and **beam search**
+are both implemented from scratch and compared on the same problems.
+
+The company (Kestrel Route Systems) and all of its data are fictional.
+
+## How it works
+
+1. **Discovery (the graph).** The knowledge base is a graph of departments, employees, projects,
+   decisions, documents and topics, connected by relationships such as `authored_by`, `produced_by`,
+   `depends_on`, `supports` and `references`. Starting from the entity the task is about, a
+   breadth-first search follows relationships, in either direction, for up to 2 hops.
+   - It only steps on entities the user is cleared to see, so restricted projects and documents block
+     whole routes, not just themselves.
+   - It never walks through topic nodes, since those would link every document on a topic to every other.
+   - The documents it reaches are the candidates (`candidates.py`).
+2. **Selection (the search).** Each candidate that is current (not superseded or outdated) and covers
+   at least one requirement becomes an action. A\* or beam search then picks the cheapest combination
+   (`search.py`).
 
 ## Search problem
 
-- **Graph:** undirected G = (V, E). Nodes are entities (project, document, decision, team, person); edges are labelled relationships (`authored_by`, `depends_on`, ...). Every edge costs 1, so path cost = number of hops.
-- **Query:** a start node, a goal node, and a user clearance c in {0, 1, 2, 3}.
-- **States:** the current node. **Actions:** move along an edge to a neighbour the user can access (`c >= node clearance`). **Goal test:** current node == goal.
-- Both endpoints must be accessible. Unauthorized nodes never appear in a returned path or an RRT tree, and both algorithms use the same access check (`graph.authorized_neighbors`).
-- The graphs are synthetic: one hand-built fictional company graph (41 nodes) and seeded random sparse / dense / community graphs.
+- **State:** the set of requirements covered so far.
+  - Two packages that cover the same requirements have the same options left, so only the cheaper one is kept.
+  - The documents are recovered from parent pointers.
+- **Initial state:** nothing covered. **Goal:** every requirement covered.
+- **Actions:** add an accessible candidate document that covers at least one requirement not covered yet.
+  - So a document can't be picked twice.
+  - A document that adds nothing new is never picked.
+  - Limiting actions this way never removes the cheapest answer, because costs are positive.
+- **Cost:** the document's token count. Path cost is the package's total tokens.
+- **Optional token budget:** packages over the budget are not allowed.
+- **Impossible tasks:** if some requirement has no accessible document, the search reports which ones
+  are missing and returns the cheapest package covering the rest.
+- **Clearance:** 1 General, 2 Internal, 3 Confidential, 4 Restricted. A user sees an entity if their
+  clearance is at least the entity's.
+
+This is weighted set cover, which is NP-hard (Karp, 1972). In the worst case there are 2^R states for R requirements.
+
+## Algorithms
+
+- **A\*:** priority queue on f = g + h, where g is the tokens used so far.
+  - h(n) = the largest, over the missing requirements, of the cheapest document covering that requirement.
+  - h is **admissible**: any completion must include some document covering that requirement.
+    Taking the max rather than the sum matters, because one document can cover several requirements.
+  - h is **consistent**: adding document d either covers requirement r, so r's cheapest document
+    costs at most cost(d), or leaves r for h(next). Either way h(n) ≤ cost(d) + h(next).
+  - Because h is consistent, closed states never need reopening, and A\* returns an optimal package.
+  - `heuristic_kind="zero"` gives uniform-cost search, used as a baseline.
+- **Beam search:** the same states, successors, costs and f as A\*.
+  - At each depth (number of documents) it keeps only the best k states and throws the rest away.
+  - It remembers the cheapest complete package seen at any depth, because the first one found is not
+    always the cheapest.
+  - It is **not optimal**.
+  - Without a budget it always finds some package when one exists, since any partial package can be completed.
+  - With a budget it can fail (`beam_exhausted`) even when A\* finds a package.
+- **Complexity:** A\* expands at most 2^R states. Each expansion checks all C candidates (O(C·R))
+  and computes h (O(R)) for each successor. Beam search expands at most k states per depth, over at
+  most R depths: O(k·R·C) successors in total.
+
+## Data
+
+`company_data.py` is the hand-written company:
+- 8 departments, 19 employees, 12 projects, 13 decisions, 60 documents, 14 topics
+- 8 benchmark tasks
+
+`build_dataset.py` turns it into:
+- `data/company_base.json`
+- larger versions (`company_100/150/200.json`) that add more projects of the same kinds
+- brute-force ground truth for every task and clearance level (`ground_truth_*.json`)
+- a validation and summary report (`dataset_report.txt`)
+
+The JSON files are already committed. Rebuild them with:
+
+```bash
+python build_dataset.py
+```
 
 ## Setup
 
@@ -28,11 +92,21 @@ pip install -r requirements.txt
 
 ## Run
 
-Interactive demo (pick start, goal, clearance, and algorithm from numbered menus):
+Interactive prototype ("Latent"):
 
 ```bash
 python main.py
 ```
+
+You choose:
+- a task, or your own topics
+- the starting entity
+- an algorithm: A\*, beam search, or both compared at every clearance level
+- your clearance, the beam width and an optional token budget
+
+It shows the chosen documents, what each covers, the relationship route that found it, the total
+tokens, which requirements are covered or missing, and the search statistics. Use `python main.py 150`
+for the bigger company.
 
 Tests:
 
@@ -40,90 +114,60 @@ Tests:
 pytest -q
 ```
 
-Experiments (regenerates every CSV in `results/data/` and PNG in
-`results/figures/` with fixed seeds; about 5 minutes):
+Experiments (writes `results/data/*.csv` and `results/figures/*.png`):
 
 ```bash
 python experiments.py
 ```
 
-A fast smoke run with fewer trials (does not match the committed results):
+Add `--quick` for a smaller, faster run that doesn't match the committed results.
 
-```bash
-python experiments.py --quick
-```
+## Experiments
+
+Every algorithm runs on exactly the same candidates and costs for each instance:
+- A\* with h = 0
+- A\*
+- beam search with k = 1, 3, 5 and 10
+
+Runtimes are the median of 5 repeats, in seconds.
+
+- **A. Size:** the base, 100, 150 and 200-document companies.
+- **B. Number of requirements:** 2, 4, 6 and 8.
+- **C. Clearance 1–4:** the 8 benchmark tasks, plus random tasks.
+- **D. Beam width:** k = 1, 3, 5 and 10 on the 200-document company.
+- **E. Redundancy:**
+  - single-topic documents
+  - the original data
+  - a synthetic variant where documents share extra topics
+- **F. Token budget:** 1.0–1.5 × the optimal cost. This is where beam search can fail.
+
+The tasks in B to F are random, drawn with fixed seeds, and use starts that everyone can see.
+
+Summary columns that end in `_on_solvable` count only the instances A\* solved. `cost_ratio` is
+beam search's cost divided by A\*'s optimal cost.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `graph.py` | Organizational graph, clearance rules, example queries, synthetic graph generator (sparse / dense / community) |
-| `search.py` | A\* (h = 0 or landmark/ALT heuristic) and graph-adapted RRT |
-| `main.py` | Command-line demo |
-| `experiments.py` | Experiments 1–5 and all figures |
-| `test_search.py` | Graph, authorization and search correctness tests (NetworkX used as an independent oracle) |
-| `results/data/` | Experiment results (CSV) |
-| `results/figures/` | Figures (PNG) |
-
-## Algorithm notes
-
-These describe this implementation. V and E are the nodes and edges the user is allowed to use, k is the number of landmarks (4), and d is the largest node degree.
-
-- **A\*** is complete: the graph is finite and costs are positive. A closed node is never reopened, so A\* is optimal when h is **consistent** (admissible alone isn't enough here). h = 0, which is uniform-cost search, and the landmark h are both consistent.
-  - Time: each node is expanded at most once, so there are about 2E heap pushes. Old copies stay in the heap and are skipped. Each push is O(log V), and neighbour lists are sorted, giving O((V + E) log V + E·(cost of h)). h costs O(1) for h = 0 and O(k) for landmarks.
-  - Memory: g-scores, parents and the closed set are O(V). The heap can hold old copies, so O(V + E) in the worst case.
-- **Landmark heuristic:** h(n) = max over landmarks L of |d(L, goal) - d(L, n)|, with hop distances measured on the user's filtered graph.
-  - It is admissible and consistent by the triangle inequality, as long as every edge costs at least 1.
-  - Preprocessing is about 2k BFS runs, roughly O(k(V + E log d)) time, with O(kV) memory for the distance tables. This is separate from the search, and the experiments time it separately.
-- **Graph-adapted RRT** runs this loop each iteration:
-  1. Sample a random accessible node, or the goal with probability `goal_sample_rate`.
-  2. BFS from the sample until it hits the tree. The first tree node reached is the hop-nearest one.
-  3. Add that node's BFS predecessor: one real edge closer to the sample.
-
-  Each step adds exactly one new node, so the tree never has cycles. A tree node grows roughly in proportion to how many nodes are closest to it (ties are split at random), which is a graph version of RRT's Voronoi bias. That differs from BFS/DFS, which grow in queue order.
-  - Time: O(V log V) once to sort the allowed nodes, then O(V + E log d) per iteration for the BFS.
-  - Memory: O(V) for the tree, plus O(V) temporary for each BFS.
-- **What RRT guarantees:**
-  - **Not optimal:** it keeps the first path its tree hits and never rewires.
-  - **Can fail on a fixed budget:** with a fixed `max_iterations` it can fail even when a path exists.
-  - **Probabilistically complete:** this holds on our finite graph when the goal is reachable. While the goal isn't in the tree, sampling it always adds a node. That happens with probability p = rate + (1 - rate)/A each iteration, where A is the number of accessible nodes, so p > 0 even at rate 0. At most A - 1 additions are ever needed, so the chance of still failing goes to 0 as the budget grows. This says nothing about path length.
-  - **`goal_sample_rate = 1.0` is a special case:** only the goal is sampled, so every step moves one hop closer to it along a shortest path. It finds an optimal path in exactly d(start, goal) iterations, and never grows at all if the goal is unreachable.
-- **What the experiments show:** a 100% success rate over 30 seeds is evidence, not proof, that RRT always succeeds.
-
-## Outputs
-
-`python experiments.py` writes:
-
-- **`results/data/expN_*.csv`:** one row per algorithm run.
-  - `status` is `reachable`, `unreachable` (both endpoints accessible but no route) or `unauthorized_endpoint`.
-  - RRT `outcome` is `success`, `budget_exhausted`, `correct_failure` or `unauthorized_endpoint`.
-  - Runtimes are in seconds. A\* runtimes are medians of 20 repeats; RRT runtimes on reachable queries are medians of 5 repeats of the same seeded run.
-- **`results/data/*_summary.csv`:** one row per group.
-  - `_reachable` means the value only covers queries with a path.
-  - `_successes` means it only covers successful RRT runs.
-  - RRT medians include failed runs.
-  - Timing columns (all in seconds, all from the same graphs and queries):
-    - `astar_*_runtime_s`: search only.
-    - `landmark_median_preprocessing_s`: building the landmark tables once for a graph and clearance level.
-    - `..._plus_preprocessing_s`: building the tables and then answering one query. It is not spread over many queries; when the tables are reused, each extra query costs only the search-only time.
-    - `rrt_*_runtime_s`: the whole RRT call, including its setup and every nearest-node BFS.
-- **`results/figures/*.png`:** the figures, which state their units and which queries they include.
+| `access.py` | Clearance levels and the access rule |
+| `graph.py` | Loads a dataset into a NetworkX graph |
+| `candidates.py` | Discovery: BFS from the start entity, and turning documents into actions |
+| `search.py` | The problem definition, the heuristic, A\* and beam search |
+| `main.py` | Latent command-line prototype |
+| `experiments.py` | Experiments A–F and the figures |
+| `company_data.py` | The fictional company, by hand, plus the templates for the larger versions |
+| `build_dataset.py` | Builds `data/`: relationships, larger versions, ground truth, validation |
+| `test_search.py`, `test_dataset.py` | Tests, including A\* against brute force and ground truth |
 
 ## References
 
-Algorithms
-
-- Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. *IEEE Transactions on Systems Science and Cybernetics, 4*(2), 100–107. (A\*)
-- Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. Chapter 3. (uniform-cost search, A\*, admissible and consistent heuristics)
-- Goldberg, A. V., & Harrelson, C. (2005). Computing the shortest path: A\* search meets graph theory. *Proceedings of the 16th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)*, 156–165. (landmark/ALT heuristic, farthest landmark selection)
-- LaValle, S. M. (1998). *Rapidly-exploring random trees: A new tool for path planning* (Technical Report TR 98-11). Computer Science Department, Iowa State University. (RRT)
-- LaValle, S. M., & Kuffner, J. J. (2001). Randomized kinodynamic planning. *The International Journal of Robotics Research, 20*(5), 378–400. (RRT)
-- LaValle, S. M. (2006). *Planning Algorithms*. Cambridge University Press. Chapter 5. (sampling-based planning, RRT, goal bias)
-
-Software and tools
-
-- Hagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference (SciPy 2008)*, 11–15. (graph storage; shortest paths used only as a test oracle)
-- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. (figures)
-- Python Software Foundation. *heapq — Heap queue algorithm*. https://docs.python.org/3/library/heapq.html (A\* priority queue)
-- pytest documentation. https://docs.pytest.org (tests)
-- Okabe, M., & Ito, K. (2008). *Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people*. https://jfly.uni-koeln.de/color/ (figure colors)
+- Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. *IEEE Transactions on Systems Science and Cybernetics, 4*(2), 100–107.
+- Lowerre, B. T. (1976). *The HARPY speech recognition system* (PhD thesis). Carnegie Mellon University. (beam search)
+- Karp, R. M. (1972). Reducibility among combinatorial problems. In *Complexity of Computer Computations* (pp. 85–103). Plenum. (set cover is NP-hard)
+- Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. Chapters 3–4.
+- Hagberg, A. A., Schult, D. A., & Swart, P. J. (2008). Exploring network structure, dynamics, and function using NetworkX. *Proceedings of the 7th Python in Science Conference*, 11–15.
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95.
+- Python `heapq` documentation: https://docs.python.org/3/library/heapq.html
+- pytest documentation: https://docs.pytest.org
+- Okabe, M., & Ito, K. (2008). *Color Universal Design*. https://jfly.uni-koeln.de/color/ (figure colors)

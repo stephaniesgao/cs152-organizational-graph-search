@@ -1,271 +1,269 @@
-# A* and graph-adapted RRT. Both only ever move through nodes the user is allowed to see.
+# A* and beam search for picking the cheapest set of documents that covers everything a task needs.
+#
+# state: the set of requirements covered so far (a frozenset of topic ids).
+#   two packages that cover the same requirements have the same options left and the same
+#   remaining cost, so we only keep the cheaper one. the documents are recovered from parent pointers.
+# action: add a document that covers at least one requirement we don't have yet.
+# cost: the document's token count. path cost = total tokens in the package.
+#
+# this is weighted set cover, which is NP-hard (Karp 1972: https://doi.org/10.1007/978-1-4684-2001-2_9),
+# so in the worst case A* looks at up to 2^R states for R requirements.
+
+from __future__ import annotations
 
 import heapq  # https://docs.python.org/3/library/heapq.html
-import random  # https://docs.python.org/3/library/random.html
+import math
 import time
-from collections import deque  # https://docs.python.org/3/library/collections.html
-
-from graph import can_access, authorized_neighbors, path_cost
 
 
-def reconstruct_path(parents, goal):
-    # walk back from the goal to the start, then flip it
-    path = []
-    node = goal
-    while node is not None:
-        path.append(node)
-        node = parents[node]
-    path.reverse()
-    return path
+def make_problem(documents: dict, requirements, budget=None) -> dict:
+    # documents: {doc id: (tokens, topics)}, only documents the user can access
+    wanted = frozenset(requirements)
+    usable = {}
+    for doc_id in sorted(documents):
+        tokens, topics = documents[doc_id]
+        if tokens <= 0:
+            raise ValueError("token costs have to be positive: " + doc_id)
+        covers = frozenset(topics) & wanted
+        # documents that don't cover anything we need can never be a useful action
+        if covers:
+            usable[doc_id] = (tokens, covers)
+
+    # cheapest document for each requirement (used by the heuristic)
+    cheapest = {}
+    for req in wanted:
+        for tokens, covers in usable.values():
+            if req in covers and (req not in cheapest or tokens < cheapest[req]):
+                cheapest[req] = tokens
+
+    if budget is None:
+        budget = math.inf
+    return {"requirements": wanted, "documents": usable, "budget": budget, "cheapest": cheapest}
 
 
-# A*: https://doi.org/10.1109/TSSC.1968.300136
-# admissible/consistent heuristics: https://aima.cs.berkeley.edu/ (ch. 3)
-# complete: the graph is finite and costs are positive, so it always ends, and it finds a path if one exists.
-# optimal: this version never reopens a closed node, so h has to be consistent, not just admissible.
-#   h = 0 and the landmark h are both consistent.
-# time (this implementation): the closed set means each node is expanded at most once, so each edge is
-#   looked at at most twice. that's at most about 2E heap pushes (old copies stay in the heap and are
-#   skipped when popped), each O(log V), plus sorting each node's neighbors and one h call per push:
-#   O((V + E) log V + E * cost of h), where h costs O(1) for h = 0 and O(k) for k landmarks.
-# memory: g_score, parents and closed are O(V); the heap can hold old copies, so O(V + E) worst case.
-#   the landmark tables are built beforehand and counted separately.
-# nodes_expanded doesn't count the goal itself (we stop when it's popped).
-def astar(graph, start, goal, user_clearance, heuristic=None):
+# both algorithms use these same three functions, so they search the exact same problem
+
+def get_successors(problem: dict, state: frozenset) -> list:
+    # every document that adds something new. a document we already picked covers
+    # nothing new, so the same document can't be added twice.
+    result = []
+    for doc_id, (tokens, covers) in problem["documents"].items():
+        if not covers.issubset(state):
+            result.append((doc_id, state | covers, tokens))
+    return result
+
+
+def heuristic(problem: dict, state: frozenset, kind: str = "max") -> float:
+    # "max" = the most expensive "cheapest document" among the requirements still missing.
+    #   admissible: whatever we add later has to include some document covering that requirement.
+    #   (we take the max, not the sum, because one document can cover several requirements.)
+    #   consistent: adding a document d either covers requirement r, so r's cheapest document
+    #   costs at most cost(d), or leaves r missing, so h(next) still counts it. so h(n) <= cost(d) + h(next).
+    # "zero" = h is always 0, which turns A* into uniform-cost search.
+    # if a requirement has no document at all, the task can't be finished, so h is infinite.
+    biggest = 0
+    for req in problem["requirements"] - state:
+        if req not in problem["cheapest"]:
+            return math.inf
+        if kind == "max" and problem["cheapest"][req] > biggest:
+            biggest = problem["cheapest"][req]
+    return biggest
+
+
+def make_result(problem, found, documents, cost, covered, reason, stats, start_time):
+    return {
+        "found": found,
+        "documents": list(documents),
+        "cost": cost,
+        "covered": covered,
+        "missing": problem["requirements"] - covered,
+        "reason": reason,          # solved, uncoverable, over_budget or beam_exhausted
+        "expanded": stats["expanded"],
+        "generated": stats["generated"],
+        "peak_frontier": stats["peak_frontier"],
+        "level_sizes": stats.get("level_sizes", []),
+        "runtime": time.perf_counter() - start_time,
+    }
+
+
+def is_better_partial(new, old):
+    # for failed searches we report the package that covered the most (then the cheapest)
+    if old is None:
+        return True
+    if len(new["covered"]) != len(old["covered"]):
+        return len(new["covered"]) > len(old["covered"])
+    return new["cost"] < old["cost"]
+
+
+def coverable_part(problem: dict) -> dict:
+    # same problem, but only asking for the requirements that some document actually covers.
+    # used when the full task is impossible, so we can still return the best partial package.
+    reachable = frozenset()
+    for _, covers in problem["documents"].values():
+        reachable = reachable | covers
+    return make_problem(problem["documents"], reachable, problem["budget"])
+
+
+def partial_result(problem, sub_result):
+    # wraps the answer to the coverable part as a failed answer to the full task
+    sub_result["found"] = False
+    sub_result["reason"] = "uncoverable"
+    sub_result["missing"] = problem["requirements"] - sub_result["covered"]
+    return sub_result
+
+
+# A* (Hart, Nilsson and Raphael 1968: https://doi.org/10.1109/TSSC.1968.300136, AIMA ch. 3: https://aima.cs.berkeley.edu/)
+
+def reconstruct_documents(parents: dict, state: frozenset) -> list:
+    documents = []
+    while parents[state] is not None:
+        previous_state, doc_id = parents[state]
+        documents.append(doc_id)
+        state = previous_state
+    documents.reverse()
+    return documents
+
+
+def astar(problem: dict, heuristic_kind: str = "max") -> dict:
     start_time = time.perf_counter()
-    result = {"found": False, "path": None, "cost": None, "nodes_expanded": 0, "runtime": 0.0}
+    stats = {"expanded": 0, "generated": 0, "peak_frontier": 0}
+    start = frozenset()
 
-    # can't start from or go to a node you're not allowed to see
-    if not can_access(graph, start, user_clearance) or not can_access(graph, goal, user_clearance):
-        result["runtime"] = time.perf_counter() - start_time
-        return result
+    h_start = heuristic(problem, start, heuristic_kind)
+    if h_start == math.inf:
+        # some requirement has no accessible document: solve what we can and report the rest as missing
+        return partial_result(problem, astar(coverable_part(problem), heuristic_kind))
+    if h_start > problem["budget"]:
+        return make_result(problem, False, [], 0, start, "over_budget", stats, start_time)
 
-    # no heuristic = h(n) is always 0, which is just uniform-cost search
-    if heuristic is None:
-        def heuristic(node):
-            return 0
-
-    # step 1: set up the frontier (a heapq priority queue).
-    # the counter breaks ties so nodes never get compared
+    # step 1: frontier is a heap of (f, counter, g, state). the counter breaks ties so the order is fixed
     counter = 0
-    frontier = [(heuristic(start), counter, start)]
-    g_score = {start: 0}
+    frontier = [(h_start, counter, 0, start)]
+    best_g = {start: 0}
     parents = {start: None}
     closed = set()
-    nodes_expanded = 0
+    best_partial = None
 
     while frontier:
-        # step 2: pick the node with the smallest f = g + h
-        f, _, node = heapq.heappop(frontier)
-        if node in closed:
-            continue  # this is an old copy of a node we already expanded
-        closed.add(node)
+        if len(frontier) > stats["peak_frontier"]:
+            stats["peak_frontier"] = len(frontier)
 
-        # step 3: check for the goal when popped (not when pushed) so the path is optimal
-        if node == goal:
-            # step 6: rebuild the path
-            path = reconstruct_path(parents, goal)
-            result["found"] = True
-            result["path"] = path
-            result["cost"] = g_score[goal]
-            break
+        # step 2: pick the state with the lowest f = g + h
+        f, _, g, state = heapq.heappop(frontier)
 
-        nodes_expanded += 1
-        # step 4: look at neighbors the user is allowed to see
-        for neighbor in authorized_neighbors(graph, node, user_clearance):
-            # skipping closed nodes is fine because our heuristics are consistent
-            if neighbor in closed:
-                continue
-            # step 5: keep the cheaper way of getting to this neighbor
-            new_g = g_score[node] + graph.edges[node, neighbor].get("weight", 1)
-            if neighbor not in g_score or new_g < g_score[neighbor]:
-                g_score[neighbor] = new_g
-                parents[neighbor] = node
-                counter += 1
-                heapq.heappush(frontier, (new_g + heuristic(neighbor), counter, neighbor))
-
-    result["nodes_expanded"] = nodes_expanded
-    result["runtime"] = time.perf_counter() - start_time
-    return result
-
-
-def bfs_distances(graph, source, user_clearance):
-    # hop count from source to every node the user can reach (all our edges cost 1)
-    if not can_access(graph, source, user_clearance):
-        return {}
-    distances = {source: 0}
-    queue = deque([source])
-    while queue:
-        node = queue.popleft()
-        for neighbor in authorized_neighbors(graph, node, user_clearance):
-            if neighbor not in distances:
-                distances[neighbor] = distances[node] + 1
-                queue.append(neighbor)
-    return distances
-
-
-# landmark heuristic: https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory/
-# preprocessing: about 2k BFS runs (k - 1 while picking landmarks, k for the tables). each BFS is
-#   O(V + E log d) because neighbor lists get sorted (d = biggest degree), and picking also scans the
-#   nodes each round (O(k^2 V)), so roughly O(k (V + E log d)) time. the tables take O(k V) memory. we use k = 4.
-def choose_landmarks(graph, num_landmarks, user_clearance, seed=0):
-    # this is for spreading landmarks out: keep picking the node farthest from the ones we have
-    authorized = sorted(n for n in graph.nodes if can_access(graph, n, user_clearance))
-    if not authorized:
-        return []
-    rng = random.Random(seed)
-    landmarks = [rng.choice(authorized)]
-    # distance from each node to its closest landmark so far
-    # (infinity if no landmark reaches it, so other components get a landmark too)
-    closest = {}
-    for n in authorized:
-        closest[n] = float("inf")
-    while len(landmarks) < min(num_landmarks, len(authorized)):
-        newest = bfs_distances(graph, landmarks[-1], user_clearance)
-        for n in authorized:
-            if n in newest and newest[n] < closest[n]:
-                closest[n] = newest[n]
-        best_node = None
-        for n in authorized:
-            if n not in landmarks and (best_node is None or closest[n] > closest[best_node]):
-                best_node = n
-        landmarks.append(best_node)
-    return landmarks
-
-
-def compute_landmark_distances(graph, landmarks, user_clearance):
-    # this is the preprocessing step: one BFS per landmark
-    landmark_distances = {}
-    for landmark in landmarks:
-        landmark_distances[landmark] = bfs_distances(graph, landmark, user_clearance)
-    return landmark_distances
-
-
-def make_landmark_heuristic(landmark_distances, goal):
-    # h(n) = biggest |d(L, goal) - d(L, n)| over all landmarks L
-    # admissible: triangle inequality gives |d(L, goal) - d(L, n)| <= d(n, goal), as long as the
-    # distances come from the same filtered graph the user searches and every edge costs at least 1
-    # consistent: neighbors n, n' are in the same component so they use the same landmarks, and
-    # |d(L, n) - d(L, n')| <= 1 <= cost(n, n'), so h(n) <= cost(n, n') + h(n')
-    def heuristic(node):
-        best = 0
-        for distances in landmark_distances.values():
-            # skip landmarks that can't reach both nodes
-            if goal in distances and node in distances:
-                estimate = abs(distances[goal] - distances[node])
-                if estimate > best:
-                    best = estimate
-        return best
-    return heuristic
-
-
-# RRT: http://msl.cs.illinois.edu/~lavalle/papers/Lav98c.pdf
-# the step is always a node outside the tree (everything the BFS passed first was outside it),
-# so each extension adds exactly one new node with one parent and the tree can't get a cycle.
-# time: sorting the allowed nodes once is O(V log V), then each iteration's BFS is O(V + E log d) in the
-#   worst case, so O(V log V + I (V + E log d)) for I iterations.
-# memory: O(V) for the tree, plus O(V) for the BFS's temporary came_from dict.
-# here it's adapted to a graph: distance = hops, and steering = moving one edge
-def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
-    # BFS out from the sample one level at a time. the first tree node we hit is
-    # the closest one, and the node we reached it from is one step toward the sample.
-    if sample in tree_parents:
-        return sample, None, 0
-    came_from = {sample: None}
-    current_level = [sample]
-    nodes_visited = 0
-    while current_level:
-        next_level = []
-        nearest_candidates = []
-        for node in current_level:
-            nodes_visited += 1
-            for neighbor in authorized_neighbors(graph, node, user_clearance):
-                if neighbor in came_from:
-                    continue
-                came_from[neighbor] = node
-                if neighbor in tree_parents:
-                    nearest_candidates.append(neighbor)
-                else:
-                    next_level.append(neighbor)
-        if nearest_candidates:
-            # pick randomly when there's a tie, otherwise it'd always favor alphabetical order
-            if rng is None:
-                nearest = nearest_candidates[0]
-            else:
-                nearest = rng.choice(nearest_candidates)
-            return nearest, came_from[nearest], nodes_visited
-        current_level = next_level
-    # the sample can't be reached from the tree at all
-    return None, None, nodes_visited
-
-
-# not optimal: it keeps the first path the tree hits and never rewires, so it can be a detour.
-# not complete with a fixed budget: it can run out of iterations even when a path exists.
-# probabilistically complete (finite graph, goal reachable from start), with A = number of allowed nodes:
-#   - while the goal isn't in the tree, sampling the goal always adds one new node (the BFS from the
-#     goal reaches the tree, and the step is outside it).
-#   - the goal gets sampled with chance p = rate + (1 - rate) / A every iteration, whatever happened
-#     before. p > 0 for any rate, and when rate < 1 every allowed node has chance (1 - rate) / A.
-#   - the tree only grows inside the start's piece of the graph, so after at most A - 1 additions
-#     the goal must be in it.
-#   so P(not found after N iterations) <= P(fewer than A - 1 successes in N tries at chance p),
-#   which goes to 0 as N grows. this is only about finding *a* path, not a short one.
-# goal_sample_rate = 1.0 is a special case: only the goal is sampled, so every step moves one hop
-#   closer to it along a shortest path and it finds an optimal path in exactly d(start, goal)
-#   iterations. if the goal is unreachable the tree never grows at all.
-def rrt(graph, start, goal, user_clearance, max_iterations=1000,
-        goal_sample_rate=0.1, random_seed=None):
-    start_time = time.perf_counter()
-    result = {"found": False, "path": None, "cost": None, "iterations": 0,
-              "tree_size": 0, "bfs_nodes_visited": 0, "runtime": 0.0, "parents": {}}
-    if not can_access(graph, start, user_clearance) or not can_access(graph, goal, user_clearance):
-        result["runtime"] = time.perf_counter() - start_time
-        return result
-
-    rng = random.Random(random_seed)
-    # sorted so the same seed always gives the same samples
-    authorized = sorted(n for n in graph.nodes if can_access(graph, n, user_clearance))
-    tree_parents = {start: None}
-    bfs_nodes_visited = 0
-    iterations = 0
-    found = (start == goal)
-
-    while not found and iterations < max_iterations:
-        iterations += 1
-        # step 1: pick a random node, or the goal some of the time (goal bias: http://lavalle.pl/planning/ch5.pdf)
-        if rng.random() < goal_sample_rate:
-            sample = goal
-        else:
-            sample = rng.choice(authorized)
-
-        # steps 2 and 3: find the nearest tree node and take one step toward the sample
-        nearest, new_node, visited = nearest_and_steer(graph, tree_parents, sample,
-                                                       user_clearance, rng)
-        bfs_nodes_visited += visited
-        if new_node is None:
-            continue  # sample is already in the tree or can't be reached
-
-        # step 4: permission check (like a collision check). the BFS already
-        # avoids restricted nodes, this just makes the rule obvious
-        if not can_access(graph, new_node, user_clearance) or not graph.has_edge(nearest, new_node):
+        # skip old copies of a state we already reached more cheaply
+        if state in closed or g > best_g[state]:
             continue
 
-        # step 5: add the new node to the tree
-        tree_parents[new_node] = nearest
+        # step 3: goal test when popped (not when pushed) so a cheaper package can't be missed
+        if state == problem["requirements"]:
+            documents = reconstruct_documents(parents, state)
+            return make_result(problem, True, documents, g, state, "solved", stats, start_time)
 
-        # step 6: did we reach the goal?
-        if new_node == goal:
-            found = True
+        closed.add(state)
+        stats["expanded"] += 1
+        partial = {"covered": state, "cost": g}
+        if is_better_partial(partial, best_partial):
+            best_partial = partial
+            best_partial["documents"] = reconstruct_documents(parents, state)
 
-    if found:
-        # step 7: rebuild the path
-        path = reconstruct_path(tree_parents, goal)
-        result["found"] = True
-        result["path"] = path
-        result["cost"] = path_cost(graph, path)
-    result["iterations"] = iterations
-    result["tree_size"] = len(tree_parents)
-    result["bfs_nodes_visited"] = bfs_nodes_visited
-    result["parents"] = tree_parents
-    result["runtime"] = time.perf_counter() - start_time
-    return result
+        # step 4: expand
+        for doc_id, next_state, tokens in get_successors(problem, state):
+            stats["generated"] += 1
+            new_g = g + tokens
+            # closed states never need reopening because the heuristic is consistent
+            if next_state in closed:
+                continue
+            if next_state in best_g and new_g >= best_g[next_state]:
+                continue
+            h = heuristic(problem, next_state, heuristic_kind)
+            # step 5: drop anything that can't fit the budget (safe since h never overestimates)
+            if new_g + h > problem["budget"]:
+                continue
+            # step 6: remember the cheaper route and add it to the frontier
+            best_g[next_state] = new_g
+            parents[next_state] = (state, doc_id)
+            counter += 1
+            heapq.heappush(frontier, (new_g + h, counter, new_g, next_state))
+
+    # frontier is empty: every package that covers everything goes over the budget
+    return make_result(problem, False, best_partial["documents"], best_partial["cost"],
+                       best_partial["covered"], "over_budget", stats, start_time)
+
+
+# beam search (Lowerre 1976, the Harpy speech system; AIMA ch. 4 "local beam search").
+# same states, successors, costs and f = g + h as A*. the only difference: at each depth it keeps
+# just the best `width` states and throws the rest away, so it can miss the cheapest package.
+
+def beam_search(problem: dict, width: int, heuristic_kind: str = "max") -> dict:
+    if width < 1:
+        raise ValueError("beam width has to be at least 1")
+    start_time = time.perf_counter()
+    stats = {"expanded": 0, "generated": 0, "peak_frontier": 0, "level_sizes": []}
+    start = frozenset()
+
+    h_start = heuristic(problem, start, heuristic_kind)
+    if h_start == math.inf:
+        return partial_result(problem, beam_search(coverable_part(problem), width, heuristic_kind))
+    if h_start > problem["budget"]:
+        return make_result(problem, False, [], 0, start, "over_budget", stats, start_time)
+
+    # nothing to find (a task with no requirements)
+    if start == problem["requirements"]:
+        return make_result(problem, True, [], 0, start, "solved", stats, start_time)
+
+    # each beam entry is (g, state, documents picked so far)
+    beam = [(0, start, [])]
+    best_goal = None        # cheapest complete package seen at any depth
+    best_partial = None
+
+    # every step covers at least one new requirement, so this runs at most R times
+    while beam:
+        stats["level_sizes"].append(len(beam))
+        next_level = {}     # state -> (g, documents), keeping the cheaper one if two packages tie
+
+        for g, state, documents in beam:
+            stats["expanded"] += 1
+            partial = {"covered": state, "cost": g, "documents": documents}
+            if is_better_partial(partial, best_partial):
+                best_partial = partial
+
+            for doc_id, next_state, tokens in get_successors(problem, state):
+                stats["generated"] += 1
+                new_g = g + tokens
+                f = new_g + heuristic(problem, next_state, heuristic_kind)
+                if f > problem["budget"]:
+                    continue
+                # can't beat a complete package we already found
+                if best_goal is not None and f >= best_goal[0]:
+                    continue
+                new_documents = documents + [doc_id]
+                if next_state == problem["requirements"]:
+                    # the first goal isn't always the cheapest, so save it and keep searching
+                    best_goal = (new_g, next_state, new_documents)
+                    continue
+                if next_state not in next_level or new_g < next_level[next_state][0]:
+                    next_level[next_state] = (new_g, new_documents)
+
+        if len(next_level) > stats["peak_frontier"]:
+            stats["peak_frontier"] = len(next_level)
+
+        # score the candidates and keep the best `width` of them
+        scored = []
+        for state, (g, documents) in next_level.items():
+            f = g + heuristic(problem, state, heuristic_kind)
+            if best_goal is None or f < best_goal[0]:
+                # ties are broken by g, then by the documents' names, so every run gives the same answer
+                scored.append((f, g, sorted(documents), state, documents))
+        scored.sort(key=lambda entry: (entry[0], entry[1], entry[2]))
+        beam = []
+        for _, g, _, state, documents in scored[:width]:
+            beam.append((g, state, documents))
+
+    if best_goal is not None:
+        g, state, documents = best_goal
+        return make_result(problem, True, documents, g, state, "solved", stats, start_time)
+    # with no budget this can't happen if every requirement has a document (any partial package
+    # can be finished). with a budget, the beam can throw away every route that would fit.
+    return make_result(problem, False, best_partial["documents"], best_partial["cost"],
+                       best_partial["covered"], "beam_exhausted", stats, start_time)

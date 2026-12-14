@@ -1,0 +1,98 @@
+KNOWLEDGE BASE REPORT (made by build_dataset.py; the company and all its data are fictional)
+
+Kestrel Route Systems (B2B SaaS for logistics). Kestrel Route Systems (about 420 employees, founded 2016) sells cloud software to regional delivery fleets: Kestrel Dispatch assigns jobs to drivers in real time, RouteIQ optimizes routes, and the Fleet Mobile App is what drivers use on the road. Customers are mid-market carriers, grocery and parcel fleets in North America, with EU expansion planned for 2027. Revenue is subscription-based; a usage-based pricing pilot ran in 2026 with mixed results.
+
+DEP-ENG Application Engineering: Builds Kestrel Dispatch, RouteIQ, the Fleet Mobile App and the public API; owns application on-call. Members: Priya Raman, Marcus Webb, Lena Okafor. Owns: RouteIQ Optimizer Rewrite, Fleet Mobile App v2.
+DEP-INFRA Infrastructure & Reliability: Runs the AWS platform, the Kubernetes clusters, observability and cloud cost management. Members: Tomas Varga, Aiko Tanaka. Owns: Kubernetes Platform Migration, EU Data Residency Expansion.
+DEP-PROD Product Management & Design: Owns the roadmap, product requirements, pricing packaging with Finance, and user research. Members: Daniel Reyes, Hannah Schultz, Omar Haddad. Owns: Dispatch 3.0 Launch.
+DEP-DATA Data Science & Analytics: Runs the telemetry data platform, builds routing and churn models, and produces company analytics. Members: Grace Liu, Samuel Adeyemi. Owns: Telemetry Data Platform, Driver Insights Dashboard.
+DEP-SEC Security & Compliance: Security engineering, incident response, SOC 2, privacy and data-residency compliance. Members: Nadia Petrova, Ethan Brooks, Sofia Marino. Owns: SOC 2 Type II Certification, SSO & Identity Overhaul.
+DEP-CS Customer Success & Support: Onboarding, renewals, the support desk and the at-risk account program. Members: Jamal Carter, Rosa Delgado. Owns: Churn Reduction Initiative.
+DEP-FIN Finance: FP&A, pricing economics, budgeting, cloud cost forecasting and corporate development. Members: Victor Lindqvist, Mei Chen. Owns: Usage-Based Pricing Pilot, Project Halyard.
+DEP-GTM Marketing & Sales: Product marketing, launch campaigns, competitive intelligence and sales engineering. Members: Chloe Bennett, Arjun Mehta. Owns: none.
+
+Dataset base (60 documents)
+  126 nodes: 8 departments, 19 employees, 12 projects, 13 decisions, 60 documents, 14 topics
+  534 relationships = 378 organizational + 156 topic links (covers, expert_in)
+  by type: authored_by 60, collaborates_with 14, contributes_to 80, covers 114, decided_by 18, depends_on 7, expert_in 42, member_of 19, owned_by 12, produced_by 58, references 43, related_to 38, supersedes 4, supports 25
+  connected components without topics: 1 (sizes [112]); mean degree 6.7; average distance 2.88 hops
+  documents on several projects: 15, on several topics: 44; decisions with several supporting documents: 9
+  tokens per document: min 900, median 3400, max 9800; documents by clearance 1-4: [14, 29, 11, 6]
+  validation: no problems found
+
+Dataset 100 (105 documents)
+  191 nodes: 8 departments, 23 employees, 20 projects, 21 decisions, 105 documents, 14 topics
+  842 relationships = 604 organizational + 238 topic links (covers, expert_in)
+  by type: authored_by 105, collaborates_with 14, contributes_to 133, covers 192, decided_by 26, depends_on 15, expert_in 46, member_of 23, owned_by 20, produced_by 103, references 69, related_to 47, supersedes 8, supports 41
+  connected components without topics: 1 (sizes [177]); mean degree 6.8; average distance 3.06 hops
+  documents on several projects: 15, on several topics: 76; decisions with several supporting documents: 17
+  tokens per document: min 900, median 3200, max 9800; documents by clearance 1-4: [24, 47, 25, 9]
+  validation: no problems found
+
+Dataset 150 (152 documents)
+  261 nodes: 8 departments, 28 employees, 29 projects, 30 decisions, 152 documents, 14 topics
+  1184 relationships = 858 organizational + 326 topic links (covers, expert_in)
+  by type: authored_by 152, collaborates_with 14, contributes_to 195, covers 275, decided_by 35, depends_on 24, expert_in 51, member_of 28, owned_by 29, produced_by 150, references 104, related_to 60, supersedes 8, supports 59
+  connected components without topics: 1 (sizes [247]); mean degree 6.9; average distance 3.13 hops
+  documents on several projects: 15, on several topics: 110; decisions with several supporting documents: 26
+  tokens per document: min 900, median 3100, max 9800; documents by clearance 1-4: [38, 63, 37, 14]
+  validation: no problems found
+
+Dataset 200 (203 documents)
+  334 nodes: 8 departments, 32 employees, 38 projects, 39 decisions, 203 documents, 14 topics
+  1546 relationships = 1123 organizational + 423 topic links (covers, expert_in)
+  by type: authored_by 203, collaborates_with 14, contributes_to 256, covers 368, decided_by 44, depends_on 33, expert_in 55, member_of 32, owned_by 38, produced_by 201, references 135, related_to 78, supersedes 12, supports 77
+  connected components without topics: 1 (sizes [320]); mean degree 7.0; average distance 3.19 hops
+  documents on several projects: 15, on several topics: 150; decisions with several supporting documents: 35
+  tokens per document: min 900, median 2900, max 9800; documents by clearance 1-4: [49, 81, 57, 16]
+  validation: no problems found
+
+Benchmark tasks (base dataset, discovery radius 2 hops)
+TASK-1 dispatch_launch_prep, start PRJ-01: I'm preparing the Dispatch 3.0 launch. What should I know from the company's previous launch and pricing experience?
+  requirements: launch_strategy, customer_feedback, pricing, project_timeline
+  clearance 1: impossible: nothing reachable covers pricing (15 relevant documents withheld)
+  clearance 2: achievable; optimal 6100 tokens = DOC-008 + DOC-043 + DOC-046; 13 relevant documents, 27 minimal covers, 5 withheld
+  clearance 3: achievable; optimal 6100 tokens = DOC-008 + DOC-043 + DOC-046; 16 relevant documents, 54 minimal covers, 2 withheld
+  clearance 4: achievable; optimal 5000 tokens = DOC-008 + DOC-043 + DOC-047; 18 relevant documents, 78 minimal covers, 0 withheld
+TASK-2 credential_incident_review, start PRJ-10: Investigate the 2025 credential-stuffing incident: what happened, how customers were affected, and what controls changed.
+  requirements: incident_history, security, customer_feedback, compliance
+  clearance 1: impossible: nothing reachable covers customer_feedback, incident_history (9 relevant documents withheld)
+  clearance 2: achievable; optimal 5100 tokens = DOC-027 + DOC-028 + DOC-031; 7 relevant documents, 6 minimal covers, 4 withheld
+  clearance 3: achievable; optimal 5100 tokens = DOC-027 + DOC-028 + DOC-031; 9 relevant documents, 9 minimal covers, 2 withheld
+  clearance 4: achievable; optimal 5100 tokens = DOC-027 + DOC-028 + DOC-031; 11 relevant documents, 14 minimal covers, 0 withheld
+TASK-3 eu_infrastructure_plan, start PRJ-03: Plan the infrastructure migration for the EU data residency region.
+  requirements: infrastructure, compliance, financial_planning, security
+  clearance 1: impossible: nothing reachable covers compliance, financial_planning (20 relevant documents withheld)
+  clearance 2: impossible: nothing reachable covers compliance (14 relevant documents withheld)
+  clearance 3: achievable; optimal 6900 tokens = DOC-028 + DOC-051 + DOC-052; 18 relevant documents, 22 minimal covers, 4 withheld
+  clearance 4: achievable; optimal 6300 tokens = DOC-028 + DOC-052 + DOC-054; 22 relevant documents, 52 minimal covers, 0 withheld
+TASK-4 churn_investigation, start PRJ-06: Why are SMB customers churning, and what is it costing us?
+  requirements: data_analytics, customer_feedback, financial_planning, product_strategy
+  clearance 1: impossible: nothing reachable covers financial_planning, product_strategy (18 relevant documents withheld)
+  clearance 2: achievable; optimal 6500 tokens = DOC-031 + DOC-037 + DOC-058; 17 relevant documents, 114 minimal covers, 4 withheld
+  clearance 3: achievable; optimal 5200 tokens = DOC-039 + DOC-041; 20 relevant documents, 267 minimal covers, 1 withheld
+  clearance 4: achievable; optimal 5200 tokens = DOC-039 + DOC-041; 21 relevant documents, 356 minimal covers, 0 withheld
+TASK-5 pricing_strategy_review, start EMP-18: Review our pricing strategy before the next packaging change.
+  requirements: pricing, customer_research, financial_planning, launch_strategy
+  clearance 1: impossible: nothing reachable covers customer_research, financial_planning, pricing (16 relevant documents withheld)
+  clearance 2: achievable; optimal 6400 tokens = DOC-006 + DOC-045 + DOC-058; 7 relevant documents, 4 minimal covers, 10 withheld
+  clearance 3: achievable; optimal 5900 tokens = DOC-006 + DOC-045 + DOC-051; 15 relevant documents, 36 minimal covers, 2 withheld
+  clearance 4: achievable; optimal 5600 tokens = DOC-006 + DOC-045 + DOC-047; 17 relevant documents, 44 minimal covers, 0 withheld
+TASK-6 driver_insights_failure, start PRJ-09: Why did the Driver Insights Dashboard fail, and what did it cost?
+  requirements: product_strategy, customer_research, financial_planning, data_analytics, project_timeline
+  clearance 1: impossible: nothing reachable covers financial_planning, product_strategy, project_timeline (16 relevant documents withheld)
+  clearance 2: achievable; optimal 9200 tokens = DOC-037 + DOC-049 + DOC-058; 10 relevant documents, 24 minimal covers, 8 withheld
+  clearance 3: achievable; optimal 7200 tokens = DOC-041 + DOC-049; 18 relevant documents, 113 minimal covers, 0 withheld
+  clearance 4: achievable; optimal 7200 tokens = DOC-041 + DOC-049; 18 relevant documents, 113 minimal covers, 0 withheld
+TASK-7 routeiq_change_evaluation, start PRJ-02: Evaluate the proposed RouteIQ re-optimization change: architecture, performance data, platform impact and schedule.
+  requirements: technical_architecture, data_analytics, infrastructure, project_timeline
+  clearance 1: achievable; optimal 9600 tokens = DOC-008 + DOC-013 + DOC-037; 4 relevant documents, 1 minimal covers, 13 withheld
+  clearance 2: achievable; optimal 8100 tokens = DOC-008 + DOC-015 + DOC-036; 15 relevant documents, 66 minimal covers, 2 withheld
+  clearance 3: achievable; optimal 8100 tokens = DOC-008 + DOC-015 + DOC-036; 16 relevant documents, 80 minimal covers, 1 withheld
+  clearance 4: achievable; optimal 8100 tokens = DOC-008 + DOC-015 + DOC-036; 17 relevant documents, 94 minimal covers, 0 withheld
+TASK-8 observability_onboarding, start DEP-INFRA: I'm a new platform engineer. What are our architecture, infrastructure and security basics?
+  requirements: infrastructure, technical_architecture, security
+  clearance 1: achievable; optimal 3800 tokens = DOC-022 + DOC-028; 4 relevant documents, 4 minimal covers, 14 withheld
+  clearance 2: achievable; optimal 3800 tokens = DOC-022 + DOC-028; 12 relevant documents, 22 minimal covers, 6 withheld
+  clearance 3: achievable; optimal 3800 tokens = DOC-022 + DOC-028; 17 relevant documents, 58 minimal covers, 1 withheld
+  clearance 4: achievable; optimal 3800 tokens = DOC-022 + DOC-028; 18 relevant documents, 75 minimal covers, 0 withheld
