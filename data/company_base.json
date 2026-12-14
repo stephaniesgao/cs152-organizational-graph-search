@@ -2439,3122 +2439,2602 @@
   {
    "source": "EMP-01",
    "target": "DEP-ENG",
-   "type": "member_of",
-   "description": "Chief Technology Officer"
+   "type": "member_of"
   },
   {
    "source": "EMP-01",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-01",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-01",
    "target": "PRJ-12",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-01",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-01",
    "target": "infrastructure",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-02",
    "target": "DEP-ENG",
-   "type": "member_of",
-   "description": "Staff Backend Engineer"
+   "type": "member_of"
   },
   {
    "source": "EMP-02",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-02",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-02",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-02",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-02",
    "target": "incident_history",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-03",
    "target": "DEP-ENG",
-   "type": "member_of",
-   "description": "Engineering Manager, Mobile & Identity"
+   "type": "member_of"
   },
   {
    "source": "EMP-03",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-03",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-03",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-03",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-03",
    "target": "security",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-03",
    "target": "project_timeline",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-04",
    "target": "DEP-INFRA",
-   "type": "member_of",
-   "description": "SRE Lead"
+   "type": "member_of"
   },
   {
    "source": "EMP-04",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-04",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-04",
    "target": "infrastructure",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-04",
    "target": "incident_history",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-05",
    "target": "DEP-INFRA",
-   "type": "member_of",
-   "description": "Platform Engineer"
+   "type": "member_of"
   },
   {
    "source": "EMP-05",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-05",
    "target": "PRJ-05",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-05",
    "target": "infrastructure",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-05",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-06",
    "target": "DEP-PROD",
-   "type": "member_of",
-   "description": "VP of Product"
+   "type": "member_of"
   },
   {
    "source": "EMP-06",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-06",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-06",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-06",
    "target": "product_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-06",
    "target": "launch_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-07",
    "target": "DEP-PROD",
-   "type": "member_of",
-   "description": "Senior Product Manager"
+   "type": "member_of"
   },
   {
    "source": "EMP-07",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-07",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-07",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-07",
    "target": "product_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-07",
    "target": "launch_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-07",
    "target": "customer_research",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-08",
    "target": "DEP-PROD",
-   "type": "member_of",
-   "description": "UX Researcher"
+   "type": "member_of"
   },
   {
    "source": "EMP-08",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-08",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-08",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-08",
    "target": "customer_research",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-09",
    "target": "DEP-DATA",
-   "type": "member_of",
-   "description": "Head of Data Science"
+   "type": "member_of"
   },
   {
    "source": "EMP-09",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-09",
    "target": "PRJ-05",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-09",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-09",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-09",
    "target": "data_analytics",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-09",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-10",
    "target": "DEP-DATA",
-   "type": "member_of",
-   "description": "Senior Data Analyst"
+   "type": "member_of"
   },
   {
    "source": "EMP-10",
    "target": "PRJ-05",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-10",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-10",
    "target": "data_analytics",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-10",
    "target": "customer_feedback",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-11",
    "target": "DEP-SEC",
-   "type": "member_of",
-   "description": "Chief Information Security Officer"
+   "type": "member_of"
   },
   {
    "source": "EMP-11",
    "target": "PRJ-04",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-11",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-11",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-11",
    "target": "security",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-11",
    "target": "compliance",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-11",
    "target": "incident_history",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-12",
    "target": "DEP-SEC",
-   "type": "member_of",
-   "description": "Senior Security Engineer"
+   "type": "member_of"
   },
   {
    "source": "EMP-12",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-12",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-12",
    "target": "security",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-12",
    "target": "infrastructure",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-12",
    "target": "incident_history",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-13",
    "target": "DEP-SEC",
-   "type": "member_of",
-   "description": "Compliance Manager"
+   "type": "member_of"
   },
   {
    "source": "EMP-13",
    "target": "PRJ-04",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-13",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-13",
    "target": "compliance",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-14",
    "target": "DEP-CS",
-   "type": "member_of",
-   "description": "Head of Customer Success"
+   "type": "member_of"
   },
   {
    "source": "EMP-14",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-14",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-14",
    "target": "customer_feedback",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-14",
    "target": "product_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-15",
    "target": "DEP-CS",
-   "type": "member_of",
-   "description": "Support Operations Lead"
+   "type": "member_of"
   },
   {
    "source": "EMP-15",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-15",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-15",
    "target": "customer_feedback",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-15",
    "target": "incident_history",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-16",
    "target": "DEP-FIN",
-   "type": "member_of",
-   "description": "Chief Financial Officer"
+   "type": "member_of"
   },
   {
    "source": "EMP-16",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-16",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-16",
    "target": "PRJ-12",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-16",
    "target": "financial_planning",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-16",
    "target": "pricing",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-17",
    "target": "DEP-FIN",
-   "type": "member_of",
-   "description": "FP&A Manager"
+   "type": "member_of"
   },
   {
    "source": "EMP-17",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-17",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-17",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-17",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-17",
    "target": "financial_planning",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-17",
    "target": "pricing",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-17",
    "target": "data_analytics",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-18",
    "target": "DEP-GTM",
-   "type": "member_of",
-   "description": "Product Marketing Manager"
+   "type": "member_of"
   },
   {
    "source": "EMP-18",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-18",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-18",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-18",
    "target": "launch_strategy",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-18",
    "target": "pricing",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-18",
    "target": "customer_research",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-19",
    "target": "DEP-GTM",
-   "type": "member_of",
-   "description": "Sales Engineering Lead"
+   "type": "member_of"
   },
   {
    "source": "EMP-19",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-19",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "works on the project"
+   "type": "contributes_to"
   },
   {
    "source": "EMP-19",
    "target": "technical_architecture",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "EMP-19",
    "target": "customer_feedback",
-   "type": "expert_in",
-   "description": "named area of expertise"
+   "type": "expert_in"
   },
   {
    "source": "PRJ-01",
    "target": "DEP-PROD",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-ENG",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-GTM",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-CS",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-FIN",
    "target": "PRJ-01",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-01",
    "target": "PRJ-02",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-01",
    "target": "PRJ-03",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-01",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "overlapping scope or customers"
+   "type": "related_to"
   },
   {
    "source": "PRJ-01",
    "target": "PRJ-08",
-   "type": "related_to",
-   "description": "overlapping scope or customers"
+   "type": "related_to"
   },
   {
    "source": "PRJ-02",
    "target": "DEP-ENG",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-DATA",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-INFRA",
    "target": "PRJ-02",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-02",
    "target": "PRJ-05",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-03",
    "target": "DEP-INFRA",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-ENG",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-SEC",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-FIN",
    "target": "PRJ-03",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-03",
    "target": "PRJ-11",
-   "type": "related_to",
-   "description": "overlapping scope or customers"
+   "type": "related_to"
   },
   {
    "source": "PRJ-04",
    "target": "DEP-SEC",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-INFRA",
    "target": "PRJ-04",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-ENG",
    "target": "PRJ-04",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-04",
    "target": "PRJ-10",
-   "type": "related_to",
-   "description": "overlapping scope or customers"
+   "type": "related_to"
   },
   {
    "source": "PRJ-05",
    "target": "DEP-DATA",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-INFRA",
    "target": "PRJ-05",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-ENG",
    "target": "PRJ-05",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-06",
    "target": "DEP-CS",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-DATA",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-PROD",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-FIN",
    "target": "PRJ-06",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-06",
    "target": "PRJ-05",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-06",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "overlapping scope or customers"
+   "type": "related_to"
   },
   {
    "source": "PRJ-07",
    "target": "DEP-FIN",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-GTM",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-PROD",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-CS",
    "target": "PRJ-07",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-08",
    "target": "DEP-ENG",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-PROD",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-GTM",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-CS",
    "target": "PRJ-08",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-09",
    "target": "DEP-DATA",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-PROD",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-FIN",
    "target": "PRJ-09",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-09",
    "target": "PRJ-05",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-10",
    "target": "DEP-SEC",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-ENG",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-CS",
    "target": "PRJ-10",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-11",
    "target": "DEP-INFRA",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEP-SEC",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-FIN",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "DEP-GTM",
    "target": "PRJ-11",
-   "type": "contributes_to",
-   "description": "participating department"
+   "type": "contributes_to"
   },
   {
    "source": "PRJ-11",
    "target": "PRJ-03",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-11",
    "target": "PRJ-04",
-   "type": "depends_on",
-   "description": "needs this project's output"
+   "type": "depends_on"
   },
   {
    "source": "PRJ-12",
    "target": "DEP-FIN",
-   "type": "owned_by",
-   "description": "owning department"
+   "type": "owned_by"
   },
   {
    "source": "DEC-01",
    "target": "EMP-04",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-01",
    "target": "EMP-01",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-01",
    "target": "PRJ-03",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-018",
    "target": "DEC-01",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-02",
    "target": "EMP-06",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-02",
    "target": "PRJ-09",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-049",
    "target": "DEC-02",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-050",
    "target": "DEC-02",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-051",
    "target": "DEC-02",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-03",
    "target": "EMP-16",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-03",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-046",
    "target": "DEC-03",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-047",
    "target": "DEC-03",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-04",
    "target": "EMP-16",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-04",
    "target": "EMP-06",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-04",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-044",
    "target": "DEC-04",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-045",
    "target": "DEC-04",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-05",
    "target": "EMP-11",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-05",
    "target": "PRJ-10",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-030",
    "target": "DEC-05",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-031",
    "target": "DEC-05",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-06",
    "target": "EMP-06",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-06",
    "target": "PRJ-01",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DEC-06",
    "target": "PRJ-02",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-001",
    "target": "DEC-06",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-009",
    "target": "DEC-06",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-015",
    "target": "DEC-06",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-07",
    "target": "EMP-09",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-07",
    "target": "EMP-05",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-07",
    "target": "PRJ-05",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-036",
    "target": "DEC-07",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-08",
    "target": "EMP-16",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-08",
    "target": "PRJ-11",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-052",
    "target": "DEC-08",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-053",
    "target": "DEC-08",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-054",
    "target": "DEC-08",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-09",
    "target": "EMP-03",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-09",
    "target": "EMP-07",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-09",
    "target": "PRJ-08",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-002",
    "target": "DEC-09",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-006",
    "target": "DEC-09",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-10",
    "target": "EMP-14",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-10",
    "target": "PRJ-06",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-039",
    "target": "DEC-10",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-042",
    "target": "DEC-10",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-11",
    "target": "EMP-16",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-11",
    "target": "PRJ-12",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-055",
    "target": "DEC-11",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-12",
    "target": "EMP-04",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-12",
    "target": "PRJ-03",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DEC-12",
    "target": "PRJ-05",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-022",
    "target": "DEC-12",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DEC-13",
    "target": "EMP-01",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-13",
    "target": "EMP-03",
-   "type": "decided_by",
-   "description": "accountable for the decision"
+   "type": "decided_by"
   },
   {
    "source": "DEC-13",
    "target": "PRJ-02",
-   "type": "related_to",
-   "description": "decision about this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-013",
    "target": "DEC-13",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-014",
    "target": "DEC-13",
-   "type": "supports",
-   "description": "evidence used for the decision"
+   "type": "supports"
   },
   {
    "source": "DOC-001",
    "target": "EMP-07",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-001",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-001",
    "target": "PRJ-01",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-001",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-001",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-001",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-001",
    "target": "DOC-003",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-001",
    "target": "DOC-005",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-002",
    "target": "EMP-18",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-002",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-002",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-002",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-003",
    "target": "EMP-15",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-003",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-003",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-004",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-004",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-004",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-005",
    "target": "EMP-02",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-005",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-005",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-005",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-006",
    "target": "EMP-03",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-006",
    "target": "PRJ-08",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-006",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-006",
    "target": "DOC-002",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-007",
    "target": "EMP-07",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-007",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-007",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-007",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-007",
    "target": "DOC-011",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-007",
    "target": "DOC-046",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-008",
    "target": "EMP-18",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-008",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-008",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-008",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-008",
    "target": "DOC-012",
-   "type": "supersedes",
-   "description": "newer version"
+   "type": "supersedes"
   },
   {
    "source": "DOC-008",
    "target": "DOC-001",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-009",
    "target": "EMP-06",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-009",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-009",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-009",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-009",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-009",
    "target": "DOC-010",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-009",
    "target": "DOC-015",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-010",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-010",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-010",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-010",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-010",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-010",
    "target": "DOC-044",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-010",
    "target": "DOC-046",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-011",
    "target": "EMP-02",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-011",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-011",
    "target": "PRJ-02",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-011",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-011",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-011",
    "target": "DOC-013",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-011",
    "target": "DOC-035",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-012",
    "target": "EMP-18",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-012",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-012",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-013",
    "target": "EMP-02",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-013",
    "target": "PRJ-02",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-013",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-013",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-013",
    "target": "DOC-016",
-   "type": "supersedes",
-   "description": "newer version"
+   "type": "supersedes"
   },
   {
    "source": "DOC-014",
    "target": "EMP-03",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-014",
    "target": "PRJ-02",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-014",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-014",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-014",
    "target": "DOC-013",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-015",
    "target": "EMP-09",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-015",
    "target": "PRJ-02",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-015",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-015",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-016",
    "target": "EMP-02",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-016",
    "target": "PRJ-02",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-016",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-017",
    "target": "EMP-04",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-017",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-017",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-017",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-017",
    "target": "DOC-018",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-018",
    "target": "EMP-05",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-018",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-018",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-018",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-018",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-019",
    "target": "EMP-12",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-019",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-019",
    "target": "PRJ-10",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-019",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-019",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-019",
    "target": "DOC-028",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-020",
    "target": "EMP-04",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-020",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-020",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-020",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-021",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-021",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-021",
    "target": "PRJ-11",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-021",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-021",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-021",
    "target": "DOC-018",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-022",
    "target": "EMP-05",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-022",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-022",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-022",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-023",
    "target": "EMP-04",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-023",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-023",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-024",
    "target": "EMP-05",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-024",
    "target": "PRJ-03",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-024",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-024",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-024",
    "target": "DOC-023",
-   "type": "supersedes",
-   "description": "newer version"
+   "type": "supersedes"
   },
   {
    "source": "DOC-024",
    "target": "DOC-020",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-024",
    "target": "DOC-022",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-025",
    "target": "EMP-13",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-025",
    "target": "PRJ-04",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-025",
    "target": "compliance",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-025",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-026",
    "target": "EMP-11",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-026",
    "target": "PRJ-04",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-026",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-026",
    "target": "compliance",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-027",
    "target": "EMP-13",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-027",
    "target": "PRJ-04",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-027",
    "target": "compliance",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-028",
    "target": "EMP-12",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-028",
    "target": "PRJ-04",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-028",
    "target": "PRJ-10",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-028",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-028",
    "target": "DOC-029",
-   "type": "supersedes",
-   "description": "newer version"
+   "type": "supersedes"
   },
   {
    "source": "DOC-029",
    "target": "EMP-12",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-029",
    "target": "PRJ-04",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-029",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-030",
    "target": "EMP-12",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-030",
    "target": "PRJ-10",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-030",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-030",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-031",
    "target": "EMP-14",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-031",
    "target": "PRJ-10",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-031",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-031",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-031",
    "target": "DOC-030",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-032",
    "target": "EMP-03",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-032",
    "target": "PRJ-10",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-032",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-032",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-032",
    "target": "DOC-028",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-033",
    "target": "EMP-03",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-033",
    "target": "PRJ-10",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-033",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-033",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-033",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-033",
    "target": "DOC-030",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-033",
    "target": "DOC-032",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-034",
    "target": "EMP-11",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-034",
    "target": "PRJ-10",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-034",
    "target": "PRJ-03",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-034",
    "target": "security",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-035",
    "target": "EMP-10",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-035",
    "target": "PRJ-05",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-035",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-035",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-035",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-035",
    "target": "DOC-036",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-036",
    "target": "EMP-05",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-036",
    "target": "PRJ-05",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-036",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-036",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-037",
    "target": "EMP-10",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-037",
    "target": "PRJ-05",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-037",
    "target": "PRJ-06",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-037",
    "target": "PRJ-09",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-037",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-038",
    "target": "EMP-10",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-038",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-038",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-038",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-038",
    "target": "DOC-040",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-038",
    "target": "DOC-042",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-039",
    "target": "EMP-14",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-039",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-039",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-039",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-039",
    "target": "DOC-038",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-040",
    "target": "EMP-15",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-040",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-040",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-041",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-041",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-041",
    "target": "PRJ-07",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-041",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-041",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-041",
    "target": "DOC-044",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-042",
    "target": "EMP-09",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-042",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-042",
    "target": "PRJ-05",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-042",
    "target": "data_analytics",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-042",
    "target": "DOC-037",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-043",
    "target": "EMP-15",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-043",
    "target": "PRJ-06",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-043",
    "target": "PRJ-08",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-043",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-043",
    "target": "incident_history",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-043",
    "target": "DOC-005",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-044",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-044",
    "target": "PRJ-07",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-044",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-044",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-044",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-044",
    "target": "DOC-045",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-045",
    "target": "EMP-08",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-045",
    "target": "PRJ-07",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-045",
    "target": "customer_research",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-045",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-046",
    "target": "EMP-18",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-046",
    "target": "PRJ-07",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-046",
    "target": "PRJ-01",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-046",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-046",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-047",
    "target": "EMP-16",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-047",
    "target": "PRJ-07",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-047",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-047",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-047",
    "target": "DOC-046",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-048",
    "target": "EMP-07",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-048",
    "target": "PRJ-07",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-048",
    "target": "pricing",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-048",
    "target": "launch_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-048",
    "target": "customer_feedback",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-048",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-048",
    "target": "DOC-044",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-048",
    "target": "DOC-045",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-049",
    "target": "EMP-09",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-049",
    "target": "PRJ-09",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-049",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-049",
    "target": "customer_research",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-049",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-049",
    "target": "DOC-050",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-050",
    "target": "EMP-08",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-050",
    "target": "PRJ-09",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-050",
    "target": "customer_research",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-051",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-051",
    "target": "PRJ-09",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-051",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-052",
    "target": "EMP-13",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-052",
    "target": "PRJ-11",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-052",
    "target": "compliance",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-052",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-052",
    "target": "DOC-025",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-053",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-053",
    "target": "PRJ-11",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-053",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-053",
    "target": "infrastructure",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-053",
    "target": "DOC-021",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-054",
    "target": "EMP-16",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-054",
    "target": "PRJ-11",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-054",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-054",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-054",
    "target": "DOC-053",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-055",
    "target": "EMP-16",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-055",
    "target": "PRJ-12",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-055",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-055",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-056",
    "target": "EMP-17",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-056",
    "target": "people_operations",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-057",
    "target": "EMP-03",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-057",
    "target": "people_operations",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-057",
    "target": "technical_architecture",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-057",
    "target": "DOC-013",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-057",
    "target": "DOC-022",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-058",
    "target": "EMP-06",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-058",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-058",
    "target": "PRJ-06",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-058",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-058",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-058",
    "target": "DOC-060",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-059",
    "target": "EMP-16",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-059",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-059",
    "target": "PRJ-03",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-059",
    "target": "PRJ-11",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-059",
    "target": "financial_planning",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-059",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-059",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-059",
    "target": "DOC-021",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-059",
    "target": "DOC-053",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "DOC-060",
    "target": "EMP-06",
-   "type": "authored_by",
-   "description": "author"
+   "type": "authored_by"
   },
   {
    "source": "DOC-060",
    "target": "PRJ-01",
-   "type": "produced_by",
-   "description": "main project"
+   "type": "produced_by"
   },
   {
    "source": "DOC-060",
    "target": "PRJ-02",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-060",
    "target": "PRJ-06",
-   "type": "related_to",
-   "description": "also used by this project"
+   "type": "related_to"
   },
   {
    "source": "DOC-060",
    "target": "product_strategy",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-060",
    "target": "project_timeline",
-   "type": "covers",
-   "description": "information topic"
+   "type": "covers"
   },
   {
    "source": "DOC-060",
    "target": "DOC-007",
-   "type": "references",
-   "description": "cites or builds on"
+   "type": "references"
   },
   {
    "source": "EMP-02",

@@ -1,154 +1,153 @@
-# Latent: a small command-line prototype. pick a task, where to start, your clearance and an algorithm,
-# and it puts together the cheapest context package it can find from the company's knowledge base.
-# run with: python main.py   (add a dataset name for a bigger company, e.g. python main.py 150)
-
-from __future__ import annotations
+# Latent: command line demo. pick a task, a starting point, your clearance and an algorithm,
+# and it finds the cheapest set of documents covering what the task needs.
+# run with: python main.py   (or python main.py 150 for the bigger company)
 
 import sys
 
-from access import CLEARANCE_NAMES, MAX_CLEARANCE, MIN_CLEARANCE, can_access
-from candidates import DEFAULT_MAX_HOPS, discover_documents, task_documents
-from graph import load_dataset, load_graph, relation_between
+from access import CLEARANCE_NAMES, can_access
+from candidates import MAX_HOPS, discover_documents, task_documents
+from graph import load_dataset, load_graph, relation_name
 from search import astar, beam_search, make_problem
 
-REASONS = {
-    "uncoverable": "nothing you can reach covers: {missing}. A higher clearance or another start might help.",
-    "over_budget": "every complete package goes over the token budget.",
-    "beam_exhausted": "the beam threw away every route that fits the budget. That does NOT mean no "
-                      "package exists: try a wider beam or A*.",
-}
 
-
-def ask_number(prompt: str, low: int, high: int, default: int | None = None) -> int:
+def ask_number(prompt, low, high, default=None):
     while True:
         text = input(prompt).strip()
-        if not text and default is not None:
+        if text == "" and default is not None:
             return default
         if text.isdigit() and low <= int(text) <= high:
             return int(text)
-        print("Please enter a number from %d to %d." % (low, high))
+        print("Enter a number from", low, "to", high)
 
 
-def choose_task(data: dict) -> tuple[str, list[str]]:
+def choose_task(data):
     print("\nTasks:")
-    for i, task in enumerate(data["tasks"], 1):
-        print("  %d. %s" % (i, task["description"]))
-    print("  %d. Make my own (pick topics)" % (len(data["tasks"]) + 1))
-    choice = ask_number("Task: ", 1, len(data["tasks"]) + 1)
-    if choice <= len(data["tasks"]):
-        task = data["tasks"][choice - 1]
-        return task["start"], task["requirements"]
-    topics = [t["id"] for t in data["topics"]]
-    for i, topic in enumerate(topics, 1):
-        print("  %d. %s" % (i, topic))
-    picked = input("Topic numbers, separated by spaces: ").split()
-    requirements = sorted({topics[int(p) - 1] for p in picked if p.isdigit() and 1 <= int(p) <= len(topics)})
-    return "", requirements
+    tasks = data["tasks"]
+    for i in range(len(tasks)):
+        print(" ", i + 1, tasks[i]["description"])
+    print(" ", len(tasks) + 1, "Make my own (pick topics)")
+    choice = ask_number("Task: ", 1, len(tasks) + 1)
+    if choice <= len(tasks):
+        return tasks[choice - 1]["start"], tasks[choice - 1]["requirements"]
+
+    topics = [topic["id"] for topic in data["topics"]]
+    for i in range(len(topics)):
+        print(" ", i + 1, topics[i])
+    requirements = []
+    for number in input("Topic numbers, separated by spaces: ").split():
+        if number.isdigit() and 1 <= int(number) <= len(topics) and topics[int(number) - 1] not in requirements:
+            requirements.append(topics[int(number) - 1])
+    return None, requirements
 
 
-def choose_start(graph, suggested: str) -> str:
-    if suggested:
-        text = input("Start from %s (%s)? Enter to accept, or type another id: " % (suggested, graph.nodes[suggested]["label"]))
+def choose_start(graph, start):
+    if start is not None:
+        text = input("Start from " + start + " (" + graph.nodes[start]["label"] + ")? Enter for yes, or type another id: ")
     else:
-        text = input("Starting entity id (e.g. PRJ-01, EMP-18, DEP-INFRA): ")
-    text = text.strip().upper() or suggested
+        text = input("Starting point id (e.g. PRJ-01, EMP-18, DEP-INFRA): ")
+    text = text.strip().upper()
+    if text == "" and start is not None:
+        return start
     while text not in graph or graph.nodes[text]["type"] == "topic":
-        text = input("That isn't a project, person, team, decision or document id. Try again: ").strip().upper()
+        text = input("That id doesn't exist, try again: ").strip().upper()
     return text
 
 
-def show_result(graph, result: dict, discovered: dict, problem: dict, label: str):
-    print("\n== %s ==" % label)
+def print_result(graph, name, problem, result, discovered):
+    print("\n==", name, "==")
     if result["found"]:
-        print("Complete package: %d documents, %d tokens" % (len(result["documents"]), result["cost"]))
+        print("Found a package:", len(result["documents"]), "documents,", result["cost"], "tokens")
+    elif problem["impossible"]:
+        print("Can't cover everything: nothing you can reach covers", ", ".join(sorted(problem["impossible"])))
+        print("(a higher clearance or a different starting point might help)")
+    elif name == "A*":
+        print("No package fits in the token budget.")
     else:
-        print("No complete package: " + REASONS[result["reason"]].format(missing=", ".join(sorted(result["missing"]))))
-        if result["documents"]:
-            print("Best partial package (%d tokens):" % result["cost"])
+        # beam search threw away states, so a package might still exist
+        print("Beam search didn't find a package in the budget. One might still exist: try a wider beam or A*.")
+
     for doc_id in result["documents"]:
         tokens, covers = problem["documents"][doc_id]
-        print("  %s %s  [%d tokens, %s]" % (doc_id, graph.nodes[doc_id]["label"], tokens,
-                                           CLEARANCE_NAMES[graph.nodes[doc_id]["clearance"]]))
-        print("      covers: " + ", ".join(sorted(covers)))
-        # how discovery reached it, following real relationships
+        print(" ", doc_id, graph.nodes[doc_id]["label"], "-", tokens, "tokens,",
+              CLEARANCE_NAMES[graph.nodes[doc_id]["clearance"]])
+        print("      covers:", ", ".join(sorted(covers)))
         route = discovered[doc_id]
-        steps = [route[0]]
-        for a, b in zip(route, route[1:]):
-            steps.append("--%s--> %s" % (relation_between(graph, a, b), b))
-        print("      found via: " + " ".join(steps))
-    print("Requirements covered: " + (", ".join(sorted(result["covered"])) or "none"))
+        path = route[0]
+        for i in range(1, len(route)):
+            path += " --" + relation_name(graph, route[i - 1], route[i]) + "--> " + route[i]
+        print("      found through:", path)
+
+    print("Covered:", ", ".join(sorted(result["covered"])) or "nothing")
     if result["missing"]:
-        print("Still missing: " + ", ".join(sorted(result["missing"])))
-    print("States expanded: %d, generated: %d, largest frontier: %d, runtime: %.2f ms"
-          % (result["expanded"], result["generated"], result["peak_frontier"], 1000 * result["runtime"]))
+        print("Missing:", ", ".join(sorted(result["missing"])))
+    print("States expanded:", result["expanded"], " generated:", result["generated"],
+          " biggest frontier:", result["biggest_frontier"], " time: %.2f ms" % (result["runtime"] * 1000))
 
 
 def compare(graph, start, requirements, budget, width):
-    # the same task at every clearance level, A* next to beam search
-    print("\nclearance | candidates | A* tokens (expanded) | beam k=%d tokens (expanded)" % width)
-    for clearance in range(MIN_CLEARANCE, MAX_CLEARANCE + 1):
+    # same task at every clearance level
+    print("\nclearance | documents | A* tokens (expanded) | beam k=%d tokens (expanded)" % width)
+    for clearance in [1, 2, 3, 4]:
         if not can_access(graph, start, clearance):
-            print("%9d | start not accessible" % clearance)
+            print("%9d | can't see the starting point" % clearance)
             continue
-        actions = task_documents(graph, discover_documents(graph, start, clearance), requirements)
-        problem = make_problem(actions, requirements, budget)
-        cells = []
+        documents = task_documents(graph, discover_documents(graph, start, clearance), requirements)
+        problem = make_problem(documents, requirements, budget)
+        row = []
         for result in [astar(problem), beam_search(problem, width)]:
             if result["found"]:
-                cells.append("%d (%d)" % (result["cost"], result["expanded"]))
+                row.append("%d (%d)" % (result["cost"], result["expanded"]))
             else:
-                cells.append("none: " + result["reason"])
-        print("%9d | %10d | %20s | %s" % (clearance, len(actions), cells[0], cells[1]))
+                row.append("none")
+        print("%9d | %9d | %20s | %s" % (clearance, len(problem["documents"]), row[0], row[1]))
 
 
 def run_once(graph, data):
     start, requirements = choose_task(data)
     if not requirements:
-        print("No topics chosen.")
+        print("No topics picked.")
         return
     start = choose_start(graph, start)
-    print("Algorithm: 1. A*   2. Beam search   3. Compare both at every clearance")
-    algorithm = ask_number("Choice: ", 1, 3)
-    clearance = MAX_CLEARANCE
+    algorithm = ask_number("1. A*  2. Beam search  3. Compare both at every clearance: ", 1, 3)
+    clearance = 4
     if algorithm != 3:
-        clearance = ask_number("Your clearance (1 General, 2 Internal, 3 Confidential, 4 Restricted): ",
-                               MIN_CLEARANCE, MAX_CLEARANCE)
+        clearance = ask_number("Your clearance (1 General, 2 Internal, 3 Confidential, 4 Restricted): ", 1, 4)
     width = 3
     if algorithm != 1:
-        width = ask_number("Beam width k [3]: ", 1, 1000, default=3)
-    budget_text = input("Token budget (enter for none): ").strip()
-    budget = int(budget_text) if budget_text.isdigit() else None
+        width = ask_number("Beam width [3]: ", 1, 1000, default=3)
+    budget = input("Token budget (enter for no budget): ").strip()
+    if budget.isdigit():
+        budget = int(budget)
+    else:
+        budget = None
 
     if algorithm == 3:
         compare(graph, start, requirements, budget, width)
         return
     if not can_access(graph, start, clearance):
-        # not a failed search: the search never starts
-        print("\nAccess denied: %s needs %s clearance, so no search was run."
-              % (start, CLEARANCE_NAMES[graph.nodes[start]["clearance"]]))
+        # this is different from a failed search, the search never starts
+        print("\nAccess denied:", start, "needs", CLEARANCE_NAMES[graph.nodes[start]["clearance"]], "clearance.")
         return
-    discovered = discover_documents(graph, start, clearance, DEFAULT_MAX_HOPS)
-    actions = task_documents(graph, discovered, requirements)
-    print("\nFound %d documents within %d hops of %s; %d of them cover something the task needs."
-          % (len(discovered), DEFAULT_MAX_HOPS, start, len(actions)))
-    problem = make_problem(actions, requirements, budget)
+    discovered = discover_documents(graph, start, clearance)
+    problem = make_problem(task_documents(graph, discovered, requirements), requirements, budget)
+    print("\nFound", len(discovered), "documents within", MAX_HOPS, "hops of", start, "-",
+          len(problem["documents"]), "of them cover something the task needs")
     if algorithm == 1:
-        show_result(graph, astar(problem), discovered, problem, "A*")
+        print_result(graph, "A*", problem, astar(problem), discovered)
     else:
-        show_result(graph, beam_search(problem, width), discovered, problem, "Beam search, k=%d" % width)
+        print_result(graph, "Beam search k=%d" % width, problem, beam_search(problem, width), discovered)
 
 
 def main():
-    name = sys.argv[1] if len(sys.argv) > 1 else "base"
-    path = "data/company_%s.json" % name
-    data = load_dataset(path)
-    graph = load_graph(path)
-    print("Latent: context packages from the %s knowledge base (%d documents)"
-          % (data["company"]["name"], len(data["documents"])))
+    name = "base"
+    if len(sys.argv) > 1:
+        name = sys.argv[1]
+    data = load_dataset("data/company_" + name + ".json")
+    graph = load_graph("data/company_" + name + ".json")
+    print("Latent - finding context in the", data["company"]["name"], "knowledge base")
     while True:
         run_once(graph, data)
-        if input("\nRun another search? (y/n): ").strip().lower() != "y":
-            print("Goodbye.")
+        if input("\nAnother search? (y/n): ").strip().lower() != "y":
             break
 
 

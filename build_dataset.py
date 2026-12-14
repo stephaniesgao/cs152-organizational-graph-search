@@ -1,29 +1,24 @@
-# builds data/ from company_data.py: the base company (60 documents), larger versions with
-# 100/150/200 documents, ground truth for every benchmark task, and a validation report.
+# builds everything in data/ from company_data.py:
+# the base company, bigger versions (100/150/200 documents), the answer key for every task, and a report.
 # run with: python build_dataset.py
-
-from __future__ import annotations
 
 import copy
 import json
-import os
 import random
 from datetime import date
 
 import networkx as nx
 
 import company_data as cd
-from access import MAX_CLEARANCE, MIN_CLEARANCE
-from candidates import DEFAULT_MAX_HOPS, discover_documents, task_documents
+from candidates import MAX_HOPS, discover_documents, task_documents
 from graph import ENTITY_LISTS, build_graph
 
-SCALED_SIZES = [100, 150, 200]
 DOCUMENT_TYPES = ["project_report", "technical_documentation", "meeting_notes", "research_report",
                   "project_retrospective", "financial_analysis", "customer_feedback_report",
                   "decision_record", "security_review", "internal_policy", "incident_postmortem"]
 STATUSES = ["current", "outdated", "superseded", "draft"]
 
-# which entity types each relationship may connect: (source type, target type)
+# which types of things each relationship can connect, as (from, to)
 RELATION_TYPES = {
     "member_of": [("employee", "department")],
     "contributes_to": [("employee", "project"), ("department", "project")],
@@ -44,145 +39,162 @@ RELATION_TYPES = {
 
 # relationships
 
-def build_relationships(data: dict) -> list[dict]:
+def add_relation(relations, seen, source, target, kind, reason=None):
+    # related_to and collaborates_with go both ways, so A-B and B-A are the same link
+    key = (source, target, kind)
+    if kind in ["related_to", "collaborates_with"]:
+        key = (min(source, target), max(source, target), kind)
+    if key not in seen:
+        seen.add(key)
+        relation = {"source": source, "target": target, "type": kind}
+        if reason:
+            relation["description"] = reason
+        relations.append(relation)
+
+
+def build_relationships(data):
     relations = []
     seen = set()
-
-    def add(source, target, kind, description):
-        # related_to and collaborates_with go both ways, so A-B and B-A count as the same link
-        key = (source, target, kind)
-        if kind in ("related_to", "collaborates_with"):
-            key = (min(source, target), max(source, target), kind)
-        if key not in seen:
-            seen.add(key)
-            relations.append({"source": source, "target": target, "type": kind, "description": description})
-
     for emp in data["employees"]:
-        add(emp["id"], emp["department"], "member_of", emp["role"])
+        add_relation(relations, seen, emp["id"], emp["department"], "member_of")
         for project in emp["projects"]:
-            add(emp["id"], project, "contributes_to", "works on the project")
+            add_relation(relations, seen, emp["id"], project, "contributes_to")
         for topic in emp["expertise"]:
-            add(emp["id"], topic, "expert_in", "named area of expertise")
+            add_relation(relations, seen, emp["id"], topic, "expert_in")
     for project in data["projects"]:
-        add(project["id"], project["owner"], "owned_by", "owning department")
+        add_relation(relations, seen, project["id"], project["owner"], "owned_by")
         for dep in project["participants"]:
-            add(dep, project["id"], "contributes_to", "participating department")
+            add_relation(relations, seen, dep, project["id"], "contributes_to")
         for other in project["depends_on"]:
-            add(project["id"], other, "depends_on", "needs this project's output")
+            add_relation(relations, seen, project["id"], other, "depends_on")
         for other in project["related"]:
-            add(project["id"], other, "related_to", "overlapping scope or customers")
+            add_relation(relations, seen, project["id"], other, "related_to")
     for decision in data["decisions"]:
         for person in decision["responsible"]:
-            add(decision["id"], person, "decided_by", "accountable for the decision")
+            add_relation(relations, seen, decision["id"], person, "decided_by")
         for project in decision["projects"]:
-            add(decision["id"], project, "related_to", "decision about this project")
+            add_relation(relations, seen, decision["id"], project, "related_to")
         for doc in decision["supporting_documents"]:
-            add(doc, decision["id"], "supports", "evidence used for the decision")
+            add_relation(relations, seen, doc, decision["id"], "supports")
     for doc in data["documents"]:
-        add(doc["id"], doc["author"], "authored_by", "author")
-        for i, project in enumerate(doc["projects"]):
+        add_relation(relations, seen, doc["id"], doc["author"], "authored_by")
+        for i in range(len(doc["projects"])):
+            # the first project is the one that made the document, the others just use it
             if i == 0:
-                add(doc["id"], project, "produced_by", "main project")
+                add_relation(relations, seen, doc["id"], doc["projects"][i], "produced_by")
             else:
-                add(doc["id"], project, "related_to", "also used by this project")
+                add_relation(relations, seen, doc["id"], doc["projects"][i], "related_to")
         for topic in doc["topics"]:
-            add(doc["id"], topic, "covers", "information topic")
+            add_relation(relations, seen, doc["id"], topic, "covers")
         if doc["supersedes"]:
-            add(doc["id"], doc["supersedes"], "supersedes", "newer version")
+            add_relation(relations, seen, doc["id"], doc["supersedes"], "supersedes")
         for other in doc["references"]:
-            add(doc["id"], other, "references", "cites or builds on")
-    for source, target, why in data["collaborations"]:
-        add(source, target, "collaborates_with", why)
+            add_relation(relations, seen, doc["id"], other, "references")
+    for source, target, reason in data["collaborations"]:
+        add_relation(relations, seen, source, target, "collaborates_with", reason)
     return relations
 
 
-def base_dataset() -> dict:
+def base_dataset():
     data = {"version": "base", "company": cd.COMPANY, "clearance_levels": cd.CLEARANCE_LEVELS,
             "topics": cd.TOPICS, "departments": cd.DEPARTMENTS, "employees": cd.EMPLOYEES,
             "projects": cd.PROJECTS, "decisions": cd.DECISIONS, "documents": cd.DOCUMENTS,
             "collaborations": [list(c) for c in cd.COLLABORATIONS], "tasks": cd.TASKS}
-    data = copy.deepcopy(data)
+    data = copy.deepcopy(data)  # so the bigger versions don't change the original lists
     data["relationships"] = build_relationships(data)
     return data
 
 
-# larger versions: more projects of the same kinds (see the templates in company_data.py)
+# bigger versions: more projects of the same kinds, using the templates in company_data.py
 
 def random_date(rng, year):
     return date(year, rng.randint(1, 12), rng.randint(1, 28)).isoformat()
 
 
 def add_project(data, rng, kind, name, project_id):
-    archetype = cd.ARCHETYPES[kind]
-    owner = archetype["owner"]
-    author_departments = []
-    for template in archetype["docs"]:
-        if template[2] not in author_departments:
-            author_departments.append(template[2])
+    template = cd.ARCHETYPES[kind]
+    owner = template["owner"]
+    departments = []
+    for doc_template in template["docs"]:
+        if doc_template[2] not in departments:
+            departments.append(doc_template[2])
     year = rng.randint(2023, 2025)
     status = rng.choice(["completed", "completed", "in_progress", "planned", "cancelled"])
-    anchor = rng.choice(archetype["anchor"])
-    related = [p["id"] for p in data["projects"] if p.get("kind") == kind and rng.random() < 0.3][:1]
+    anchor = rng.choice(template["anchor"])  # the base project it builds on
+    related = []
+    for project in data["projects"]:
+        if project.get("kind") == kind and rng.random() < 0.3:
+            related.append(project["id"])
+    start = "%d-%02d" % (year, rng.randint(1, 12))
+    end = None
+    if status not in ["planned", "in_progress"]:
+        end = "%d-%02d" % (year + 1, rng.randint(1, 12))
+    clearance = 1
+    if rng.random() >= 0.85:
+        clearance = 2
     data["projects"].append({
         "id": project_id, "name": name, "owner": owner, "kind": kind,
-        "participants": [d for d in author_departments if d != owner], "related": related,
-        "depends_on": [anchor], "status": status, "start": "%d-%02d" % (year, rng.randint(1, 12)),
-        "end": None if status in ("planned", "in_progress") else "%d-%02d" % (year + 1, rng.randint(1, 12)),
-        "clearance": 1 if rng.random() < 0.85 else 2,
+        "participants": [d for d in departments if d != owner], "related": related[:1],
+        "depends_on": [anchor], "status": status, "start": start, "end": end, "clearance": clearance,
         "description": "%s project owned by %s that builds on %s." % (kind.capitalize(), owner, anchor)})
 
     new_docs = []
-    for title, doc_type, author_dep, topics, (low, high), clearance, summary in archetype["docs"]:
-        staff = [e for e in data["employees"] if e["department"] == author_dep]
-        author = rng.choice(staff)
+    for title, doc_type, author_dep, topics, (low, high), clearance, summary in template["docs"]:
+        author = rng.choice([e for e in data["employees"] if e["department"] == author_dep])
         if project_id not in author["projects"]:
             author["projects"].append(project_id)
-        # most documents keep their usual level; about one in five is classified a level up or down
-        clearance += rng.choice([0, 0, 0, 0, -1, 1])
+        # most documents keep their usual clearance, some go one level up or down
+        clearance = clearance + rng.choice([0, 0, 0, 0, -1, 1])
+        clearance = max(1, min(4, clearance))
+        tokens = rng.randint(low // 100, high // 100) * 100
+        created = random_date(rng, year + rng.randint(0, 1))
         doc = {"id": "DOC-%03d" % (len(data["documents"]) + 1), "title": title.format(p=name), "type": doc_type,
                "author": author["id"], "department": author_dep, "projects": [project_id], "topics": list(topics),
-               "tokens": rng.randint(low // 100, high // 100) * 100,
-               "clearance": max(MIN_CLEARANCE, min(MAX_CLEARANCE, clearance)),
-               "created": random_date(rng, year + rng.randint(0, 1)), "status": "current", "supersedes": None,
-               "references": [], "summary": summary.format(p=name, n=rng.randint(3, 40))}
-        # documents in a project often cite an earlier one from the same project
+               "tokens": tokens, "clearance": clearance, "created": created, "status": "current",
+               "supersedes": None, "references": [], "summary": summary.format(p=name, n=rng.randint(3, 40))}
+        # documents often cite an earlier document from the same project
         if new_docs and rng.random() < 0.6:
             doc["references"].append(rng.choice(new_docs)["id"])
         data["documents"].append(doc)
         new_docs.append(doc)
-    # the last document cites the base company's main document on the same subject
-    new_docs[-1]["references"].append(archetype["cites"])
+    # the last one cites the main base document on the same subject
+    new_docs[-1]["references"].append(template["cites"])
 
-    # sometimes the plan was rewritten: keep the old draft and mark it superseded
+    # sometimes there's an old draft that got replaced
     if rng.random() < 0.3:
         newer = new_docs[0]
-        old = dict(newer, id="DOC-%03d" % (len(data["documents"]) + 1), title=newer["title"] + " (earlier draft)",
-                   status="superseded", tokens=rng.randint(10, newer["tokens"] // 100) * 100, references=[],
-                   created=random_date(rng, year - 1),
-                   summary="Earlier version of the %s, replaced after review." % newer["title"])
+        old = dict(newer)
+        old["id"] = "DOC-%03d" % (len(data["documents"]) + 1)
+        old["title"] = newer["title"] + " (earlier draft)"
+        old["status"] = "superseded"
+        old["tokens"] = rng.randint(10, newer["tokens"] // 100) * 100
+        old["references"] = []
+        old["created"] = random_date(rng, year - 1)
+        old["summary"] = "Earlier version of the %s, replaced after review." % newer["title"]
         data["documents"].append(old)
         newer["supersedes"] = old["id"]
         new_docs.append(old)
 
-    owner_staff = [e["id"] for e in data["employees"] if e["department"] == owner]
+    decided_by = [e["id"] for e in data["employees"] if e["department"] == owner][0]
+    decision_date = random_date(rng, year)
     data["decisions"].append({
         "id": "DEC-%02d" % (len(data["decisions"]) + 1), "name": "Approve the %s scope" % name,
-        "date": random_date(rng, year), "clearance": rng.choice([2, 2, 3]), "responsible": [owner_staff[0]],
-        "projects": [project_id], "supporting_documents": [d["id"] for d in new_docs[:2]],
+        "date": decision_date, "clearance": rng.choice([2, 2, 3]), "responsible": [decided_by],
+        "projects": [project_id], "supporting_documents": [new_docs[0]["id"], new_docs[1]["id"]],
         "description": "Go-ahead for %s with the scope in its first plan." % name,
         "rationale": "Fits the %s roadmap and reuses work from %s." % (owner, anchor),
-        "consequences": "Staff from %s assigned for the project." % ", ".join(author_departments)})
+        "consequences": "Staff from %s assigned for the project." % ", ".join(departments)})
 
 
-def scaled_dataset(target_documents: int, seed: int) -> dict:
+def scaled_dataset(target, seed):
     rng = random.Random(seed)
     data = base_dataset()
-    data["version"] = "scaled_%d" % target_documents
+    data["version"] = "scaled_%d" % target
     kinds = sorted(cd.ARCHETYPES)
     departments = sorted(cd.ROLES)
     count = 0
-    while len(data["documents"]) < target_documents:
-        # a new hire every other project keeps the people-to-work ratio about the same
+    while len(data["documents"]) < target:
+        # hire someone every other project so there are enough people for the work
         if count % 2 == 0:
             department = departments[count % len(departments)]
             data["employees"].append({
@@ -199,89 +211,103 @@ def scaled_dataset(target_documents: int, seed: int) -> dict:
     return data
 
 
-# ground truth, computed by brute force from the graph and metadata (independent of A* and beam search)
+# answer key: worked out by brute force, without using A* or beam search
 
-def minimal_covers(actions: dict, requirements: frozenset) -> list[frozenset]:
-    # every set of documents that covers all requirements with no document that could be dropped.
-    # depth-first: take the first uncovered requirement and branch on every document covering it.
-    # a branch stops once an already-chosen document isn't needed, since more documents can't make it needed again.
-    found = set()
-
-    def all_needed(chosen):
-        for doc_id in chosen:
-            others = frozenset()
-            for other in chosen:
-                if other != doc_id:
-                    others = others | actions[other][1]
-            if actions[doc_id][1] <= others:
-                return False
-        return True
-
-    def extend(chosen, covered):
-        if covered >= requirements:
-            found.add(frozenset(chosen))
-            return
-        need = sorted(requirements - covered)[0]
-        for doc_id in sorted(actions):
-            if need in actions[doc_id][1] and doc_id not in chosen and all_needed(chosen + [doc_id]):
-                extend(chosen + [doc_id], covered | actions[doc_id][1])
-
-    extend([], frozenset())
-    return list(found)
+def still_needed(documents, chosen):
+    # True if every chosen document covers something the others don't
+    for doc_id in chosen:
+        others = set()
+        for other in chosen:
+            if other != doc_id:
+                others |= documents[other]
+        if documents[doc_id] <= others:
+            return False
+    return True
 
 
-def task_ground_truth(graph: nx.DiGraph, task: dict, clearance: int, max_hops: int = DEFAULT_MAX_HOPS) -> dict:
+def minimal_covers(documents, requirements, chosen=None, covered=frozenset()):
+    # every set of documents that covers all the requirements where no document could be dropped.
+    # documents = {doc_id: requirements it covers}. picks the first missing requirement and tries
+    # every document covering it. stops early once a chosen document isn't needed anymore
+    if chosen is None:
+        chosen = []
+    if requirements <= covered:
+        return [frozenset(chosen)]
+    need = sorted(requirements - covered)[0]
+    result = []
+    for doc_id in sorted(documents):
+        if need in documents[doc_id] and doc_id not in chosen and still_needed(documents, chosen + [doc_id]):
+            for cover in minimal_covers(documents, requirements, chosen + [doc_id], covered | documents[doc_id]):
+                if cover not in result:
+                    result.append(cover)
+    return result
+
+
+def task_answer_key(graph, task, clearance):
     requirements = frozenset(task["requirements"])
-    discovered = discover_documents(graph, task["start"], clearance, max_hops)
-    actions = task_documents(graph, discovered, requirements)
-    everything = task_documents(graph, discover_documents(graph, task["start"], MAX_CLEARANCE, max_hops), requirements)
-    missing = sorted(r for r in requirements if not any(r in covers for _, covers in actions.values()))
+    discovered = discover_documents(graph, task["start"], clearance)
+    tokens = {}
+    covers = {}
+    for doc_id, (doc_tokens, topics) in task_documents(graph, discovered, requirements).items():
+        tokens[doc_id] = doc_tokens
+        covers[doc_id] = topics & requirements
+    everything = task_documents(graph, discover_documents(graph, task["start"], 4), requirements)
 
-    def cost(cover):
-        return sum(actions[d][0] for d in cover)
+    by_requirement = {}
+    missing = []
+    for req in sorted(requirements):
+        by_requirement[req] = sorted(d for d in covers if req in covers[d])
+        if not by_requirement[req]:
+            missing.append(req)
 
-    covers = minimal_covers(actions, requirements) if not missing else []
-    covers.sort(key=lambda c: (cost(c), sorted(c)))
-    essential = sorted(frozenset.intersection(*covers)) if covers else []
-    # redundant: another discovered document covers at least the same requirements for no more tokens
-    redundant = []
-    for doc_id, (tokens, doc_covers) in actions.items():
-        for other, (other_tokens, other_covers) in actions.items():
-            if other != doc_id and other_covers >= doc_covers and (other_tokens, other) < (tokens, doc_id):
+    options = []
+    if not missing:
+        for cover in minimal_covers(covers, requirements):
+            options.append((sum(tokens[d] for d in cover), sorted(cover)))
+        options.sort()
+    essential = []  # documents in every possible package
+    for doc_id in sorted(covers):
+        if options and all(doc_id in docs for cost, docs in options):
+            essential.append(doc_id)
+    redundant = []  # another document covers the same things or more for fewer tokens
+    for doc_id in covers:
+        for other in covers:
+            if other != doc_id and covers[other] >= covers[doc_id] and (tokens[other], other) < (tokens[doc_id], doc_id):
                 redundant.append(doc_id)
                 break
+
     return {
-        "task": task["id"], "clearance": clearance, "max_hops": max_hops,
+        "task": task["id"], "clearance": clearance, "max_hops": MAX_HOPS,
         "start_accessible": graph.nodes[task["start"]]["clearance"] <= clearance,
         "discovered_documents": sorted(discovered),
-        "relevant_documents": sorted(actions),
-        "unnecessary_documents": sorted(d for d in discovered if d not in actions),
-        "documents_by_requirement": {r: sorted(d for d in actions if r in actions[d][1]) for r in sorted(requirements)},
+        "relevant_documents": sorted(covers),
+        "unnecessary_documents": sorted(d for d in discovered if d not in covers),
+        "documents_by_requirement": by_requirement,
         "missing_requirements": missing,
-        "achievable": not missing,
-        "withheld_relevant_documents": sorted(d for d in everything if d not in actions),
-        "optimal_cost": cost(covers[0]) if covers else None,
-        "optimal_documents": sorted(covers[0]) if covers else [],
-        "number_of_minimal_covers": len(covers),
-        "cheapest_covers": [{"documents": sorted(c), "cost": cost(c)} for c in covers[:5]],
+        "achievable": len(missing) == 0,
+        "withheld_relevant_documents": sorted(d for d in everything if d not in covers),
+        "optimal_cost": options[0][0] if options else None,
+        "optimal_documents": options[0][1] if options else [],
+        "number_of_minimal_covers": len(options),
+        "cheapest_covers": [{"documents": docs, "cost": cost} for cost, docs in options[:5]],
         "essential_documents": essential,
-        "relevant_not_essential": sorted(d for d in actions if d not in essential),
+        "relevant_not_essential": sorted(d for d in covers if d not in essential),
         "redundant_documents": sorted(redundant),
     }
 
 
-def all_ground_truth(data: dict) -> list[dict]:
+def answer_key(data):
     graph = build_graph(data)
     result = []
     for task in data["tasks"]:
-        for clearance in range(MIN_CLEARANCE, MAX_CLEARANCE + 1):
-            result.append(task_ground_truth(graph, task, clearance))
+        for clearance in [1, 2, 3, 4]:
+            result.append(task_answer_key(graph, task, clearance))
     return result
 
 
-# validation
+# checking the data
 
-# (list, field, type it must point to); fields holding a list are checked entry by entry
+# (list, field, what it has to point to). None means anything that exists
 REFERENCES = [
     ("employees", "department", "department"), ("employees", "projects", "project"), ("employees", "expertise", "topic"),
     ("projects", "owner", "department"), ("projects", "participants", "department"),
@@ -295,7 +321,7 @@ REFERENCES = [
 ]
 
 
-def validate(data: dict) -> list[str]:
+def validate(data):
     problems = []
     kind_of = {}
     for list_name, node_type in ENTITY_LISTS.items():
@@ -304,135 +330,117 @@ def validate(data: dict) -> list[str]:
                 problems.append("duplicate id " + entity["id"])
             kind_of[entity["id"]] = node_type
 
-    for list_name, field_name, wanted in REFERENCES:
+    for list_name, field, wanted in REFERENCES:
         for entity in data[list_name]:
-            refs = entity[field_name]
+            refs = entity[field]
             if not isinstance(refs, list):
                 refs = [refs] if refs else []
             for ref in refs:
                 if ref not in kind_of:
-                    problems.append("%s.%s points to missing %s" % (entity["id"], field_name, ref))
-                elif wanted and kind_of[ref] != wanted:
-                    problems.append("%s.%s points to a %s, not a %s" % (entity["id"], field_name, kind_of[ref], wanted))
+                    problems.append(entity["id"] + " " + field + " points to missing " + ref)
+                elif wanted is not None and kind_of[ref] != wanted:
+                    problems.append(entity["id"] + " " + field + " should point to a " + wanted)
 
     for entity in data["employees"] + data["projects"] + data["decisions"] + data["documents"]:
-        level = entity.get("authorization", entity.get("clearance"))
-        if level not in (1, 2, 3, 4):
-            problems.append(entity["id"] + " has an invalid clearance")
-    by_id = {d["id"]: d for d in data["documents"]}
+        if entity.get("authorization", entity.get("clearance")) not in [1, 2, 3, 4]:
+            problems.append(entity["id"] + " has a bad clearance")
+    docs_by_id = {doc["id"]: doc for doc in data["documents"]}
     for doc in data["documents"]:
         if not isinstance(doc["tokens"], int) or doc["tokens"] <= 0:
-            problems.append(doc["id"] + " has a non-positive token count")
+            problems.append(doc["id"] + " has a bad token count")
         if not doc["topics"] or doc["type"] not in DOCUMENT_TYPES or doc["status"] not in STATUSES:
-            problems.append(doc["id"] + " has missing topics or an unknown type or status")
+            problems.append(doc["id"] + " has no topics or a bad type or status")
         if len(doc["summary"]) < 60:
-            problems.append(doc["id"] + " has a thin summary")
-        older = by_id.get(doc["supersedes"])
-        if older and (older["created"] >= doc["created"] or older["status"] not in ("superseded", "outdated")):
-            problems.append(doc["id"] + " supersedes a document that isn't older or isn't marked old")
-        date.fromisoformat(doc["created"])
+            problems.append(doc["id"] + " has a very short summary")
+        older = docs_by_id.get(doc["supersedes"])
+        if older and (older["created"] >= doc["created"] or older["status"] not in ["superseded", "outdated"]):
+            problems.append(doc["id"] + " replaces a document that isn't older or isn't marked as old")
 
     seen = set()
     for rel in data["relationships"]:
         pair = (kind_of.get(rel["source"]), kind_of.get(rel["target"]))
         if pair not in RELATION_TYPES.get(rel["type"], []):
-            problems.append("%s %s -> %s connects the wrong entity types" % (rel["type"], rel["source"], rel["target"]))
-        key = (rel["source"], rel["target"], rel["type"])
-        if key in seen:
-            problems.append("duplicate relationship %s" % (key,))
-        seen.add(key)
-    return problems
-
-
-def check_task_variety(truth: list[dict]) -> list[str]:
-    # the benchmark needs tasks solvable at clearance 1 and tasks that are impossible somewhere
-    problems = []
-    if not any(t["achievable"] for t in truth if t["clearance"] == 1):
-        problems.append("no task is achievable at clearance 1")
-    if all(t["achievable"] for t in truth):
-        problems.append("no task is impossible at any clearance")
+            problems.append(rel["type"] + " can't connect " + rel["source"] + " and " + rel["target"])
+        if (rel["source"], rel["target"], rel["type"]) in seen:
+            problems.append("duplicate relationship " + rel["source"] + " " + rel["type"] + " " + rel["target"])
+        seen.add((rel["source"], rel["target"], rel["type"]))
     return problems
 
 
 # report
 
-def summary_lines(data: dict) -> list[str]:
+def describe(data):
     graph = build_graph(data)
     counts = {}
     for rel in data["relationships"]:
         counts[rel["type"]] = counts.get(rel["type"], 0) + 1
     topic_links = counts["covers"] + counts["expert_in"]
-    # connectivity of the organization itself, without the topic hubs
+    # connectivity without the topic nodes
     org = graph.subgraph([n for n in graph if graph.nodes[n]["type"] != "topic"]).to_undirected()
-    components = [len(c) for c in nx.connected_components(org)]
-    tokens = sorted(d["tokens"] for d in data["documents"])
-    levels = [sum(1 for d in data["documents"] if d["clearance"] == c) for c in range(1, 5)]
-    return [
-        "%d nodes: %s" % (graph.number_of_nodes(), ", ".join("%d %ss" % (len(data[k]), t) for k, t in ENTITY_LISTS.items())),
-        "%d relationships = %d organizational + %d topic links (covers, expert_in)"
-        % (len(data["relationships"]), len(data["relationships"]) - topic_links, topic_links),
-        "by type: " + ", ".join("%s %d" % kv for kv in sorted(counts.items())),
-        "connected components without topics: %d (sizes %s); mean degree %.1f; average distance %.2f hops"
-        % (len(components), sorted(components, reverse=True), 2 * org.number_of_edges() / org.number_of_nodes(),
-           nx.average_shortest_path_length(org) if len(components) == 1 else float("nan")),
-        "documents on several projects: %d, on several topics: %d; decisions with several supporting documents: %d"
-        % (sum(len(d["projects"]) > 1 for d in data["documents"]), sum(len(d["topics"]) > 1 for d in data["documents"]),
-           sum(len(d["supporting_documents"]) > 1 for d in data["decisions"])),
-        "tokens per document: min %d, median %d, max %d; documents by clearance 1-4: %s"
-        % (tokens[0], tokens[len(tokens) // 2], tokens[-1], levels),
-    ]
-
-
-def report(datasets: dict, truth: list[dict], problems: dict) -> str:
-    data = datasets["base"]
-    lines = ["KNOWLEDGE BASE REPORT (made by build_dataset.py; the company and all its data are fictional)", "",
-             "%s (%s). %s" % (data["company"]["name"], data["company"]["industry"], data["company"]["description"]), ""]
-    for dep in data["departments"]:
-        members = ", ".join(e["name"] for e in data["employees"] if e["department"] == dep["id"])
-        owns = ", ".join(p["name"] for p in data["projects"] if p["owner"] == dep["id"]) or "none"
-        lines.append("%s %s: %s Members: %s. Owns: %s." % (dep["id"], dep["name"], dep["description"], members, owns))
-    for name, dataset in datasets.items():
-        lines += ["", "Dataset %s (%d documents)" % (name, len(dataset["documents"]))]
-        lines += ["  " + line for line in summary_lines(dataset)]
-        lines.append("  validation: " + ("no problems found" if not problems[name] else "; ".join(problems[name])))
-    lines += ["", "Benchmark tasks (base dataset, discovery radius %d hops)" % DEFAULT_MAX_HOPS]
-    for task in data["tasks"]:
-        lines.append("%s %s, start %s: %s" % (task["id"], task["name"], task["start"], task["description"]))
-        lines.append("  requirements: " + ", ".join(task["requirements"]))
-        for t in truth:
-            if t["task"] != task["id"]:
-                continue
-            if t["achievable"]:
-                result = "achievable; optimal %d tokens = %s; %d relevant documents, %d minimal covers, %d withheld" % (
-                    t["optimal_cost"], " + ".join(t["optimal_documents"]), len(t["relevant_documents"]),
-                    t["number_of_minimal_covers"], len(t["withheld_relevant_documents"]))
-            elif not t["start_accessible"]:
-                result = "impossible: the starting entity needs higher clearance"
-            else:
-                result = "impossible: nothing reachable covers %s (%d relevant documents withheld)" % (
-                    ", ".join(t["missing_requirements"]), len(t["withheld_relevant_documents"]))
-            lines.append("  clearance %d: %s" % (t["clearance"], result))
-    return "\n".join(lines) + "\n"
+    parts = nx.number_connected_components(org)
+    tokens = sorted(doc["tokens"] for doc in data["documents"])
+    lines = ["  %d nodes, %d relationships (%d organizational, %d topic links)"
+             % (graph.number_of_nodes(), len(data["relationships"]), len(data["relationships"]) - topic_links, topic_links)]
+    for list_name in ENTITY_LISTS:
+        lines.append("  %s: %d" % (list_name, len(data[list_name])))
+    lines.append("  relationships by type: " + ", ".join("%s %d" % (k, counts[k]) for k in sorted(counts)))
+    if parts == 1:
+        lines.append("  without topics the company is one connected piece, average distance %.2f hops"
+                     % nx.average_shortest_path_length(org))
+    else:
+        lines.append("  without topics the company is in %d pieces" % parts)
+    lines.append("  tokens per document: min %d, median %d, max %d" % (tokens[0], tokens[len(tokens) // 2], tokens[-1]))
+    for level in [1, 2, 3, 4]:
+        lines.append("  documents at clearance %d: %d" % (level, sum(1 for d in data["documents"] if d["clearance"] == level)))
+    return lines
 
 
 def main():
-    os.makedirs("data", exist_ok=True)
     datasets = {"base": base_dataset()}
-    for size in SCALED_SIZES:
+    for size in [100, 150, 200]:
         datasets[str(size)] = scaled_dataset(size, seed=size)
-    problems = {}
-    truths = {}
-    for name, dataset in datasets.items():
-        truths[name] = all_ground_truth(dataset)
-        problems[name] = validate(dataset) + check_task_variety(truths[name])
-        with open("data/company_%s.json" % name, "w") as f:
-            json.dump(dataset, f, indent=1)
-        with open("data/ground_truth_%s.json" % name, "w") as f:
-            json.dump(truths[name], f, indent=1)
-    text = report(datasets, truths["base"], problems)
+
+    base = datasets["base"]
+    lines = ["KNOWLEDGE BASE REPORT (made by build_dataset.py, the company and everything in it is made up)", "",
+             base["company"]["name"] + ": " + base["company"]["description"], ""]
+    for dep in base["departments"]:
+        members = [e["name"] for e in base["employees"] if e["department"] == dep["id"]]
+        lines.append(dep["id"] + " " + dep["name"] + ": " + dep["description"] + " Members: " + ", ".join(members))
+
+    for name, data in datasets.items():
+        key = answer_key(data)
+        problems = validate(data)
+        if not any(t["achievable"] for t in key if t["clearance"] == 1):
+            problems.append("no task can be done at clearance 1")
+        if all(t["achievable"] for t in key):
+            problems.append("every task can be done at every clearance")
+        with open("data/company_" + name + ".json", "w") as f:
+            json.dump(data, f, indent=1)
+        with open("data/ground_truth_" + name + ".json", "w") as f:
+            json.dump(key, f, indent=1)
+        lines += ["", "Dataset " + name + " (%d documents)" % len(data["documents"])]
+        lines += describe(data)
+        lines.append("  validation: " + ("no problems found" if not problems else "; ".join(problems)))
+
+    lines += ["", "Benchmark tasks (base company, %d hops)" % MAX_HOPS]
+    for task in base["tasks"]:
+        lines.append(task["id"] + ", start " + task["start"] + ": " + task["description"])
+        lines.append("  needs: " + ", ".join(task["requirements"]))
+        for t in answer_key(base):
+            if t["task"] != task["id"]:
+                continue
+            if t["achievable"]:
+                result = "possible, cheapest is %d tokens (%s), %d ways to do it" % (
+                    t["optimal_cost"], " + ".join(t["optimal_documents"]), t["number_of_minimal_covers"])
+            elif not t["start_accessible"]:
+                result = "impossible, can't see the starting point"
+            else:
+                result = "impossible, nothing reachable covers " + ", ".join(t["missing_requirements"])
+            lines.append("  clearance %d: %s" % (t["clearance"], result))
+
     with open("data/dataset_report.txt", "w") as f:
-        f.write(text)
-    print(text)
+        f.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
 
 
 if __name__ == "__main__":

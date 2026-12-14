@@ -1,52 +1,41 @@
-# loads a knowledge-base JSON file (made by build_dataset.py) into a NetworkX graph
-
-from __future__ import annotations
+# loads a knowledge base (a JSON file from build_dataset.py) into a NetworkX graph
 
 import json
 
 import networkx as nx  # https://networkx.org/documentation/stable/reference/classes/digraph.html
 
-# each list in the JSON and the node type its entries become
-ENTITY_LISTS = {
-    "departments": "department",
-    "employees": "employee",
-    "projects": "project",
-    "decisions": "decision",
-    "documents": "document",
-    "topics": "topic",
-}
+# the lists in the JSON file and the node type for each
+ENTITY_LISTS = {"departments": "department", "employees": "employee", "projects": "project",
+                "decisions": "decision", "documents": "document", "topics": "topic"}
 
 
-def load_dataset(path: str) -> dict:
+def load_dataset(path):
     with open(path) as f:
         return json.load(f)
 
 
-def build_graph(dataset: dict) -> nx.DiGraph:
+def build_graph(data):
     graph = nx.DiGraph()
     for list_name, node_type in ENTITY_LISTS.items():
-        for entity in dataset[list_name]:
-            attributes = dict(entity)
-            attributes["type"] = node_type
-            # departments, employees and topics are visible to everyone; the rest carry a clearance
-            attributes["clearance"] = entity.get("clearance", 1)
+        for entity in data[list_name]:
+            graph.add_node(entity["id"], **entity)
+            graph.nodes[entity["id"]]["type"] = node_type
+            graph.nodes[entity["id"]]["label"] = entity.get("title", entity.get("name"))
+            # departments, people and topics don't have a clearance, everyone can see them
+            graph.nodes[entity["id"]]["clearance"] = entity.get("clearance", 1)
             if node_type == "document":
-                attributes["topics"] = frozenset(entity["topics"])
-            label = entity.get("title", entity.get("name"))
-            attributes["label"] = label
-            graph.add_node(entity["id"], **attributes)
-    for rel in dataset["relationships"]:
-        graph.add_edge(rel["source"], rel["target"], type=rel["type"],
-                       description=rel.get("description", ""))
+                graph.nodes[entity["id"]]["topics"] = frozenset(entity["topics"])
+    for rel in data["relationships"]:
+        graph.add_edge(rel["source"], rel["target"], type=rel["type"])
     return graph
 
 
-def load_graph(path: str) -> nx.DiGraph:
+def load_graph(path):
     return build_graph(load_dataset(path))
 
 
-def relation_between(graph: nx.DiGraph, a: str, b: str) -> str:
-    # describes the edge between two neighbors in reading order, e.g. "authored_by" or "<- authored_by"
+def relation_name(graph, a, b):
+    # e.g. "authored_by", or "<- authored_by" if the edge points the other way
     if graph.has_edge(a, b):
         return graph.edges[a, b]["type"]
     return "<- " + graph.edges[b, a]["type"]

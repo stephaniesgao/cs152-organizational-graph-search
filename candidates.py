@@ -1,24 +1,16 @@
-# candidate discovery: which documents can the agent find for a task by following
-# organizational relationships out from a starting entity?
+# finding candidate documents: start at the entity the task is about and follow
+# relationships outwards (BFS), only stepping on things the user is allowed to see
 
-from __future__ import annotations
+from collections import deque  # https://docs.python.org/3/library/collections.html#collections.deque
 
-from collections import deque
+from access import can_access, visible_neighbors
 
-import networkx as nx
-
-from access import accessible_neighbors, can_access
-
-# how far from the start the agent looks, in relationship hops
-DEFAULT_MAX_HOPS = 2
+MAX_HOPS = 2  # 3 hops already reaches almost the whole company
+OLD_STATUSES = ["superseded", "outdated"]
 
 
-def discover_documents(graph: nx.DiGraph, start: str, user_clearance: int,
-                       max_hops: int = DEFAULT_MAX_HOPS) -> dict[str, list[str]]:
-    # breadth-first search from the start, only stepping on entities the user can see.
-    # topic nodes are skipped: they are what we're looking for, and walking through them
-    # would make every document on a topic "related" to everything else on it.
-    # returns {document id: route of entity ids from the start to it}
+def discover_documents(graph, start, user_clearance, max_hops=MAX_HOPS):
+    # returns {doc_id: route from the start to that document}
     if not can_access(graph, start, user_clearance) or graph.nodes[start]["type"] == "topic":
         return {}
     came_from = {start: None}
@@ -28,7 +20,8 @@ def discover_documents(graph: nx.DiGraph, start: str, user_clearance: int,
         node = queue.popleft()
         if hops[node] == max_hops:
             continue
-        for neighbor in accessible_neighbors(graph, node, user_clearance):
+        for neighbor in visible_neighbors(graph, node, user_clearance):
+            # don't walk through topics, otherwise every document on a topic is connected to every other one
             if neighbor in came_from or graph.nodes[neighbor]["type"] == "topic":
                 continue
             came_from[neighbor] = node
@@ -38,33 +31,22 @@ def discover_documents(graph: nx.DiGraph, start: str, user_clearance: int,
     found = {}
     for node in came_from:
         if graph.nodes[node]["type"] == "document":
-            found[node] = route_to(came_from, node)
+            route = [node]
+            while came_from[route[-1]] is not None:
+                route.append(came_from[route[-1]])
+            route.reverse()
+            found[node] = route
     return found
 
 
-def route_to(came_from: dict, node: str) -> list[str]:
-    route = []
-    while node is not None:
-        route.append(node)
-        node = came_from[node]
-    route.reverse()
-    return route
-
-
-# documents in these states are out of date, so the agent doesn't retrieve them (it can still walk through them)
-STALE_STATUSES = ("superseded", "outdated")
-
-
-def task_documents(graph: nx.DiGraph, discovered: dict, requirements,
-                   include_stale: bool = False) -> dict[str, tuple[int, frozenset]]:
-    # turns discovered documents into search actions: {id: (token cost, required topics it covers)}.
-    # documents that cover none of the task's requirements can never help, so they're left out.
-    wanted = frozenset(requirements)
-    result = {}
+def task_documents(graph, discovered, requirements, include_old=False):
+    # turns the discovered documents into {doc_id: (tokens, topics)} for the search.
+    # old versions are skipped (they're still fine to walk through)
+    documents = {}
     for doc_id in sorted(discovered):
-        if not include_stale and graph.nodes[doc_id]["status"] in STALE_STATUSES:
+        node = graph.nodes[doc_id]
+        if node["status"] in OLD_STATUSES and not include_old:
             continue
-        covers = graph.nodes[doc_id]["topics"] & wanted
-        if covers:
-            result[doc_id] = (graph.nodes[doc_id]["tokens"], covers)
-    return result
+        if node["topics"] & set(requirements):
+            documents[doc_id] = (node["tokens"], node["topics"])
+    return documents

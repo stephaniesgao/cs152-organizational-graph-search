@@ -35,7 +35,8 @@ The company (Kestrel Route Systems) and all of its data are fictional.
 - **Cost:** the document's token count. Path cost is the package's total tokens.
 - **Optional token budget:** packages over the budget are not allowed.
 - **Impossible tasks:** if some requirement has no accessible document, the search reports which ones
-  are missing and returns the cheapest package covering the rest.
+  are missing and returns the cheapest package covering the rest. If nothing fits the budget it
+  returns an empty package.
 - **Clearance:** 1 General, 2 Internal, 3 Confidential, 4 Restricted. A user sees an entity if their
   clearance is at least the entity's.
 
@@ -57,7 +58,7 @@ This is weighted set cover, which is NP-hard (Karp, 1972). In the worst case the
     always the cheapest.
   - It is **not optimal**.
   - Without a budget it always finds some package when one exists, since any partial package can be completed.
-  - With a budget it can fail (`beam_exhausted`) even when A\* finds a package.
+  - With a budget it can fail even when A\* finds a package.
 - **Complexity:** A\* expands at most 2^R states. Each expansion checks all C candidates (O(C·R))
   and computes h (O(R)) for each successor. Beam search expands at most k states per depth, over at
   most R depths: O(k·R·C) successors in total.
@@ -120,7 +121,6 @@ Experiments (writes `results/data/*.csv` and `results/figures/*.png`):
 python experiments.py
 ```
 
-Add `--quick` for a smaller, faster run that doesn't match the committed results.
 
 ## Experiments
 
@@ -143,8 +143,8 @@ Runtimes are the median of 5 repeats, in seconds.
 
 The tasks in B to F are random, drawn with fixed seeds, and use starts that everyone can see.
 
-Summary columns that end in `_on_solvable` count only the instances A\* solved. `cost_ratio` is
-beam search's cost divided by A\*'s optimal cost.
+In the summary files, `success_rate` and `optimal_rate` count only the tasks A\* could solve, and
+`mean_cost_ratio` is the cost found divided by A\*'s optimal cost.
 
 ## Files
 
