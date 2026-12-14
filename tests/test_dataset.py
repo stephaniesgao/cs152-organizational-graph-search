@@ -7,7 +7,7 @@ import random
 import pytest
 
 import build_dataset
-from graph import build_graph
+from core.graph import build_graph
 
 BASE = build_dataset.base_dataset()
 

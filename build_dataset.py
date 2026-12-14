@@ -10,8 +10,8 @@ from datetime import date
 import networkx as nx
 
 import company_data as cd
-from candidates import MAX_HOPS, discover_documents, task_documents
-from graph import ENTITY_LISTS, build_graph
+from core.candidates import MAX_HOPS, discover_documents, task_documents
+from core.graph import ENTITY_LISTS, build_graph
 
 DOCUMENT_TYPES = ["project_report", "technical_documentation", "meeting_notes", "research_report",
                   "project_retrospective", "financial_analysis", "customer_feedback_report",
@@ -212,7 +212,7 @@ def scaled_dataset(target, seed):
 
 
 # answer key: the cheapest package for each task is worked out by brute force, without A* or beam search.
-# it still uses the same discovery (candidates.py) to decide which documents are available, so it checks
+# it still uses the same discovery (core/candidates.py) to decide which documents are available, so it checks
 # the document selection, not the graph walk. it's about the modeled topics and token costs, not about
 # what the documents would really say
 

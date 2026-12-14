@@ -8,10 +8,10 @@ import random
 
 import pytest
 
-from access import can_access
-from candidates import OLD_STATUSES, discover_documents, task_documents
-from graph import link_arrow, load_dataset, load_graph
-from search import astar, beam_search, get_successors, heuristic, make_problem
+from core.access import can_access
+from core.candidates import OLD_STATUSES, discover_documents, task_documents
+from core.graph import link_arrow, load_dataset, load_graph
+from core.search import astar, beam_search, get_successors, heuristic, make_problem
 
 WIDTHS = [1, 3, 5, 10]
 

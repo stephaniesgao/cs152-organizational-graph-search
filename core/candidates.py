@@ -3,7 +3,7 @@
 
 from collections import deque  # https://docs.python.org/3/library/collections.html#collections.deque
 
-from access import can_access, visible_neighbors
+from core.access import can_access, visible_neighbors
 
 # how far from the start discovery looks. 2 is a design choice: the company is small and well
 # connected, so with more hops discovery starts reaching most of it from almost any start.

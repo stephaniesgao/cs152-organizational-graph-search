@@ -14,9 +14,9 @@ matplotlib.use("Agg")  # save figures without opening a window
 import matplotlib.pyplot as plt  # https://matplotlib.org/stable/api/pyplot_summary.html
 
 from build_dataset import build_relationships
-from candidates import discover_documents, task_documents
-from graph import build_graph, load_dataset
-from search import astar, beam_search, make_problem
+from core.candidates import discover_documents, task_documents
+from core.graph import build_graph, load_dataset
+from core.search import astar, beam_search, make_problem
 
 TASKS = 40  # random tasks per setting
 # searches only take microseconds to milliseconds, so each one is timed 5 times and we keep the median.

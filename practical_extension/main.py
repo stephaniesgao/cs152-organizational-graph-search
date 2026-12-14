@@ -1,14 +1,15 @@
 # command line demo: pick your clearance, a task, a starting point and an algorithm,
 # and it finds a set of documents covering what the task needs (A* finds the cheapest one).
-# run with: python main.py   (or python main.py 100 / 150 / 200 for the bigger companies)
+# run from the project folder with: python -m practical_extension.main
+# (or add 100 / 150 / 200 at the end for the bigger companies)
 
 import sys
 import textwrap
 
-from access import CLEARANCE_NAMES, can_access
-from candidates import MAX_HOPS, discover_documents, task_documents
-from graph import load_dataset, load_graph
-from search import astar, beam_search, make_problem
+from core.access import CLEARANCE_NAMES, can_access
+from core.candidates import MAX_HOPS, discover_documents, task_documents
+from core.graph import load_dataset, load_graph
+from core.search import astar, beam_search, make_problem
 
 DATASETS = ["base", "100", "150", "200"]
 # short titles for the benchmark tasks, only for the menu (the tasks themselves are in the data)
@@ -411,7 +412,7 @@ def main():
     if len(sys.argv) > 1:
         name = sys.argv[1]
     if name not in DATASETS:
-        print("Usage: python main.py [base|100|150|200]")
+        print("Usage: python -m practical_extension.main [base|100|150|200]")
         return
     data = load_dataset("data/company_" + name + ".json")
     graph = load_graph("data/company_" + name + ".json")

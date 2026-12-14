@@ -1,20 +1,96 @@
-# A* vs. Beam Search for Cost-Constrained Organizational Knowledge Acquisition
+# Organizational Knowledge Acquisition Under Resource and Access Constraints
 
 CS152 (Artificial Intelligence) final project. An agent gets a task, such as "I'm preparing the
 Dispatch 3.0 launch, what should I know?", and has to collect a set of company documents that
 together cover every kind of information the task needs. It may only use documents the user is
-cleared to see, and it tries to use as few tokens of context as possible. **A\*** and **beam search**
-are both implemented from scratch and compared on the same problems.
+cleared to see, and it tries to use as few tokens of context as possible.
+
+The project has two parts:
+
+- **Core investigation** (`core/`, `experiments.py`, `tests/`): the search problem, **A\*** and
+  **beam search** implemented from scratch, and controlled experiments comparing them under access
+  (clearance) and resource (token budget) constraints. Beam search is the algorithmic extension beyond
+  the course material.
+- **Practical extension** (`practical_extension/`): an interactive command-line system showing how the
+  same search could help people in a company find what they need. It imports the core package and
+  adds no search logic of its own. It is an extra on top of the core investigation, not part of it.
 
 The company (Kestrel Route Systems) and all of its data are synthetic: the documents, which topics they
 cover and their token counts are modeled metadata, not real documents.
 
-## How it works
+## Repository map
+
+```
+core/                       core investigation: the algorithms and the constraints
+  graph.py                  loads a dataset into a NetworkX graph
+  access.py                 access constraint: clearance levels and the access rule
+  candidates.py             BFS discovery from the start entity (respects clearance), documents -> actions
+  search.py                 search problem, heuristic, A* and beam search, token-budget constraint
+experiments.py              experiments A-F: writes results/data/*.csv and results/figures/*.png
+tests/
+  test_search.py            correctness: A* vs brute force, heuristic, beam search, discovery, ground truth
+  test_dataset.py           dataset validity and reproducibility
+company_data.py             the synthetic company and templates for the larger versions
+build_dataset.py            builds data/: relationships, larger versions, ground truth, validation
+data/                       the generated datasets and ground truth (committed)
+results/                    saved experiment CSVs and figures (committed)
+practical_extension/
+  main.py                   interactive command-line system (uses core/ only)
+```
+
+Where to look:
+- **A\* and beam search:** `astar()` and `beam_search()` in `core/search.py`, with `make_problem()`,
+  `get_successors()` and `heuristic()` shared by both.
+- **Access constraint:** `can_access()` in `core/access.py`, applied during discovery in
+  `discover_documents()` in `core/candidates.py`.
+- **Resource constraint:** the `budget` argument of `make_problem()`, used for pruning in `astar()` and
+  `beam_search()`.
+
+## Running
+
+Requires Python 3.9+. Run every command from the project folder.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Core investigation (doesn't use the practical extension):
+
+```bash
+pytest -q
+```
+
+```bash
+python experiments.py
+```
+
+`experiments.py` overwrites `results/data/*.csv` and `results/figures/*.png`. To keep the saved results,
+run it on a copy of the project folder.
+
+Rebuild the datasets in `data/` (overwrites them; the output is the same every time):
+
+```bash
+python build_dataset.py
+```
+
+Practical extension:
+
+```bash
+python -m practical_extension.main
+```
+
+Add `100`, `150` or `200` at the end to use the bigger companies.
+
+## Core investigation
+
+### How it works
 
 1. **Discovery (the organizational graph).** Nodes are departments, employees, projects, decisions,
    documents and topics; edges are relationships such as `authored_by`, `produced_by`, `depends_on`,
    `supports` and `references`. Starting from the entity the task is about, a breadth-first search
-   follows relationships in either direction for up to 2 hops (`candidates.py`).
+   follows relationships in either direction for up to 2 hops (`core/candidates.py`).
    - It only steps on entities the user is cleared to see, so restricted entities block whole routes.
      A document can be unreachable without being restricted itself.
    - It never walks through topic nodes, since those would link every document on a topic to every other.
@@ -22,9 +98,9 @@ cover and their token counts are modeled metadata, not real documents.
      well-connected company; some experiments use 3 on the bigger companies.
 2. **Selection (the search).** Each discovered document that isn't marked outdated or superseded and
    covers at least one requirement is **eligible** and becomes an action. A\* or beam search then picks
-   a combination (`search.py`).
+   a combination (`core/search.py`).
 
-## Search problem
+### Search problem
 
 The search space is separate from the graph: its states are sets of covered requirements, not graph nodes.
 
@@ -49,7 +125,7 @@ The search space is separate from the graph: its states are sets of covered requ
 
 This is weighted set cover, which is NP-hard (Karp, 1972).
 
-## Algorithms
+### Algorithms
 
 **A\*** uses a priority queue on f = g + h, where g is the tokens used so far.
 - h(n) = the largest, over the requirements still missing from the reachable goal, of the cheapest document
@@ -87,7 +163,7 @@ included), most states in one level before the cut for beam search. Neither is t
 - Beam search runs at most R levels (each step covers something new), expanding at most k states per level:
   at most k·R·C successors. Each level also holds and sorts a next-level dictionary of up to k·C states.
 
-## Data
+### Data
 
 `company_data.py` defines the synthetic company: 8 departments, 19 employees, 12 projects, 13 decisions,
 60 documents, 14 topics and 8 benchmark tasks; 126 nodes and 534 relationships (378 organizational,
@@ -103,52 +179,7 @@ included), most states in one level before the cut for beam search. Neither is t
 
 The files are committed. Rebuild them with `python build_dataset.py`.
 
-## Setup and running
-
-Requires Python 3.9+.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Interactive command-line prototype:
-
-```bash
-python main.py
-```
-
-Everything is picked from numbered menus. Enter accepts the default shown in brackets, and 0 goes back
-to the main menu during setup.
-
-1. **Find documents for a task** walks through four steps: (1) your clearance, (2) a benchmark task or
-   your own topics, (3) a starting point, either the suggested one or one picked by type from the entities
-   you're allowed to see, and (4) A\* or beam search (with a beam width) and an optional token budget.
-   The results screen shows the outcome, tokens used against the budget, each recommended document with
-   the information it provides and its discovery path (one relationship per line), and a search summary
-   that says whether the result is the lowest-cost package among the eligible documents (A\*) or only a
-   valid one (beam search). Incomplete results separate information no eligible document covers from
-   requirements that didn't fit the budget. Afterwards you can view detailed statistics (states expanded
-   and generated, peak frontier size, search time), change the search settings, or return to the menu.
-2. **Compare clearance levels** runs one task as if the user had each clearance level and shows A\* and
-   beam search token costs side by side. This is a demonstration, not something a real user could do.
-
-`python main.py 150` or `python main.py 200` use the bigger companies.
-
-Tests:
-
-```bash
-pytest -q
-```
-
-Experiments (writes `results/data/*.csv` and `results/figures/*.png`):
-
-```bash
-python experiments.py
-```
-
-## Experiments
+### Experiments
 
 Every algorithm (A\* with h = 0, A\*, beam search with k = 1, 3, 5, 10) runs on exactly the same candidates,
 costs and budget. Runtimes are the median of 5 repeats and only time the search, not discovery or building
@@ -174,7 +205,7 @@ Summary columns:
 - In the raw CSVs, a failed run has cost 0 (not a package, never counted as a success), and `status` says
   what happened.
 
-## Tests
+### Tests
 
 - A\* (both heuristics) against brute force over every document subset on small random problems, including
   ones where only the reachable goal can be covered.
@@ -186,6 +217,27 @@ Summary columns:
 - A\* matches the ground truth for every benchmark task and clearance on all four companies.
 - The datasets are valid, reproducible, and the bigger ones contain the base company.
 
+## Practical extension
+
+`practical_extension/main.py` is an interactive command-line system built on the core package: it calls
+`discover_documents()`, `make_problem()`, `astar()` and `beam_search()` and only handles menus and
+output. Run it with `python -m practical_extension.main`.
+
+Everything is picked from numbered menus. Enter accepts the default shown in brackets, and 0 goes back
+to the main menu during setup.
+
+1. **Find documents for a task** walks through four steps: (1) your clearance, (2) a benchmark task or
+   your own topics, (3) a starting point, either the suggested one or one picked by type from the entities
+   you're allowed to see, and (4) A\* or beam search (with a beam width) and an optional token budget.
+   The results screen shows the outcome, tokens used against the budget, each recommended document with
+   the information it provides and its discovery path (one relationship per line), and a search summary
+   that says whether the result is the lowest-cost package among the eligible documents (A\*) or only a
+   valid one (beam search). Incomplete results separate information no eligible document covers from
+   requirements that didn't fit the budget. Afterwards you can view detailed statistics (states expanded
+   and generated, peak frontier size, search time), change the search settings, or return to the menu.
+2. **Compare clearance levels** runs one task as if the user had each clearance level and shows A\* and
+   beam search token costs side by side. This is a demonstration, not something a real user could do.
+
 ## Limitations
 
 - Synthetic data: topics are predefined metadata and token counts estimate context use, not retrieval
@@ -195,20 +247,6 @@ Summary columns:
 - Search timings leave out discovery and problem construction; peak frontier size is not total memory.
 - Under a budget, both searches return nothing rather than the best partial package.
 - Some experiment groups are small (for example only 11–14 of the 40 tasks in A are feasible).
-
-## Files
-
-| File | Contents |
-|---|---|
-| `access.py` | Clearance levels and the access rule |
-| `graph.py` | Loads a dataset into a NetworkX graph |
-| `candidates.py` | Discovery: BFS from the start entity, and turning documents into actions |
-| `search.py` | The problem definition, the heuristic, A\* and beam search |
-| `main.py` | Command-line prototype |
-| `experiments.py` | Experiments A–F and the figures |
-| `company_data.py` | The synthetic company and templates for the larger versions |
-| `build_dataset.py` | Builds `data/`: relationships, larger versions, ground truth, validation |
-| `test_search.py`, `test_dataset.py` | Tests |
 
 ## References
 
