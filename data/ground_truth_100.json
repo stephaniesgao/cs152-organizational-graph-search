@@ -17,13 +17,13 @@
    "DOC-079",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-003",
    "DOC-008",
    "DOC-043",
    "DOC-079"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-013",
    "DOC-016",
@@ -51,7 +51,7 @@
    "pricing"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-001",
    "DOC-006",
    "DOC-009",
@@ -75,14 +75,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-003",
-   "DOC-008",
-   "DOC-043",
-   "DOC-079"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-003",
    "DOC-079"
   ]
@@ -132,7 +126,7 @@
    "DOC-092",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-006",
@@ -151,7 +145,7 @@
    "DOC-080",
    "DOC-081"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-005",
    "DOC-007",
@@ -212,7 +206,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-009",
    "DOC-010",
    "DOC-044",
@@ -266,27 +260,8 @@
     "cost": 6700
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-006",
-   "DOC-008",
-   "DOC-014",
-   "DOC-017",
-   "DOC-020",
-   "DOC-033",
-   "DOC-043",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-014",
@@ -355,7 +330,7 @@
    "DOC-098",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-006",
@@ -377,7 +352,7 @@
    "DOC-080",
    "DOC-081"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-004",
    "DOC-005",
@@ -450,7 +425,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-047",
    "DOC-059"
   ],
@@ -501,30 +476,8 @@
     "cost": 6700
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-006",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-014",
-   "DOC-017",
-   "DOC-020",
-   "DOC-033",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-009",
@@ -598,7 +551,7 @@
    "DOC-098",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-006",
@@ -622,7 +575,7 @@
    "DOC-080",
    "DOC-081"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-004",
    "DOC-005",
@@ -698,7 +651,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 5000,
   "optimal_documents": [
    "DOC-008",
@@ -750,32 +703,8 @@
     "cost": 5800
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-006",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-014",
-   "DOC-017",
-   "DOC-020",
-   "DOC-033",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-059",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-003",
    "DOC-009",
@@ -808,14 +737,14 @@
    "DOC-104",
    "DOC-105"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-026",
    "DOC-028",
    "DOC-072",
    "DOC-095",
    "DOC-100"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-029",
    "DOC-057",
    "DOC-104",
@@ -841,7 +770,7 @@
    "incident_history"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-019",
    "DOC-025",
    "DOC-027",
@@ -862,15 +791,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-026",
-   "DOC-028",
-   "DOC-072",
-   "DOC-095",
-   "DOC-100"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-026",
    "DOC-100"
   ]
@@ -902,7 +824,7 @@
    "DOC-104",
    "DOC-105"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-026",
    "DOC-027",
    "DOC-028",
@@ -918,7 +840,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-006",
    "DOC-014",
    "DOC-029",
@@ -956,7 +878,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-019",
    "DOC-025",
    "DOC-030",
@@ -1010,24 +932,8 @@
     "cost": 6100
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-039",
-   "DOC-072",
-   "DOC-080",
-   "DOC-095",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-026",
    "DOC-027",
    "DOC-032",
@@ -1070,7 +976,7 @@
    "DOC-104",
    "DOC-105"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-019",
    "DOC-025",
    "DOC-026",
@@ -1089,7 +995,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-006",
    "DOC-014",
    "DOC-029",
@@ -1132,7 +1038,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-030",
    "DOC-034",
    "DOC-097"
@@ -1183,27 +1089,8 @@
     "cost": 6100
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-039",
-   "DOC-072",
-   "DOC-080",
-   "DOC-085",
-   "DOC-095",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-019",
    "DOC-025",
    "DOC-026",
@@ -1252,7 +1139,7 @@
    "DOC-104",
    "DOC-105"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-019",
    "DOC-025",
    "DOC-026",
@@ -1274,7 +1161,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-006",
    "DOC-014",
    "DOC-029",
@@ -1322,7 +1209,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3300,
   "optimal_documents": [
    "DOC-031",
@@ -1369,30 +1256,8 @@
     "cost": 6100
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-030",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-034",
-   "DOC-039",
-   "DOC-072",
-   "DOC-080",
-   "DOC-085",
-   "DOC-095",
-   "DOC-096",
-   "DOC-097",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-019",
    "DOC-025",
    "DOC-026",
@@ -1424,12 +1289,12 @@
    "DOC-057",
    "DOC-095"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-022",
    "DOC-028",
    "DOC-095"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-008",
    "DOC-029",
    "DOC-056",
@@ -1452,7 +1317,7 @@
    "financial_planning"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -1487,13 +1352,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-022",
-   "DOC-028",
-   "DOC-095"
-  ],
-  "redundant_documents": []
+  "in_every_minimal_cover": [],
+  "dominated_documents": []
  },
  {
   "task": "TASK-3",
@@ -1526,7 +1386,7 @@
    "DOC-095",
    "DOC-096"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-011",
    "DOC-017",
    "DOC-018",
@@ -1541,7 +1401,7 @@
    "DOC-095",
    "DOC-096"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-001",
    "DOC-007",
    "DOC-008",
@@ -1582,7 +1442,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -1649,23 +1509,8 @@
     "cost": 8200
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-022",
-   "DOC-024",
-   "DOC-028",
-   "DOC-036",
-   "DOC-058",
-   "DOC-078",
-   "DOC-086",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-011",
    "DOC-017",
    "DOC-018",
@@ -1724,7 +1569,7 @@
    "DOC-096",
    "DOC-098"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -1754,7 +1599,7 @@
    "DOC-096",
    "DOC-098"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-001",
    "DOC-007",
    "DOC-008",
@@ -1818,7 +1663,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-030",
    "DOC-034",
    "DOC-054",
@@ -1868,38 +1713,8 @@
     "cost": 5500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-024",
-   "DOC-028",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-058",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096",
-   "DOC-098"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -1975,7 +1790,7 @@
    "DOC-096",
    "DOC-098"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -2009,7 +1824,7 @@
    "DOC-096",
    "DOC-098"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-001",
    "DOC-007",
    "DOC-008",
@@ -2077,7 +1892,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 4300,
   "optimal_documents": [
    "DOC-053",
@@ -2123,42 +1938,8 @@
     "cost": 5400
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-024",
-   "DOC-028",
-   "DOC-030",
-   "DOC-034",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-054",
-   "DOC-058",
-   "DOC-059",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096",
-   "DOC-098"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -2201,7 +1982,7 @@
    "DOC-089",
    "DOC-090"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-003",
    "DOC-037",
    "DOC-043",
@@ -2210,7 +1991,7 @@
    "DOC-089",
    "DOC-090"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-050"
   ],
   "documents_by_requirement": {
@@ -2233,7 +2014,7 @@
    "product_strategy"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-007",
    "DOC-010",
    "DOC-015",
@@ -2269,17 +2050,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-003",
-   "DOC-037",
-   "DOC-043",
-   "DOC-062",
-   "DOC-072",
-   "DOC-089",
-   "DOC-090"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-003",
    "DOC-037",
    "DOC-043",
@@ -2331,7 +2103,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-015",
@@ -2364,7 +2136,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-005",
    "DOC-045",
    "DOC-050",
@@ -2421,7 +2193,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-010",
    "DOC-041",
    "DOC-044",
@@ -2475,41 +2247,8 @@
     "cost": 5600
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-042",
-   "DOC-043",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-072",
-   "DOC-074",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-015",
@@ -2586,7 +2325,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-010",
@@ -2624,7 +2363,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-005",
    "DOC-045",
    "DOC-050",
@@ -2690,7 +2429,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-047"
   ],
   "optimal_cost": 3600,
@@ -2737,46 +2476,8 @@
     "cost": 4700
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-044",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-072",
-   "DOC-073",
-   "DOC-074",
-   "DOC-075",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-010",
@@ -2857,7 +2558,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-010",
@@ -2896,7 +2597,7 @@
    "DOC-101",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-005",
    "DOC-045",
    "DOC-050",
@@ -2963,7 +2664,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3600,
   "optimal_documents": [
    "DOC-073",
@@ -3008,47 +2709,8 @@
     "cost": 4700
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-044",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-049",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-072",
-   "DOC-073",
-   "DOC-074",
-   "DOC-075",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-003",
    "DOC-007",
    "DOC-010",
@@ -3092,11 +2754,11 @@
    "DOC-056",
    "DOC-079"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-008",
    "DOC-079"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-003",
    "DOC-043",
@@ -3117,7 +2779,7 @@
    "pricing"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-001",
    "DOC-004",
    "DOC-006",
@@ -3143,12 +2805,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-008",
-   "DOC-079"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-079"
   ]
  },
@@ -3181,7 +2839,7 @@
    "DOC-081",
    "DOC-092"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-006",
    "DOC-008",
@@ -3193,7 +2851,7 @@
    "DOC-081",
    "DOC-092"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-003",
    "DOC-005",
@@ -3231,7 +2889,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -3294,21 +2952,10 @@
     "cost": 8800
    }
   ],
-  "essential_documents": [
+  "in_every_minimal_cover": [
    "DOC-045"
   ],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-006",
-   "DOC-008",
-   "DOC-046",
-   "DOC-048",
-   "DOC-058",
-   "DOC-079",
-   "DOC-081",
-   "DOC-092"
-  ],
-  "redundant_documents": [
+  "dominated_documents": [
    "DOC-001",
    "DOC-008",
    "DOC-058",
@@ -3355,7 +3002,7 @@
    "DOC-092",
    "DOC-098"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-004",
    "DOC-006",
@@ -3377,7 +3024,7 @@
    "DOC-092",
    "DOC-098"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-003",
    "DOC-005",
@@ -3427,7 +3074,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-047",
    "DOC-059"
   ],
@@ -3480,31 +3127,10 @@
     "cost": 6400
    }
   ],
-  "essential_documents": [
+  "in_every_minimal_cover": [
    "DOC-045"
   ],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-006",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-046",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-079",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ],
-  "redundant_documents": [
+  "dominated_documents": [
    "DOC-001",
    "DOC-004",
    "DOC-008",
@@ -3562,7 +3188,7 @@
    "DOC-092",
    "DOC-098"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-004",
    "DOC-006",
@@ -3586,7 +3212,7 @@
    "DOC-092",
    "DOC-098"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-002",
    "DOC-003",
    "DOC-005",
@@ -3639,7 +3265,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 5600,
   "optimal_documents": [
    "DOC-006",
@@ -3689,33 +3315,10 @@
     "cost": 6200
    }
   ],
-  "essential_documents": [
+  "in_every_minimal_cover": [
    "DOC-045"
   ],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-006",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-059",
-   "DOC-079",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ],
-  "redundant_documents": [
+  "dominated_documents": [
    "DOC-001",
    "DOC-004",
    "DOC-008",
@@ -3747,12 +3350,12 @@
    "DOC-056",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-037",
    "DOC-050",
    "DOC-104"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-056"
   ],
   "documents_by_requirement": {
@@ -3773,7 +3376,7 @@
    "project_timeline"
   ],
   "achievable": false,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -3807,13 +3410,8 @@
   "optimal_documents": [],
   "number_of_minimal_covers": 0,
   "cheapest_covers": [],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-037",
-   "DOC-050",
-   "DOC-104"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-104"
   ]
  },
@@ -3846,7 +3444,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-015",
    "DOC-035",
    "DOC-036",
@@ -3869,7 +3467,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-056"
   ],
   "documents_by_requirement": {
@@ -3914,7 +3512,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -3979,31 +3577,8 @@
     "cost": 9100
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-102",
-   "DOC-104"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-015",
    "DOC-035",
    "DOC-036",
@@ -4061,7 +3636,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -4094,7 +3669,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-056"
   ],
   "documents_by_requirement": {
@@ -4152,7 +3727,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 7200,
   "optimal_documents": [
    "DOC-041",
@@ -4200,41 +3775,8 @@
     "cost": 7300
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-098",
-   "DOC-102",
-   "DOC-104"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-004",
    "DOC-010",
    "DOC-015",
@@ -4299,7 +3841,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-004",
    "DOC-009",
    "DOC-010",
@@ -4332,7 +3874,7 @@
    "DOC-102",
    "DOC-104"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-056"
   ],
   "documents_by_requirement": {
@@ -4390,7 +3932,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 7200,
   "optimal_documents": [
    "DOC-041",
@@ -4438,41 +3980,8 @@
     "cost": 7300
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-098",
-   "DOC-102",
-   "DOC-104"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-004",
    "DOC-010",
    "DOC-015",
@@ -4510,13 +4019,13 @@
    "DOC-037",
    "DOC-057"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-008",
    "DOC-013",
    "DOC-037",
    "DOC-057"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-016"
   ],
   "documents_by_requirement": {
@@ -4536,7 +4045,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -4574,15 +4083,12 @@
     "cost": 9600
    }
   ],
-  "essential_documents": [
+  "in_every_minimal_cover": [
    "DOC-008",
    "DOC-013",
    "DOC-037"
   ],
-  "relevant_not_essential": [
-   "DOC-057"
-  ],
-  "redundant_documents": []
+  "dominated_documents": []
  },
  {
   "task": "TASK-7",
@@ -4615,7 +4121,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -4637,7 +4143,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-012",
    "DOC-016",
    "DOC-046",
@@ -4684,7 +4190,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-009",
    "DOC-059",
    "DOC-087"
@@ -4737,30 +4243,8 @@
     "cost": 9500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-091",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -4810,7 +4294,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -4834,7 +4318,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-010",
    "DOC-012",
    "DOC-016",
@@ -4884,7 +4368,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-059"
   ],
   "optimal_cost": 8100,
@@ -4935,32 +4419,8 @@
     "cost": 9500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -5013,7 +4473,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -5038,7 +4498,7 @@
    "DOC-091",
    "DOC-102"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-010",
    "DOC-012",
    "DOC-016",
@@ -5089,7 +4549,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 8100,
   "optimal_documents": [
    "DOC-008",
@@ -5138,33 +4598,8 @@
     "cost": 9500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-059",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-001",
    "DOC-005",
    "DOC-007",
@@ -5197,13 +4632,13 @@
    "DOC-029",
    "DOC-037"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-013",
    "DOC-022",
    "DOC-026",
    "DOC-028"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-016",
    "DOC-029",
    "DOC-037"
@@ -5224,7 +4659,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-011",
    "DOC-014",
    "DOC-015",
@@ -5281,14 +4716,8 @@
     "cost": 9700
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-013",
-   "DOC-022",
-   "DOC-026",
-   "DOC-028"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-013",
    "DOC-026"
   ]
@@ -5321,7 +4750,7 @@
    "DOC-060",
    "DOC-086"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",
@@ -5336,7 +4765,7 @@
    "DOC-036",
    "DOC-086"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-016",
    "DOC-020",
    "DOC-023",
@@ -5374,7 +4803,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-019",
    "DOC-021",
    "DOC-025",
@@ -5430,23 +4859,8 @@
     "cost": 8200
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-022",
-   "DOC-024",
-   "DOC-026",
-   "DOC-028",
-   "DOC-035",
-   "DOC-036",
-   "DOC-086"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",
@@ -5498,7 +4912,7 @@
    "DOC-087",
    "DOC-088"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",
@@ -5522,7 +4936,7 @@
    "DOC-086",
    "DOC-087"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-016",
    "DOC-020",
    "DOC-023",
@@ -5572,7 +4986,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [
+  "not_reachable_at_this_clearance": [
    "DOC-034"
   ],
   "optimal_cost": 3800,
@@ -5618,32 +5032,8 @@
     "cost": 6500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-028",
-   "DOC-035",
-   "DOC-036",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",
@@ -5706,7 +5096,7 @@
    "DOC-087",
    "DOC-088"
   ],
-  "relevant_documents": [
+  "eligible_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",
@@ -5731,7 +5121,7 @@
    "DOC-086",
    "DOC-087"
   ],
-  "unnecessary_documents": [
+  "ineligible_documents": [
    "DOC-016",
    "DOC-020",
    "DOC-023",
@@ -5784,7 +5174,7 @@
   },
   "missing_requirements": [],
   "achievable": true,
-  "withheld_relevant_documents": [],
+  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3800,
   "optimal_documents": [
    "DOC-022",
@@ -5828,33 +5218,8 @@
     "cost": 6500
    }
   ],
-  "essential_documents": [],
-  "relevant_not_essential": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-028",
-   "DOC-034",
-   "DOC-035",
-   "DOC-036",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087"
-  ],
-  "redundant_documents": [
+  "in_every_minimal_cover": [],
+  "dominated_documents": [
    "DOC-011",
    "DOC-013",
    "DOC-014",

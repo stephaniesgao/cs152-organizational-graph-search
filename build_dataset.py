@@ -211,7 +211,10 @@ def scaled_dataset(target, seed):
     return data
 
 
-# answer key: worked out by brute force, without using A* or beam search
+# answer key: the cheapest package for each task is worked out by brute force, without A* or beam search.
+# it still uses the same discovery (candidates.py) to decide which documents are available, so it checks
+# the document selection, not the graph walk. it's about the modeled topics and token costs, not about
+# what the documents would really say
 
 def still_needed(documents, chosen):
     # True if every chosen document covers something the others don't
@@ -228,7 +231,13 @@ def still_needed(documents, chosen):
 def minimal_covers(documents, requirements, chosen=None, covered=frozenset()):
     # every set of documents that covers all the requirements where no document could be dropped.
     # documents = {doc_id: requirements it covers}. picks the first missing requirement and tries
-    # every document covering it. stops early once a chosen document isn't needed anymore
+    # every document covering it. stops early once a chosen document isn't needed anymore.
+    # why it finds all of them: take any minimal cover C. the missing requirement is covered by some
+    # document in C, and we try all of them. any part of C still passes still_needed (each document in C
+    # covers something the others in C don't, so also something the others in the part don't).
+    # so we never prune on the way to C, and we stop exactly when we reach C.
+    # with positive costs the cheapest package is always a minimal cover (dropping a document saves tokens),
+    # so the cheapest minimal cover is the optimum
     if chosen is None:
         chosen = []
     if requirements <= covered:
@@ -265,34 +274,39 @@ def task_answer_key(graph, task, clearance):
         for cover in minimal_covers(covers, requirements):
             options.append((sum(tokens[d] for d in cover), sorted(cover)))
         options.sort()
-    essential = []  # documents in every possible package
+    in_every_cover = []  # documents that are part of every minimal package
     for doc_id in sorted(covers):
         if options and all(doc_id in docs for cost, docs in options):
-            essential.append(doc_id)
-    redundant = []  # another document covers the same things or more for fewer tokens
+            in_every_cover.append(doc_id)
+    # dominated: another eligible document covers the same required topics or more, for fewer tokens
+    # (ties broken by id). that's about the modeled topics and costs, not the real contents
+    dominated = []
     for doc_id in covers:
         for other in covers:
             if other != doc_id and covers[other] >= covers[doc_id] and (tokens[other], other) < (tokens[doc_id], doc_id):
-                redundant.append(doc_id)
+                dominated.append(doc_id)
                 break
 
     return {
         "task": task["id"], "clearance": clearance, "max_hops": MAX_HOPS,
         "start_accessible": graph.nodes[task["start"]]["clearance"] <= clearance,
         "discovered_documents": sorted(discovered),
-        "relevant_documents": sorted(covers),
-        "unnecessary_documents": sorted(d for d in discovered if d not in covers),
+        # eligible = discovered, current, and covering at least one required topic
+        "eligible_documents": sorted(covers),
+        # discovered but not eligible: covers no required topic, or is outdated/superseded
+        "ineligible_documents": sorted(d for d in discovered if d not in covers),
         "documents_by_requirement": by_requirement,
         "missing_requirements": missing,
         "achievable": len(missing) == 0,
-        "withheld_relevant_documents": sorted(d for d in everything if d not in covers),
+        # eligible at clearance 4 from the same start but not discovered at this clearance. the
+        # document itself might not be restricted, the route to it might go through something that is
+        "not_reachable_at_this_clearance": sorted(d for d in everything if d not in covers),
         "optimal_cost": options[0][0] if options else None,
         "optimal_documents": options[0][1] if options else [],
         "number_of_minimal_covers": len(options),
         "cheapest_covers": [{"documents": docs, "cost": cost} for cost, docs in options[:5]],
-        "essential_documents": essential,
-        "relevant_not_essential": sorted(d for d in covers if d not in essential),
-        "redundant_documents": sorted(redundant),
+        "in_every_minimal_cover": in_every_cover,
+        "dominated_documents": sorted(dominated),
     }
 
 
@@ -341,8 +355,13 @@ def validate(data):
                 elif wanted is not None and kind_of[ref] != wanted:
                     problems.append(entity["id"] + " " + field + " should point to a " + wanted)
 
-    for entity in data["employees"] + data["projects"] + data["decisions"] + data["documents"]:
-        if entity.get("authorization", entity.get("clearance")) not in [1, 2, 3, 4]:
+    # an employee's authorization (what they can see) is a different thing from the clearance
+    # needed to see something, so they're checked separately
+    for emp in data["employees"]:
+        if emp["authorization"] not in [1, 2, 3, 4] or "clearance" in emp:
+            problems.append(emp["id"] + " has a bad authorization")
+    for entity in data["projects"] + data["decisions"] + data["documents"]:
+        if entity["clearance"] not in [1, 2, 3, 4]:
             problems.append(entity["id"] + " has a bad clearance")
     docs_by_id = {doc["id"]: doc for doc in data["documents"]}
     for doc in data["documents"]:
@@ -357,6 +376,8 @@ def validate(data):
             problems.append(doc["id"] + " replaces a document that isn't older or isn't marked as old")
 
     seen = set()
+    type_of_pair = {}
+    covers_links = set()
     for rel in data["relationships"]:
         pair = (kind_of.get(rel["source"]), kind_of.get(rel["target"]))
         if pair not in RELATION_TYPES.get(rel["type"], []):
@@ -364,6 +385,21 @@ def validate(data):
         if (rel["source"], rel["target"], rel["type"]) in seen:
             problems.append("duplicate relationship " + rel["source"] + " " + rel["type"] + " " + rel["target"])
         seen.add((rel["source"], rel["target"], rel["type"]))
+        # the graph is a DiGraph, which keeps one edge per (source, target). a second relationship
+        # between the same two things in the same direction would silently replace the first
+        key = (rel["source"], rel["target"])
+        if key in type_of_pair and type_of_pair[key] != rel["type"]:
+            problems.append(rel["source"] + " -> " + rel["target"] + " has two relationship types")
+        type_of_pair[key] = rel["type"]
+        if rel["type"] == "covers":
+            covers_links.add(key)
+    # the covers links have to match the documents' topic lists
+    topic_pairs = set()
+    for doc in data["documents"]:
+        for topic in doc["topics"]:
+            topic_pairs.add((doc["id"], topic))
+    if topic_pairs != covers_links:
+        problems.append("covers relationships don't match the documents' topics")
     return problems
 
 

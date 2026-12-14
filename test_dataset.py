@@ -90,10 +90,22 @@ def test_minimal_covers_matches_brute_force(seed):
 
 def test_answer_key_makes_sense():
     for t in build_dataset.answer_key(BASE):
-        assert set(t["essential_documents"]) <= set(t["optimal_documents"]) or not t["achievable"]
-        assert set(t["redundant_documents"]) <= set(t["relevant_documents"])
-        assert set(t["relevant_documents"]) <= set(t["discovered_documents"])
+        assert set(t["in_every_minimal_cover"]) <= set(t["optimal_documents"]) or not t["achievable"]
+        assert set(t["dominated_documents"]) <= set(t["eligible_documents"])
+        assert set(t["eligible_documents"]) <= set(t["discovered_documents"])
+        assert set(t["eligible_documents"]) | set(t["ineligible_documents"]) == set(t["discovered_documents"])
         if t["achievable"]:
             assert t["cheapest_covers"][0]["cost"] == t["optimal_cost"]
         else:
             assert t["missing_requirements"]
+
+
+def test_validation_catches_overwritten_edges_and_topic_mismatches():
+    # a DiGraph keeps one edge per (source, target), so two relationship types there would clash
+    data = json.loads(json.dumps(BASE))
+    first = data["relationships"][0]
+    data["relationships"].append({"source": first["source"], "target": first["target"], "type": "related_to"})
+    assert any("two relationship types" in p for p in build_dataset.validate(data))
+    data = json.loads(json.dumps(BASE))
+    data["documents"][0]["topics"].append("security")
+    assert any("covers relationships" in p for p in build_dataset.validate(data))

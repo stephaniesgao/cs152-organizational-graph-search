@@ -10,7 +10,7 @@ import pytest
 
 from access import can_access
 from candidates import OLD_STATUSES, discover_documents, task_documents
-from graph import load_dataset, load_graph
+from graph import link_arrow, load_dataset, load_graph
 from search import astar, beam_search, get_successors, heuristic, make_problem
 
 WIDTHS = [1, 3, 5, 10]
@@ -26,8 +26,11 @@ def random_problem(seed, num_docs=8, num_reqs=5, budget=None):
     return make_problem(documents, requirements, budget)
 
 
-def brute_force(problem, covered=frozenset()):
-    # cheapest way to cover everything not in `covered` (inf if there isn't one)
+def brute_force(problem, covered=frozenset(), target=None):
+    # cheapest way to cover everything in target that isn't in `covered` (inf if there isn't one).
+    # target is the original requirements unless we ask for something else
+    if target is None:
+        target = problem["requirements"]
     best = math.inf
     names = sorted(problem["documents"])
     for size in range(len(names) + 1):
@@ -37,7 +40,7 @@ def brute_force(problem, covered=frozenset()):
             for doc_id in combo:
                 cost += problem["documents"][doc_id][0]
                 now_covered = now_covered | problem["documents"][doc_id][1]
-            if now_covered == problem["requirements"] and cost < best:
+            if target <= now_covered and cost < best:
                 best = cost
     return best
 
@@ -60,10 +63,15 @@ def check_package(problem, result):
 def test_astar_matches_brute_force(seed):
     problem = random_problem(seed)
     best = brute_force(problem)
-    for kind in ["max", "zero"]:
-        result = astar(problem, kind)
+    for heuristic_kind in ["max", "zero"]:
+        result = astar(problem, heuristic_kind)
         if best == math.inf:
+            # the original task can't be done. A* should still find the cheapest package for the
+            # reachable part, and say the task isn't complete
             assert not result["found"]
+            assert result["status"] == "reachable_part_only"
+            assert result["covered"] == problem["reachable_goal"]
+            assert result["cost"] == brute_force(problem, target=problem["reachable_goal"])
         else:
             assert result["found"]
             assert result["cost"] == best
@@ -86,15 +94,16 @@ def test_astar_with_budget(seed):
 
 @pytest.mark.parametrize("seed", range(60))
 def test_heuristic_admissible_and_consistent(seed):
+    # checked against the reachable goal, which is what the search aims for (it's the whole task
+    # when every requirement can be covered)
     problem = random_problem(seed, num_docs=7)
-    if problem["impossible"]:
-        return
-    reqs = sorted(problem["requirements"])
+    goal = problem["reachable_goal"]
+    reqs = sorted(goal)
     for size in range(len(reqs) + 1):
         for state in itertools.combinations(reqs, size):
             state = frozenset(state)
             h = heuristic(problem, state)
-            assert h <= brute_force(problem, state)  # never more than the real remaining cost
+            assert h <= brute_force(problem, state, target=goal)  # never more than the real remaining cost
             for _, next_state, tokens in get_successors(problem, state):
                 assert h <= tokens + heuristic(problem, next_state)  # h(n) <= cost + h(n')
 
@@ -200,7 +209,7 @@ def test_no_requirements():
 
 def test_impossible_task_still_covers_what_it_can():
     problem = make_problem({"a": (100, ["x"]), "b": (300, ["x", "z"]), "c": (150, ["z"])}, ["x", "y", "z"])
-    assert problem["impossible"] == frozenset({"y"})
+    assert problem["unreachable"] == frozenset({"y"})
     for result in [astar(problem), beam_search(problem, 3)]:
         assert not result["found"]
         assert result["missing"] == frozenset({"y"})
@@ -228,6 +237,43 @@ def test_ties_give_same_answer_every_time():
     problem = make_problem({"a": (100, ["x"]), "b": (100, ["x"]), "c": (100, ["y"]), "d": (100, ["y"])}, ["x", "y"])
     assert astar(problem)["documents"] == astar(problem)["documents"]
     assert beam_search(problem, 2)["documents"] == beam_search(problem, 2)["documents"]
+
+
+def test_bad_inputs_are_rejected():
+    with pytest.raises(ValueError):
+        make_problem({"a": (100, ["x"])}, ["x"], budget=-1)
+    with pytest.raises(ValueError):
+        make_problem({"a": (100, ["x"])}, ["x"], budget=99.5)
+    with pytest.raises(ValueError):
+        make_problem({"a": (0, ["x"])}, ["x"])
+    with pytest.raises(ValueError):
+        heuristic(make_problem({"a": (100, ["x"])}, ["x"]), frozenset(), "sum")
+
+
+def test_status_tells_the_outcomes_apart():
+    documents = {"P": (2, ["a"]), "Q": (5, ["b"]), "R": (5, ["c"]), "W": (4, ["a", "b"])}
+    assert astar(make_problem(documents, ["a", "b", "c"]))["status"] == "complete"
+    assert astar(make_problem(documents, ["a", "z"]))["status"] == "reachable_part_only"
+    # budget 8 is too small for any full package (cheapest is 9)
+    tight = make_problem(documents, ["a", "b", "c"], budget=8)
+    assert astar(tight)["status"] == "nothing_fits_budget"
+    assert beam_search(tight, 3)["status"] == "beam_found_nothing"
+    # budget 10: a package exists (W + R) but width 1 throws it away
+    beam_result = beam_search(make_problem(documents, ["a", "b", "c"], budget=10), 1)
+    assert beam_result["status"] == "beam_found_nothing"
+    assert beam_result["documents"] == [] and not beam_result["found"]
+    # unreachable requirement and a budget at the same time: both are reported
+    both = astar(make_problem(documents, ["a", "b", "c", "z"], budget=8))
+    assert both["status"] == "nothing_fits_budget" and both["unreachable"] == frozenset({"z"})
+
+
+# beam search should handle an empty goal like A* does: return straight away without expanding
+# anything. this fails right now, see the review notes for how to fix beam_search
+@pytest.mark.xfail(reason="beam_search expands the start state even when there's nothing to cover", strict=True)
+def test_empty_goal_needs_no_expansion():
+    problem = make_problem({"a": (100, ["x"])}, [])
+    assert astar(problem)["expanded"] == 0
+    assert beam_search(problem, 3)["expanded"] == 0
 
 
 # the real company
@@ -264,6 +310,18 @@ def test_more_clearance_finds_at_least_as_much():
             now = set(discover_documents(graph, task["start"], clearance))
             assert before <= now
             before = now
+
+
+def test_bad_max_hops_is_rejected():
+    with pytest.raises(ValueError):
+        discover_documents(graph, "PRJ-01", 4, -1)
+
+
+def test_arrows_follow_the_real_direction():
+    # DOC-008 is produced_by PRJ-01, so walking from the project to the document goes against the arrow
+    assert graph.has_edge("DOC-008", "PRJ-01")
+    assert link_arrow(graph, "DOC-008", "PRJ-01") == "--[produced_by]-->"
+    assert link_arrow(graph, "PRJ-01", "DOC-008") == "<--[produced_by]--"
 
 
 def test_restricted_start_finds_nothing():

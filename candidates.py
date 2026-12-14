@@ -5,12 +5,17 @@ from collections import deque  # https://docs.python.org/3/library/collections.h
 
 from access import can_access, visible_neighbors
 
-MAX_HOPS = 2  # 3 hops already reaches almost the whole company
+# how far from the start discovery looks. 2 is a design choice: the company is small and well
+# connected, so with more hops discovery starts reaching most of it from almost any start.
+# some experiments use 3 hops on the bigger companies
+MAX_HOPS = 2
 OLD_STATUSES = ["superseded", "outdated"]
 
 
 def discover_documents(graph, start, user_clearance, max_hops=MAX_HOPS):
     # returns {doc_id: route from the start to that document}
+    if not isinstance(max_hops, int) or max_hops < 0:
+        raise ValueError("max_hops has to be a whole number >= 0")
     if not can_access(graph, start, user_clearance) or graph.nodes[start]["type"] == "topic":
         return {}
     came_from = {start: None}
@@ -42,11 +47,12 @@ def discover_documents(graph, start, user_clearance, max_hops=MAX_HOPS):
 def task_documents(graph, discovered, requirements, include_old=False):
     # turns the discovered documents into {doc_id: (tokens, topics)} for the search.
     # old versions are skipped (they're still fine to walk through)
+    wanted = set(requirements)
     documents = {}
     for doc_id in sorted(discovered):
         node = graph.nodes[doc_id]
         if node["status"] in OLD_STATUSES and not include_old:
             continue
-        if node["topics"] & set(requirements):
+        if node["topics"] & wanted:
             documents[doc_id] = (node["tokens"], node["topics"])
     return documents
