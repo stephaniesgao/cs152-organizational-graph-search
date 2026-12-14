@@ -119,17 +119,20 @@ Interactive command-line prototype:
 python main.py
 ```
 
-Everything is picked from numbered menus, and Enter accepts the default shown in brackets.
+Everything is picked from numbered menus. Enter accepts the default shown in brackets, and 0 goes back
+to the main menu during setup.
 
-1. **Find documents for a task:** choose your clearance, a task (or your own topics), and a starting point:
-   the suggested one, or another from a list of the departments, projects, employees, decisions or documents
-   you're allowed to see. Then choose A\* or beam search (with a beam width) and an optional token budget.
-   The result starts with a summary (outcome, requirements covered, documents, tokens and budget left), then
-   lists the documents by title with what each covers and a sentence explaining how it was found, then says
-   in plain words how the search went. Afterwards you can show the technical details (states expanded and
-   generated, peak frontier size, search time), rerun the same task with different settings, or go back.
-2. **Compare clearance levels:** runs one task as if the user had each clearance level and shows A\* and beam
-   search side by side. This is a demonstration, not something a real user could do.
+1. **Find documents for a task** walks through four steps: (1) your clearance, (2) a benchmark task or
+   your own topics, (3) a starting point, either the suggested one or one picked by type from the entities
+   you're allowed to see, and (4) A\* or beam search (with a beam width) and an optional token budget.
+   The results screen shows the outcome, tokens used against the budget, each recommended document with
+   the information it provides and its discovery path (one relationship per line), and a search summary
+   that says whether the result is the lowest-cost package among the eligible documents (A\*) or only a
+   valid one (beam search). Incomplete results separate information no eligible document covers from
+   requirements that didn't fit the budget. Afterwards you can view detailed statistics (states expanded
+   and generated, peak frontier size, search time), change the search settings, or return to the menu.
+2. **Compare clearance levels** runs one task as if the user had each clearance level and shows A\* and
+   beam search token costs side by side. This is a demonstration, not something a real user could do.
 
 `python main.py 150` or `python main.py 200` use the bigger companies.
 
