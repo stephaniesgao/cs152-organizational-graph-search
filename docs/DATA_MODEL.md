@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines the synthetic organizational dataset and graph structure used by Latent.
+This document defines the synthetic organizational dataset and graph structure used by the knowledge-acquisition prototype.
 
 The dataset should model a believable medium-sized technology company. It is synthetic, generated for controlled experiments, and must not be presented as real company information.
 
