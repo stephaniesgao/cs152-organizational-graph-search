@@ -1,17 +1,17 @@
 # runs all the experiments and makes all the figures
 # python experiments.py (or --quick for a fast check)
 
-import csv
+import csv  # https://docs.python.org/3/library/csv.html
 import os
 import random
-import statistics
+import statistics  # https://docs.python.org/3/library/statistics.html
 import sys
 import textwrap
 import time
 
 import matplotlib
 matplotlib.use("Agg")  # draw to files only, no window
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # https://matplotlib.org/stable/api/pyplot_summary.html
 import networkx as nx
 
 from graph import (CLEARANCE_NAMES, EXAMPLE_QUERIES, build_org_graph, build_synthetic_graph,
@@ -30,7 +30,7 @@ FIG_DIR = os.path.join("results", "figures")
 CANONICAL_START = "Authentication Migration Project"
 CANONICAL_GOAL = "Adopt OAuth 2.0 Decision"
 
-# colorblind-friendly colors from Okabe & Ito (2008)
+# colorblind-friendly colors: https://jfly.uni-koeln.de/color/
 CLEARANCE_COLORS = {0: "#0072B2", 1: "#009E73", 2: "#E69F00", 3: "#D55E00"}
 ALGO_COLORS = {"A* (h=0)": "#0072B2", "A* (landmark)": "#56B4E9", "RRT": "#D55E00",
                "RRT tree size": "#D55E00", "RRT BFS visits": "#CC79A7"}
@@ -353,6 +353,7 @@ def clearance_legend(ax, extra=()):
 
 def figure_org(g):
     # seed 28 just because it spreads the nodes out nicely
+    # https://networkx.org/documentation/stable/reference/generated/networkx.drawing.layout.spring_layout.html
     pos = nx.spring_layout(g, seed=28, k=0.5, iterations=300)
     fig, axes = plt.subplots(2, 2, figsize=(16, 14))
     astar_line = plt.Line2D([], [], color="#0072B2", lw=3, label="A* optimal path")

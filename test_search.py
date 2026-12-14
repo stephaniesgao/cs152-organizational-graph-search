@@ -1,11 +1,10 @@
 # tests for graph.py and search.py
 # networkx's shortest path is used as the "right answer" to check our own code against
-# (NetworkX shortest_path_length docs); tests use pytest
 
 import random
 
 import networkx as nx
-import pytest
+import pytest  # https://docs.pytest.org/en/stable/
 
 from graph import (
     CLEARANCE_NAMES,
@@ -37,6 +36,7 @@ NUM_LANDMARKS = 4
 
 def oracle_length(graph, start, goal, clearance):
     # the right answer from networkx, or None if there's no allowed path
+    # https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.generic.shortest_path_length.html
     sub = subgraph_for_clearance(graph, clearance)
     if start not in sub or goal not in sub:
         return None

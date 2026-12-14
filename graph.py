@@ -1,9 +1,8 @@
 # the company graph, the clearance rules, and the random graphs for experiments
-# graphs are stored with NetworkX (Hagberg, Schult & Swart, 2008)
 
 import random
 
-import networkx as nx
+import networkx as nx  # https://networkx.org/documentation/stable/reference/classes/graph.html
 
 CLEARANCE_NAMES = {0: "Public", 1: "Internal", 2: "Confidential", 3: "Executive"}
 
@@ -67,6 +66,7 @@ def subgraph_for_clearance(graph, user_clearance):
         if can_access(graph, node, user_clearance):
             allowed.append(node)
     # copy so changing it doesn't change the original
+    # https://networkx.org/documentation/stable/reference/classes/generated/networkx.Graph.subgraph.html
     return graph.subgraph(allowed).copy()
 
 

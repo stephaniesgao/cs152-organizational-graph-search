@@ -1,10 +1,9 @@
 # A* and graph-adapted RRT. Both only ever move through nodes the user is allowed to see.
-# sources are listed in the README under References
 
-import heapq
-import random
+import heapq  # https://docs.python.org/3/library/heapq.html
+import random  # https://docs.python.org/3/library/random.html
 import time
-from collections import deque
+from collections import deque  # https://docs.python.org/3/library/collections.html
 
 from graph import can_access, authorized_neighbors, path_cost
 
@@ -20,7 +19,8 @@ def reconstruct_path(parents, goal):
     return path
 
 
-# A* is from Hart, Nilsson & Raphael (1968); admissible/consistent heuristics follow Russell & Norvig (2020), ch. 3
+# A*: https://doi.org/10.1109/TSSC.1968.300136
+# admissible/consistent heuristics: https://aima.cs.berkeley.edu/ (ch. 3)
 def astar(graph, start, goal, user_clearance, heuristic=None):
     start_time = time.perf_counter()
     result = {"found": False, "path": None, "cost": None, "nodes_expanded": 0, "runtime": 0.0}
@@ -35,7 +35,7 @@ def astar(graph, start, goal, user_clearance, heuristic=None):
         def heuristic(node):
             return 0
 
-    # step 1: set up the frontier (a heapq priority queue, see the Python heapq docs).
+    # step 1: set up the frontier (a heapq priority queue).
     # the counter breaks ties so nodes never get compared
     counter = 0
     frontier = [(heuristic(start), counter, start)]
@@ -94,7 +94,7 @@ def bfs_distances(graph, source, user_clearance):
     return distances
 
 
-# landmarks (ALT) and "farthest" landmark picking are from Goldberg & Harrelson (2005)
+# landmark heuristic: https://www.microsoft.com/en-us/research/publication/computing-the-shortest-path-a-search-meets-graph-theory/
 def choose_landmarks(graph, num_landmarks, user_clearance, seed=0):
     # this is for spreading landmarks out: keep picking the node farthest from the ones we have
     authorized = sorted(n for n in graph.nodes if can_access(graph, n, user_clearance))
@@ -144,7 +144,7 @@ def make_landmark_heuristic(landmark_distances, goal):
     return heuristic
 
 
-# RRT (sample, find nearest, steer, add to tree) is from LaValle (1998) and LaValle & Kuffner (2001).
+# RRT: http://msl.cs.illinois.edu/~lavalle/papers/Lav98c.pdf
 # here it's adapted to a graph: distance = hops, and steering = moving one edge
 def nearest_and_steer(graph, tree_parents, sample, user_clearance, rng=None):
     # BFS out from the sample one level at a time. the first tree node we hit is
@@ -198,7 +198,7 @@ def rrt(graph, start, goal, user_clearance, max_iterations=1000,
 
     while not found and iterations < max_iterations:
         iterations += 1
-        # step 1: pick a random node, or the goal some of the time (goal bias, LaValle 2006, ch. 5)
+        # step 1: pick a random node, or the goal some of the time (goal bias: http://lavalle.pl/planning/ch5.pdf)
         if rng.random() < goal_sample_rate:
             sample = goal
         else:
