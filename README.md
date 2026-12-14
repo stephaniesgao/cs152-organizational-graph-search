@@ -119,12 +119,18 @@ Interactive command-line prototype:
 python main.py
 ```
 
-You pick your clearance first (so restricted starting points aren't shown), then a task or your own topics,
-the starting entity, A\* or beam search, the beam width and an optional token budget. It shows the chosen
-documents, what each covers, the relationship route that found it, the total tokens, which requirements are
-covered or missing, and the search statistics. A second mode runs one task at every clearance level for
-comparison; that's a demonstration, not something a real user could do. `python main.py 150` or
-`python main.py 200` use the bigger companies.
+Everything is picked from numbered menus, and Enter accepts the default shown in brackets.
+
+1. **Find documents for a task:** choose your clearance, a task (or your own topics), and a starting point:
+   the suggested one, or another from a list of the departments, projects, employees, decisions or documents
+   you're allowed to see. Then choose A\* or beam search (with a beam width) and an optional token budget.
+   The result is split into the task outcome, the selected documents (with what each covers and the chain of
+   relationships that found it), covered and missing requirements, total tokens and search statistics.
+   Afterwards you can rerun the same task with different settings or go back to the main menu.
+2. **Compare clearance levels:** runs one task as if the user had each clearance level and shows A\* and beam
+   search side by side. This is a demonstration, not something a real user could do.
+
+`python main.py 150` or `python main.py 200` use the bigger companies.
 
 Tests:
 
