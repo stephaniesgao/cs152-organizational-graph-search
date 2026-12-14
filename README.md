@@ -1,4 +1,4 @@
-# Latent: Organizational Knowledge Acquisition
+# Organizational Knowledge Acquisition
 
 CS152 Artificial Intelligence final project.
 
