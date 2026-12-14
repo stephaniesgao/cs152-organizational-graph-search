@@ -89,15 +89,21 @@ def test_minimal_covers_matches_brute_force(seed):
 
 
 def test_answer_key_makes_sense():
+    # the optimal package has to be made of eligible documents, cover every requirement and add up to the cost
+    documents = {doc["id"]: doc for doc in BASE["documents"]}
+    tasks = {task["id"]: task for task in BASE["tasks"]}
     for t in build_dataset.answer_key(BASE):
-        assert set(t["in_every_minimal_cover"]) <= set(t["optimal_documents"]) or not t["achievable"]
-        assert set(t["dominated_documents"]) <= set(t["eligible_documents"])
-        assert set(t["eligible_documents"]) <= set(t["discovered_documents"])
-        assert set(t["eligible_documents"]) | set(t["ineligible_documents"]) == set(t["discovered_documents"])
-        if t["achievable"]:
-            assert t["cheapest_covers"][0]["cost"] == t["optimal_cost"]
-        else:
+        if not t["achievable"]:
             assert t["missing_requirements"]
+            continue
+        assert set(t["optimal_documents"]) <= set(t["eligible_documents"])
+        covered = set()
+        cost = 0
+        for doc_id in t["optimal_documents"]:
+            covered |= set(documents[doc_id]["topics"])
+            cost += documents[doc_id]["tokens"]
+        assert set(tasks[t["task"]]["requirements"]) <= covered
+        assert cost == t["optimal_cost"]
 
 
 def test_validation_catches_overwritten_edges_and_topic_mismatches():

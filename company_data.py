@@ -1,5 +1,5 @@
-# the base dataset: a fictional company written by hand. everything here is made up
-# (the company, people, documents, numbers). token counts are plausible estimates, not measurements.
+# synthetic dataset representing a fictional company (created with AI assistance). the company,
+# people, documents and numbers are all made up. document coverage and token counts are modeled estimates.
 # build_dataset.py turns this into a graph, adds larger versions, ground truth and validation.
 
 COMPANY = {
@@ -572,7 +572,7 @@ TASKS = [
 
 
 # TEMPLATES FOR THE LARGER VERSIONS (100/150/200 documents). build_dataset.py adds projects of these
-# kinds, staffed by the same departments, with the same document patterns as the hand-written company.
+# kinds, staffed by the same departments, with the same document patterns as the base company.
 # each archetype: owning department, base projects it builds on, and its documents as
 # (title, type, author department, topics, token range, usual clearance, summary pattern)
 

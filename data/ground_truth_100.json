@@ -2,130 +2,25 @@
  {
   "task": "TASK-1",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-008",
-   "DOC-013",
-   "DOC-016",
-   "DOC-022",
-   "DOC-043",
-   "DOC-056",
-   "DOC-057",
-   "DOC-079",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-003",
    "DOC-008",
    "DOC-043",
    "DOC-079"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-013",
-   "DOC-016",
-   "DOC-022",
-   "DOC-056",
-   "DOC-057",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-003",
-    "DOC-043"
-   ],
-   "launch_strategy": [
-    "DOC-008",
-    "DOC-079"
-   ],
-   "pricing": [],
-   "project_timeline": [
-    "DOC-008",
-    "DOC-079"
-   ]
-  },
   "missing_requirements": [
    "pricing"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-001",
-   "DOC-006",
-   "DOC-009",
-   "DOC-010",
-   "DOC-014",
-   "DOC-017",
-   "DOC-020",
-   "DOC-033",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-059",
-   "DOC-060",
-   "DOC-065",
-   "DOC-080",
-   "DOC-081"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-003",
-   "DOC-079"
-  ]
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-1",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-020",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-033",
-   "DOC-035",
-   "DOC-043",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-065",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-092",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-003",
@@ -145,191 +40,20 @@
    "DOC-080",
    "DOC-081"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-015",
-   "DOC-016",
-   "DOC-018",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-035",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-077",
-   "DOC-078",
-   "DOC-092",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-001",
-    "DOC-003",
-    "DOC-043",
-    "DOC-048",
-    "DOC-080",
-    "DOC-081"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-045",
-    "DOC-046",
-    "DOC-048"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-014",
-    "DOC-017",
-    "DOC-020",
-    "DOC-033",
-    "DOC-048",
-    "DOC-060",
-    "DOC-065",
-    "DOC-079",
-    "DOC-081"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-009",
-   "DOC-010",
-   "DOC-044",
-   "DOC-047",
-   "DOC-059"
-  ],
   "optimal_cost": 6100,
   "optimal_documents": [
    "DOC-008",
    "DOC-043",
    "DOC-046"
   ],
-  "number_of_minimal_covers": 53,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-043",
-     "DOC-046"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-003",
-     "DOC-008",
-     "DOC-046"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-048"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-046",
-     "DOC-080"
-    ],
-    "cost": 6500
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-043",
-     "DOC-045"
-    ],
-    "cost": 6700
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-014",
-   "DOC-017",
-   "DOC-033",
-   "DOC-045",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080"
-  ]
+  "number_of_minimal_covers": 53
  },
  {
   "task": "TASK-1",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-004",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-033",
-   "DOC-035",
-   "DOC-041",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-065",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-003",
@@ -352,205 +76,20 @@
    "DOC-080",
    "DOC-081"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-004",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-015",
-   "DOC-016",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-035",
-   "DOC-041",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-077",
-   "DOC-078",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-001",
-    "DOC-003",
-    "DOC-043",
-    "DOC-044",
-    "DOC-048",
-    "DOC-080",
-    "DOC-081"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-010",
-    "DOC-044",
-    "DOC-045",
-    "DOC-046",
-    "DOC-048"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-009",
-    "DOC-014",
-    "DOC-017",
-    "DOC-020",
-    "DOC-033",
-    "DOC-048",
-    "DOC-060",
-    "DOC-065",
-    "DOC-079",
-    "DOC-081"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-047",
-   "DOC-059"
-  ],
   "optimal_cost": 6100,
   "optimal_documents": [
    "DOC-008",
    "DOC-043",
    "DOC-046"
   ],
-  "number_of_minimal_covers": 99,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-043",
-     "DOC-046"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-003",
-     "DOC-008",
-     "DOC-046"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-048"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-046",
-     "DOC-080"
-    ],
-    "cost": 6500
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-043",
-     "DOC-045"
-    ],
-    "cost": 6700
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-009",
-   "DOC-010",
-   "DOC-014",
-   "DOC-017",
-   "DOC-033",
-   "DOC-045",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080"
-  ]
+  "number_of_minimal_covers": 99
  },
  {
   "task": "TASK-1",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-004",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-033",
-   "DOC-034",
-   "DOC-035",
-   "DOC-041",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-059",
-   "DOC-060",
-   "DOC-065",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-003",
@@ -575,168 +114,20 @@
    "DOC-080",
    "DOC-081"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-004",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-015",
-   "DOC-016",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-032",
-   "DOC-034",
-   "DOC-035",
-   "DOC-041",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-077",
-   "DOC-078",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-001",
-    "DOC-003",
-    "DOC-043",
-    "DOC-044",
-    "DOC-048",
-    "DOC-080",
-    "DOC-081"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-010",
-    "DOC-044",
-    "DOC-045",
-    "DOC-046",
-    "DOC-047",
-    "DOC-048"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-009",
-    "DOC-014",
-    "DOC-017",
-    "DOC-020",
-    "DOC-033",
-    "DOC-048",
-    "DOC-059",
-    "DOC-060",
-    "DOC-065",
-    "DOC-079",
-    "DOC-081"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 5000,
   "optimal_documents": [
    "DOC-008",
    "DOC-043",
    "DOC-047"
   ],
-  "number_of_minimal_covers": 141,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-043",
-     "DOC-047"
-    ],
-    "cost": 5000
-   },
-   {
-    "documents": [
-     "DOC-003",
-     "DOC-008",
-     "DOC-047"
-    ],
-    "cost": 5100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-047",
-     "DOC-080"
-    ],
-    "cost": 5400
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-020",
-     "DOC-043",
-     "DOC-047"
-    ],
-    "cost": 5700
-   },
-   {
-    "documents": [
-     "DOC-003",
-     "DOC-006",
-     "DOC-020",
-     "DOC-047"
-    ],
-    "cost": 5800
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-003",
-   "DOC-009",
-   "DOC-010",
-   "DOC-014",
-   "DOC-017",
-   "DOC-033",
-   "DOC-045",
-   "DOC-046",
-   "DOC-059",
-   "DOC-060",
-   "DOC-065",
-   "DOC-079",
-   "DOC-080"
-  ]
+  "number_of_minimal_covers": 141
  },
  {
   "task": "TASK-2",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-026",
-   "DOC-028",
-   "DOC-029",
-   "DOC-057",
-   "DOC-072",
-   "DOC-095",
-   "DOC-100",
-   "DOC-104",
-   "DOC-105"
-  ],
   "eligible_documents": [
    "DOC-026",
    "DOC-028",
@@ -744,86 +135,18 @@
    "DOC-095",
    "DOC-100"
   ],
-  "ineligible_documents": [
-   "DOC-029",
-   "DOC-057",
-   "DOC-104",
-   "DOC-105"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-026",
-    "DOC-095"
-   ],
-   "customer_feedback": [
-    "DOC-072",
-    "DOC-100"
-   ],
-   "incident_history": [],
-   "security": [
-    "DOC-026",
-    "DOC-028",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [
    "incident_history"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-027",
-   "DOC-030",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-034",
-   "DOC-039",
-   "DOC-080",
-   "DOC-085",
-   "DOC-096",
-   "DOC-097",
-   "DOC-101",
-   "DOC-102"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-026",
-   "DOC-100"
-  ]
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-2",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-039",
-   "DOC-057",
-   "DOC-072",
-   "DOC-080",
-   "DOC-095",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102",
-   "DOC-104",
-   "DOC-105"
-  ],
   "eligible_documents": [
    "DOC-026",
    "DOC-027",
@@ -840,142 +163,19 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-029",
-   "DOC-057",
-   "DOC-104",
-   "DOC-105"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-026",
-    "DOC-027",
-    "DOC-095",
-    "DOC-096"
-   ],
-   "customer_feedback": [
-    "DOC-031",
-    "DOC-039",
-    "DOC-072",
-    "DOC-080",
-    "DOC-100",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "incident_history": [
-    "DOC-031",
-    "DOC-033"
-   ],
-   "security": [
-    "DOC-026",
-    "DOC-028",
-    "DOC-032",
-    "DOC-033",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-030",
-   "DOC-034",
-   "DOC-085",
-   "DOC-097"
-  ],
   "optimal_cost": 3300,
   "optimal_documents": [
    "DOC-031",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 32,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-031",
-     "DOC-095"
-    ],
-    "cost": 3300
-   },
-   {
-    "documents": [
-     "DOC-027",
-     "DOC-028",
-     "DOC-031"
-    ],
-    "cost": 5100
-   },
-   {
-    "documents": [
-     "DOC-026",
-     "DOC-031"
-    ],
-    "cost": 5800
-   },
-   {
-    "documents": [
-     "DOC-028",
-     "DOC-031",
-     "DOC-096"
-    ],
-    "cost": 6000
-   },
-   {
-    "documents": [
-     "DOC-033",
-     "DOC-072",
-     "DOC-095"
-    ],
-    "cost": 6100
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-026",
-   "DOC-027",
-   "DOC-032",
-   "DOC-039",
-   "DOC-080",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 32
  },
  {
   "task": "TASK-2",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-039",
-   "DOC-057",
-   "DOC-072",
-   "DOC-080",
-   "DOC-085",
-   "DOC-095",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102",
-   "DOC-103",
-   "DOC-104",
-   "DOC-105"
-  ],
   "eligible_documents": [
    "DOC-019",
    "DOC-025",
@@ -995,150 +195,19 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-029",
-   "DOC-057",
-   "DOC-103",
-   "DOC-104",
-   "DOC-105"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-025",
-    "DOC-026",
-    "DOC-027",
-    "DOC-095",
-    "DOC-096"
-   ],
-   "customer_feedback": [
-    "DOC-031",
-    "DOC-039",
-    "DOC-072",
-    "DOC-080",
-    "DOC-100",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "incident_history": [
-    "DOC-031",
-    "DOC-033"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-025",
-    "DOC-026",
-    "DOC-028",
-    "DOC-032",
-    "DOC-033",
-    "DOC-085",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-030",
-   "DOC-034",
-   "DOC-097"
-  ],
   "optimal_cost": 3300,
   "optimal_documents": [
    "DOC-031",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 43,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-031",
-     "DOC-095"
-    ],
-    "cost": 3300
-   },
-   {
-    "documents": [
-     "DOC-027",
-     "DOC-028",
-     "DOC-031"
-    ],
-    "cost": 5100
-   },
-   {
-    "documents": [
-     "DOC-026",
-     "DOC-031"
-    ],
-    "cost": 5800
-   },
-   {
-    "documents": [
-     "DOC-028",
-     "DOC-031",
-     "DOC-096"
-    ],
-    "cost": 6000
-   },
-   {
-    "documents": [
-     "DOC-033",
-     "DOC-072",
-     "DOC-095"
-    ],
-    "cost": 6100
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-032",
-   "DOC-039",
-   "DOC-080",
-   "DOC-085",
-   "DOC-096",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 43
  },
  {
   "task": "TASK-2",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-030",
-   "DOC-031",
-   "DOC-032",
-   "DOC-033",
-   "DOC-034",
-   "DOC-039",
-   "DOC-057",
-   "DOC-072",
-   "DOC-080",
-   "DOC-085",
-   "DOC-095",
-   "DOC-096",
-   "DOC-097",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102",
-   "DOC-103",
-   "DOC-104",
-   "DOC-105"
-  ],
   "eligible_documents": [
    "DOC-019",
    "DOC-025",
@@ -1161,231 +230,36 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-006",
-   "DOC-014",
-   "DOC-029",
-   "DOC-057",
-   "DOC-103",
-   "DOC-104",
-   "DOC-105"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-025",
-    "DOC-026",
-    "DOC-027",
-    "DOC-095",
-    "DOC-096"
-   ],
-   "customer_feedback": [
-    "DOC-031",
-    "DOC-039",
-    "DOC-072",
-    "DOC-080",
-    "DOC-100",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "incident_history": [
-    "DOC-030",
-    "DOC-031",
-    "DOC-033",
-    "DOC-097"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-025",
-    "DOC-026",
-    "DOC-028",
-    "DOC-030",
-    "DOC-032",
-    "DOC-033",
-    "DOC-034",
-    "DOC-085",
-    "DOC-095",
-    "DOC-097"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3300,
   "optimal_documents": [
    "DOC-031",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 109,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-031",
-     "DOC-095"
-    ],
-    "cost": 3300
-   },
-   {
-    "documents": [
-     "DOC-027",
-     "DOC-028",
-     "DOC-031"
-    ],
-    "cost": 5100
-   },
-   {
-    "documents": [
-     "DOC-026",
-     "DOC-031"
-    ],
-    "cost": 5800
-   },
-   {
-    "documents": [
-     "DOC-028",
-     "DOC-031",
-     "DOC-096"
-    ],
-    "cost": 6000
-   },
-   {
-    "documents": [
-     "DOC-033",
-     "DOC-072",
-     "DOC-095"
-    ],
-    "cost": 6100
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-019",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-030",
-   "DOC-032",
-   "DOC-034",
-   "DOC-039",
-   "DOC-080",
-   "DOC-085",
-   "DOC-096",
-   "DOC-097",
-   "DOC-100",
-   "DOC-101",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 109
  },
  {
   "task": "TASK-3",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-008",
-   "DOC-022",
-   "DOC-028",
-   "DOC-029",
-   "DOC-056",
-   "DOC-057",
-   "DOC-095"
-  ],
   "eligible_documents": [
    "DOC-022",
    "DOC-028",
    "DOC-095"
   ],
-  "ineligible_documents": [
-   "DOC-008",
-   "DOC-029",
-   "DOC-056",
-   "DOC-057"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-095"
-   ],
-   "financial_planning": [],
-   "infrastructure": [
-    "DOC-022"
-   ],
-   "security": [
-    "DOC-028",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [
    "financial_planning"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-024",
-   "DOC-030",
-   "DOC-034",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-054",
-   "DOC-058",
-   "DOC-059",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-092",
-   "DOC-096",
-   "DOC-098"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": []
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-3",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-007",
-   "DOC-008",
-   "DOC-011",
-   "DOC-012",
-   "DOC-017",
-   "DOC-018",
-   "DOC-020",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-028",
-   "DOC-029",
-   "DOC-036",
-   "DOC-046",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-078",
-   "DOC-086",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096"
-  ],
   "eligible_documents": [
    "DOC-011",
    "DOC-017",
@@ -1401,174 +275,19 @@
    "DOC-095",
    "DOC-096"
   ],
-  "ineligible_documents": [
-   "DOC-001",
-   "DOC-007",
-   "DOC-008",
-   "DOC-012",
-   "DOC-020",
-   "DOC-023",
-   "DOC-029",
-   "DOC-046",
-   "DOC-056",
-   "DOC-057",
-   "DOC-060"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-095",
-    "DOC-096"
-   ],
-   "financial_planning": [
-    "DOC-018",
-    "DOC-036",
-    "DOC-058",
-    "DOC-092"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-017",
-    "DOC-018",
-    "DOC-022",
-    "DOC-024",
-    "DOC-036",
-    "DOC-078",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-028",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-019",
-   "DOC-021",
-   "DOC-030",
-   "DOC-034",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-054",
-   "DOC-059",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-098"
-  ],
   "optimal_cost": 5500,
   "optimal_documents": [
    "DOC-036",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 28,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-036",
-     "DOC-095"
-    ],
-    "cost": 5500
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-092",
-     "DOC-095"
-    ],
-    "cost": 5900
-   },
-   {
-    "documents": [
-     "DOC-018",
-     "DOC-095"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-058",
-     "DOC-095"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-028",
-     "DOC-036",
-     "DOC-096"
-    ],
-    "cost": 8200
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-024",
-   "DOC-058",
-   "DOC-078",
-   "DOC-086",
-   "DOC-096"
-  ]
+  "number_of_minimal_covers": 28
  },
  {
   "task": "TASK-3",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-028",
-   "DOC-029",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-046",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087",
-   "DOC-088",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096",
-   "DOC-098"
-  ],
   "eligible_documents": [
    "DOC-004",
    "DOC-009",
@@ -1599,197 +318,19 @@
    "DOC-096",
    "DOC-098"
   ],
-  "ineligible_documents": [
-   "DOC-001",
-   "DOC-007",
-   "DOC-008",
-   "DOC-012",
-   "DOC-020",
-   "DOC-023",
-   "DOC-029",
-   "DOC-046",
-   "DOC-056",
-   "DOC-057",
-   "DOC-060",
-   "DOC-087",
-   "DOC-088"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-052",
-    "DOC-095",
-    "DOC-096"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-018",
-    "DOC-021",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-051",
-    "DOC-053",
-    "DOC-058",
-    "DOC-082",
-    "DOC-084",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-017",
-    "DOC-018",
-    "DOC-019",
-    "DOC-021",
-    "DOC-022",
-    "DOC-024",
-    "DOC-036",
-    "DOC-052",
-    "DOC-053",
-    "DOC-078",
-    "DOC-083",
-    "DOC-084",
-    "DOC-085",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-028",
-    "DOC-085",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-030",
-   "DOC-034",
-   "DOC-054",
-   "DOC-059"
-  ],
   "optimal_cost": 4300,
   "optimal_documents": [
    "DOC-053",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 255,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-053",
-     "DOC-095"
-    ],
-    "cost": 4300
-   },
-   {
-    "documents": [
-     "DOC-021",
-     "DOC-095"
-    ],
-    "cost": 4900
-   },
-   {
-    "documents": [
-     "DOC-084",
-     "DOC-095"
-    ],
-    "cost": 5000
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-095",
-     "DOC-098"
-    ],
-    "cost": 5400
-   },
-   {
-    "documents": [
-     "DOC-036",
-     "DOC-095"
-    ],
-    "cost": 5500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-021",
-   "DOC-024",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-058",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-092",
-   "DOC-096"
-  ]
+  "number_of_minimal_covers": 255
  },
  {
   "task": "TASK-3",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-028",
-   "DOC-029",
-   "DOC-030",
-   "DOC-034",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-046",
-   "DOC-051",
-   "DOC-052",
-   "DOC-053",
-   "DOC-054",
-   "DOC-056",
-   "DOC-057",
-   "DOC-058",
-   "DOC-059",
-   "DOC-060",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087",
-   "DOC-088",
-   "DOC-092",
-   "DOC-095",
-   "DOC-096",
-   "DOC-098"
-  ],
   "eligible_documents": [
    "DOC-004",
    "DOC-009",
@@ -1824,164 +365,19 @@
    "DOC-096",
    "DOC-098"
   ],
-  "ineligible_documents": [
-   "DOC-001",
-   "DOC-007",
-   "DOC-008",
-   "DOC-012",
-   "DOC-020",
-   "DOC-023",
-   "DOC-029",
-   "DOC-046",
-   "DOC-056",
-   "DOC-057",
-   "DOC-060",
-   "DOC-087",
-   "DOC-088"
-  ],
-  "documents_by_requirement": {
-   "compliance": [
-    "DOC-052",
-    "DOC-095",
-    "DOC-096"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-018",
-    "DOC-021",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-051",
-    "DOC-053",
-    "DOC-054",
-    "DOC-058",
-    "DOC-059",
-    "DOC-082",
-    "DOC-084",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-017",
-    "DOC-018",
-    "DOC-019",
-    "DOC-021",
-    "DOC-022",
-    "DOC-024",
-    "DOC-036",
-    "DOC-052",
-    "DOC-053",
-    "DOC-078",
-    "DOC-083",
-    "DOC-084",
-    "DOC-085",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-028",
-    "DOC-030",
-    "DOC-034",
-    "DOC-085",
-    "DOC-095"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 4300,
   "optimal_documents": [
    "DOC-053",
    "DOC-095"
   ],
-  "number_of_minimal_covers": 511,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-053",
-     "DOC-095"
-    ],
-    "cost": 4300
-   },
-   {
-    "documents": [
-     "DOC-021",
-     "DOC-095"
-    ],
-    "cost": 4900
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-054",
-     "DOC-095"
-    ],
-    "cost": 5000
-   },
-   {
-    "documents": [
-     "DOC-084",
-     "DOC-095"
-    ],
-    "cost": 5000
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-095",
-     "DOC-098"
-    ],
-    "cost": 5400
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-017",
-   "DOC-018",
-   "DOC-021",
-   "DOC-024",
-   "DOC-030",
-   "DOC-034",
-   "DOC-036",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-058",
-   "DOC-059",
-   "DOC-078",
-   "DOC-082",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-092",
-   "DOC-096",
-   "DOC-098"
-  ]
+  "number_of_minimal_covers": 511
  },
  {
   "task": "TASK-4",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-003",
-   "DOC-037",
-   "DOC-043",
-   "DOC-050",
-   "DOC-062",
-   "DOC-072",
-   "DOC-089",
-   "DOC-090"
-  ],
   "eligible_documents": [
    "DOC-003",
    "DOC-037",
@@ -1991,118 +387,19 @@
    "DOC-089",
    "DOC-090"
   ],
-  "ineligible_documents": [
-   "DOC-050"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-003",
-    "DOC-043",
-    "DOC-072"
-   ],
-   "data_analytics": [
-    "DOC-037",
-    "DOC-062",
-    "DOC-089",
-    "DOC-090"
-   ],
-   "financial_planning": [],
-   "product_strategy": []
-  },
   "missing_requirements": [
    "financial_planning",
    "product_strategy"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-049",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-063",
-   "DOC-065",
-   "DOC-073",
-   "DOC-074",
-   "DOC-075",
-   "DOC-080",
-   "DOC-081",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-003",
-   "DOC-037",
-   "DOC-043",
-   "DOC-089",
-   "DOC-090"
-  ]
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-4",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-042",
-   "DOC-043",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-050",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-066",
-   "DOC-072",
-   "DOC-074",
-   "DOC-076",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-003",
    "DOC-007",
@@ -2136,195 +433,19 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-005",
-   "DOC-045",
-   "DOC-050",
-   "DOC-066",
-   "DOC-076",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-003",
-    "DOC-031",
-    "DOC-038",
-    "DOC-039",
-    "DOC-040",
-    "DOC-043",
-    "DOC-048",
-    "DOC-072",
-    "DOC-074",
-    "DOC-080",
-    "DOC-081",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-038",
-    "DOC-042",
-    "DOC-061",
-    "DOC-062",
-    "DOC-063",
-    "DOC-074",
-    "DOC-089",
-    "DOC-090",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-036",
-    "DOC-058"
-   ],
-   "product_strategy": [
-    "DOC-007",
-    "DOC-039",
-    "DOC-046",
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-093",
-    "DOC-101"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-010",
-   "DOC-041",
-   "DOC-044",
-   "DOC-047",
-   "DOC-073",
-   "DOC-075"
-  ],
   "optimal_cost": 5000,
   "optimal_documents": [
    "DOC-058",
    "DOC-102"
   ],
-  "number_of_minimal_covers": 627,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-058",
-     "DOC-102"
-    ],
-    "cost": 5000
-   },
-   {
-    "documents": [
-     "DOC-058",
-     "DOC-062",
-     "DOC-072"
-    ],
-    "cost": 5400
-   },
-   {
-    "documents": [
-     "DOC-058",
-     "DOC-074"
-    ],
-    "cost": 5500
-   },
-   {
-    "documents": [
-     "DOC-031",
-     "DOC-058",
-     "DOC-062"
-    ],
-    "cost": 5600
-   },
-   {
-    "documents": [
-     "DOC-058",
-     "DOC-072",
-     "DOC-090"
-    ],
-    "cost": 5600
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-040",
-   "DOC-042",
-   "DOC-043",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-060",
-   "DOC-061",
-   "DOC-063",
-   "DOC-074",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101"
-  ]
+  "number_of_minimal_covers": 627
  },
  {
   "task": "TASK-4",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-050",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-066",
-   "DOC-072",
-   "DOC-073",
-   "DOC-074",
-   "DOC-075",
-   "DOC-076",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-003",
    "DOC-007",
@@ -2363,201 +484,19 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-005",
-   "DOC-045",
-   "DOC-050",
-   "DOC-066",
-   "DOC-076",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-003",
-    "DOC-031",
-    "DOC-038",
-    "DOC-039",
-    "DOC-040",
-    "DOC-043",
-    "DOC-044",
-    "DOC-048",
-    "DOC-072",
-    "DOC-073",
-    "DOC-074",
-    "DOC-080",
-    "DOC-081",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-038",
-    "DOC-041",
-    "DOC-042",
-    "DOC-061",
-    "DOC-062",
-    "DOC-063",
-    "DOC-074",
-    "DOC-075",
-    "DOC-089",
-    "DOC-090",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-010",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-058",
-    "DOC-075"
-   ],
-   "product_strategy": [
-    "DOC-007",
-    "DOC-039",
-    "DOC-046",
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-073",
-    "DOC-093",
-    "DOC-101"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-047"
-  ],
   "optimal_cost": 3600,
   "optimal_documents": [
    "DOC-073",
    "DOC-075"
   ],
-  "number_of_minimal_covers": 1482,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-073",
-     "DOC-075"
-    ],
-    "cost": 3600
-   },
-   {
-    "documents": [
-     "DOC-039",
-     "DOC-075"
-    ],
-    "cost": 4100
-   },
-   {
-    "documents": [
-     "DOC-075",
-     "DOC-101"
-    ],
-    "cost": 4400
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-073"
-    ],
-    "cost": 4700
-   },
-   {
-    "documents": [
-     "DOC-065",
-     "DOC-072",
-     "DOC-075"
-    ],
-    "cost": 4700
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-060",
-   "DOC-061",
-   "DOC-063",
-   "DOC-074",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101"
-  ]
+  "number_of_minimal_covers": 1482
  },
  {
   "task": "TASK-4",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-049",
-   "DOC-050",
-   "DOC-058",
-   "DOC-060",
-   "DOC-061",
-   "DOC-062",
-   "DOC-063",
-   "DOC-065",
-   "DOC-066",
-   "DOC-072",
-   "DOC-073",
-   "DOC-074",
-   "DOC-075",
-   "DOC-076",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-003",
    "DOC-007",
@@ -2597,248 +536,37 @@
    "DOC-101",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-005",
-   "DOC-045",
-   "DOC-050",
-   "DOC-066",
-   "DOC-076",
-   "DOC-104"
-  ],
-  "documents_by_requirement": {
-   "customer_feedback": [
-    "DOC-003",
-    "DOC-031",
-    "DOC-038",
-    "DOC-039",
-    "DOC-040",
-    "DOC-043",
-    "DOC-044",
-    "DOC-048",
-    "DOC-072",
-    "DOC-073",
-    "DOC-074",
-    "DOC-080",
-    "DOC-081",
-    "DOC-101",
-    "DOC-102"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-038",
-    "DOC-041",
-    "DOC-042",
-    "DOC-061",
-    "DOC-062",
-    "DOC-063",
-    "DOC-074",
-    "DOC-075",
-    "DOC-089",
-    "DOC-090",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-010",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-047",
-    "DOC-058",
-    "DOC-075"
-   ],
-   "product_strategy": [
-    "DOC-007",
-    "DOC-039",
-    "DOC-046",
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-073",
-    "DOC-093",
-    "DOC-101"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3600,
   "optimal_documents": [
    "DOC-073",
    "DOC-075"
   ],
-  "number_of_minimal_covers": 2019,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-073",
-     "DOC-075"
-    ],
-    "cost": 3600
-   },
-   {
-    "documents": [
-     "DOC-039",
-     "DOC-075"
-    ],
-    "cost": 4100
-   },
-   {
-    "documents": [
-     "DOC-075",
-     "DOC-101"
-    ],
-    "cost": 4400
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-073"
-    ],
-    "cost": 4700
-   },
-   {
-    "documents": [
-     "DOC-065",
-     "DOC-072",
-     "DOC-075"
-    ],
-    "cost": 4700
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-003",
-   "DOC-007",
-   "DOC-010",
-   "DOC-015",
-   "DOC-031",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-038",
-   "DOC-039",
-   "DOC-040",
-   "DOC-041",
-   "DOC-042",
-   "DOC-043",
-   "DOC-046",
-   "DOC-048",
-   "DOC-049",
-   "DOC-060",
-   "DOC-061",
-   "DOC-063",
-   "DOC-074",
-   "DOC-080",
-   "DOC-081",
-   "DOC-089",
-   "DOC-090",
-   "DOC-091",
-   "DOC-093",
-   "DOC-101"
-  ]
+  "number_of_minimal_covers": 2019
  },
  {
   "task": "TASK-5",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-008",
-   "DOC-043",
-   "DOC-056",
-   "DOC-079"
-  ],
   "eligible_documents": [
    "DOC-008",
    "DOC-079"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-043",
-   "DOC-056"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [],
-   "financial_planning": [],
-   "launch_strategy": [
-    "DOC-008",
-    "DOC-079"
-   ],
-   "pricing": []
-  },
   "missing_requirements": [
    "customer_research",
    "financial_planning",
    "pricing"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-006",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-059",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-079"
-  ]
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-5",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-011",
-   "DOC-012",
-   "DOC-043",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-056",
-   "DOC-058",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-092"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-006",
@@ -2851,157 +579,20 @@
    "DOC-081",
    "DOC-092"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-043",
-   "DOC-056",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-080"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045"
-   ],
-   "financial_planning": [
-    "DOC-058",
-    "DOC-092"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-045",
-    "DOC-046",
-    "DOC-048"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-047",
-   "DOC-051",
-   "DOC-053",
-   "DOC-059",
-   "DOC-082",
-   "DOC-098"
-  ],
   "optimal_cost": 6200,
   "optimal_documents": [
    "DOC-006",
    "DOC-045",
    "DOC-092"
   ],
-  "number_of_minimal_covers": 12,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-092"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-058"
-    ],
-    "cost": 6400
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-045",
-     "DOC-092"
-    ],
-    "cost": 6800
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-045",
-     "DOC-058"
-    ],
-    "cost": 7000
-   },
-   {
-    "documents": [
-     "DOC-045",
-     "DOC-079",
-     "DOC-092"
-    ],
-    "cost": 8800
-   }
-  ],
-  "in_every_minimal_cover": [
-   "DOC-045"
-  ],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-008",
-   "DOC-058",
-   "DOC-079",
-   "DOC-081"
-  ]
+  "number_of_minimal_covers": 12
  },
  {
   "task": "TASK-5",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-004",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-021",
-   "DOC-041",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-058",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-004",
@@ -3024,170 +615,20 @@
    "DOC-092",
    "DOC-098"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-043",
-   "DOC-056",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-080"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-021",
-    "DOC-041",
-    "DOC-044",
-    "DOC-051",
-    "DOC-053",
-    "DOC-058",
-    "DOC-082",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-010",
-    "DOC-044",
-    "DOC-045",
-    "DOC-046",
-    "DOC-048"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-047",
-   "DOC-059"
-  ],
   "optimal_cost": 5700,
   "optimal_documents": [
    "DOC-006",
    "DOC-045",
    "DOC-098"
   ],
-  "number_of_minimal_covers": 72,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-098"
-    ],
-    "cost": 5700
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-051"
-    ],
-    "cost": 5900
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-092"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-045",
-     "DOC-098"
-    ],
-    "cost": 6300
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-058"
-    ],
-    "cost": 6400
-   }
-  ],
-  "in_every_minimal_cover": [
-   "DOC-045"
-  ],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-008",
-   "DOC-009",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-079",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092"
-  ]
+  "number_of_minimal_covers": 72
  },
  {
   "task": "TASK-5",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-002",
-   "DOC-003",
-   "DOC-004",
-   "DOC-005",
-   "DOC-006",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-021",
-   "DOC-041",
-   "DOC-043",
-   "DOC-044",
-   "DOC-045",
-   "DOC-046",
-   "DOC-047",
-   "DOC-048",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-058",
-   "DOC-059",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-079",
-   "DOC-080",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-004",
@@ -3212,238 +653,39 @@
    "DOC-092",
    "DOC-098"
   ],
-  "ineligible_documents": [
-   "DOC-002",
-   "DOC-003",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-012",
-   "DOC-043",
-   "DOC-056",
-   "DOC-060",
-   "DOC-077",
-   "DOC-078",
-   "DOC-080"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-021",
-    "DOC-041",
-    "DOC-044",
-    "DOC-047",
-    "DOC-051",
-    "DOC-053",
-    "DOC-058",
-    "DOC-059",
-    "DOC-082",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "launch_strategy": [
-    "DOC-001",
-    "DOC-006",
-    "DOC-008",
-    "DOC-048",
-    "DOC-079",
-    "DOC-081"
-   ],
-   "pricing": [
-    "DOC-010",
-    "DOC-044",
-    "DOC-045",
-    "DOC-046",
-    "DOC-047",
-    "DOC-048"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 5600,
   "optimal_documents": [
    "DOC-006",
    "DOC-045",
    "DOC-047"
   ],
-  "number_of_minimal_covers": 84,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-047"
-    ],
-    "cost": 5600
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-098"
-    ],
-    "cost": 5700
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-051"
-    ],
-    "cost": 5900
-   },
-   {
-    "documents": [
-     "DOC-006",
-     "DOC-045",
-     "DOC-092"
-    ],
-    "cost": 6200
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-045",
-     "DOC-047"
-    ],
-    "cost": 6200
-   }
-  ],
-  "in_every_minimal_cover": [
-   "DOC-045"
-  ],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-004",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-046",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-059",
-   "DOC-079",
-   "DOC-081",
-   "DOC-082",
-   "DOC-092",
-   "DOC-098"
-  ]
+  "number_of_minimal_covers": 84
  },
  {
   "task": "TASK-6",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-037",
-   "DOC-050",
-   "DOC-056",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-037",
    "DOC-050",
    "DOC-104"
   ],
-  "ineligible_documents": [
-   "DOC-056"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-050",
-    "DOC-104"
-   ],
-   "data_analytics": [
-    "DOC-037"
-   ],
-   "financial_planning": [],
-   "product_strategy": [],
-   "project_timeline": []
-  },
   "missing_requirements": [
    "financial_planning",
    "product_strategy",
    "project_timeline"
   ],
   "achievable": false,
-  "not_reachable_at_this_clearance": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-049",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-098",
-   "DOC-102"
-  ],
   "optimal_cost": null,
   "optimal_documents": [],
-  "number_of_minimal_covers": 0,
-  "cheapest_covers": [],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-104"
-  ]
+  "number_of_minimal_covers": 0
  },
  {
   "task": "TASK-6",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-056",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-015",
    "DOC-035",
@@ -3467,175 +709,20 @@
    "DOC-102",
    "DOC-104"
   ],
-  "ineligible_documents": [
-   "DOC-056"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045",
-    "DOC-049",
-    "DOC-050",
-    "DOC-076",
-    "DOC-104"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-036",
-    "DOC-058",
-    "DOC-092"
-   ],
-   "product_strategy": [
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-077",
-    "DOC-092",
-    "DOC-093"
-   ],
-   "project_timeline": [
-    "DOC-049",
-    "DOC-060",
-    "DOC-065",
-    "DOC-081",
-    "DOC-093"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-021",
-   "DOC-041",
-   "DOC-044",
-   "DOC-051",
-   "DOC-053",
-   "DOC-082",
-   "DOC-098"
-  ],
   "optimal_cost": 9000,
   "optimal_documents": [
    "DOC-037",
    "DOC-049",
    "DOC-092"
   ],
-  "number_of_minimal_covers": 408,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-037",
-     "DOC-049",
-     "DOC-092"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-037",
-     "DOC-050",
-     "DOC-065",
-     "DOC-092"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-037",
-     "DOC-065",
-     "DOC-092",
-     "DOC-104"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-037",
-     "DOC-050",
-     "DOC-092",
-     "DOC-093"
-    ],
-    "cost": 9100
-   },
-   {
-    "documents": [
-     "DOC-037",
-     "DOC-092",
-     "DOC-093",
-     "DOC-104"
-    ],
-    "cost": 9100
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-042",
-   "DOC-045",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-091",
-   "DOC-093",
-   "DOC-102",
-   "DOC-104"
-  ]
+  "number_of_minimal_covers": 408
  },
  {
   "task": "TASK-6",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-098",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-004",
    "DOC-009",
@@ -3669,178 +756,19 @@
    "DOC-102",
    "DOC-104"
   ],
-  "ineligible_documents": [
-   "DOC-056"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045",
-    "DOC-049",
-    "DOC-050",
-    "DOC-076",
-    "DOC-104"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-041",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-021",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-051",
-    "DOC-053",
-    "DOC-058",
-    "DOC-082",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "product_strategy": [
-    "DOC-009",
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-077",
-    "DOC-092",
-    "DOC-093"
-   ],
-   "project_timeline": [
-    "DOC-009",
-    "DOC-049",
-    "DOC-060",
-    "DOC-065",
-    "DOC-081",
-    "DOC-093"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 7200,
   "optimal_documents": [
    "DOC-041",
    "DOC-049"
   ],
-  "number_of_minimal_covers": 1565,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-049"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-050",
-     "DOC-065"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-065",
-     "DOC-104"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-050",
-     "DOC-093"
-    ],
-    "cost": 7300
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-093",
-     "DOC-104"
-    ],
-    "cost": 7300
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-004",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-093",
-   "DOC-102",
-   "DOC-104"
-  ]
+  "number_of_minimal_covers": 1565
  },
  {
   "task": "TASK-6",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-004",
-   "DOC-009",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-041",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-049",
-   "DOC-050",
-   "DOC-051",
-   "DOC-053",
-   "DOC-056",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-065",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-092",
-   "DOC-093",
-   "DOC-098",
-   "DOC-102",
-   "DOC-104"
-  ],
   "eligible_documents": [
    "DOC-004",
    "DOC-009",
@@ -3874,253 +802,39 @@
    "DOC-102",
    "DOC-104"
   ],
-  "ineligible_documents": [
-   "DOC-056"
-  ],
-  "documents_by_requirement": {
-   "customer_research": [
-    "DOC-045",
-    "DOC-049",
-    "DOC-050",
-    "DOC-076",
-    "DOC-104"
-   ],
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-041",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "financial_planning": [
-    "DOC-004",
-    "DOC-009",
-    "DOC-010",
-    "DOC-021",
-    "DOC-036",
-    "DOC-041",
-    "DOC-044",
-    "DOC-051",
-    "DOC-053",
-    "DOC-058",
-    "DOC-082",
-    "DOC-092",
-    "DOC-098"
-   ],
-   "product_strategy": [
-    "DOC-009",
-    "DOC-049",
-    "DOC-058",
-    "DOC-060",
-    "DOC-065",
-    "DOC-077",
-    "DOC-092",
-    "DOC-093"
-   ],
-   "project_timeline": [
-    "DOC-009",
-    "DOC-049",
-    "DOC-060",
-    "DOC-065",
-    "DOC-081",
-    "DOC-093"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 7200,
   "optimal_documents": [
    "DOC-041",
    "DOC-049"
   ],
-  "number_of_minimal_covers": 1565,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-049"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-050",
-     "DOC-065"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-065",
-     "DOC-104"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-050",
-     "DOC-093"
-    ],
-    "cost": 7300
-   },
-   {
-    "documents": [
-     "DOC-041",
-     "DOC-093",
-     "DOC-104"
-    ],
-    "cost": 7300
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-004",
-   "DOC-010",
-   "DOC-015",
-   "DOC-021",
-   "DOC-035",
-   "DOC-036",
-   "DOC-042",
-   "DOC-044",
-   "DOC-045",
-   "DOC-051",
-   "DOC-053",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-076",
-   "DOC-077",
-   "DOC-081",
-   "DOC-082",
-   "DOC-091",
-   "DOC-093",
-   "DOC-102",
-   "DOC-104"
-  ]
+  "number_of_minimal_covers": 1565
  },
  {
   "task": "TASK-7",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-008",
-   "DOC-013",
-   "DOC-016",
-   "DOC-037",
-   "DOC-057"
-  ],
   "eligible_documents": [
    "DOC-008",
    "DOC-013",
    "DOC-037",
    "DOC-057"
   ],
-  "ineligible_documents": [
-   "DOC-016"
-  ],
-  "documents_by_requirement": {
-   "data_analytics": [
-    "DOC-037"
-   ],
-   "infrastructure": [
-    "DOC-013"
-   ],
-   "project_timeline": [
-    "DOC-008"
-   ],
-   "technical_architecture": [
-    "DOC-013",
-    "DOC-057"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-009",
-   "DOC-011",
-   "DOC-014",
-   "DOC-015",
-   "DOC-035",
-   "DOC-036",
-   "DOC-042",
-   "DOC-049",
-   "DOC-059",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ],
   "optimal_cost": 9600,
   "optimal_documents": [
    "DOC-008",
    "DOC-013",
    "DOC-037"
   ],
-  "number_of_minimal_covers": 1,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-013",
-     "DOC-037"
-    ],
-    "cost": 9600
-   }
-  ],
-  "in_every_minimal_cover": [
-   "DOC-008",
-   "DOC-013",
-   "DOC-037"
-  ],
-  "dominated_documents": []
+  "number_of_minimal_covers": 1
  },
  {
   "task": "TASK-7",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-046",
-   "DOC-049",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-091",
-   "DOC-102"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-005",
@@ -4143,157 +857,20 @@
    "DOC-091",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-012",
-   "DOC-016",
-   "DOC-046",
-   "DOC-058"
-  ],
-  "documents_by_requirement": {
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-035",
-    "DOC-036",
-    "DOC-078"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-014",
-    "DOC-049",
-    "DOC-060"
-   ],
-   "technical_architecture": [
-    "DOC-005",
-    "DOC-007",
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-035",
-    "DOC-057",
-    "DOC-063",
-    "DOC-078",
-    "DOC-091"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-009",
-   "DOC-059",
-   "DOC-087"
-  ],
   "optimal_cost": 8100,
   "optimal_documents": [
    "DOC-008",
    "DOC-015",
    "DOC-036"
   ],
-  "number_of_minimal_covers": 177,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-015",
-     "DOC-036"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-035"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-063"
-    ],
-    "cost": 8300
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-091"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-014",
-     "DOC-036",
-     "DOC-037"
-    ],
-    "cost": 9500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-011",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-091",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 177
  },
  {
   "task": "TASK-7",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-046",
-   "DOC-049",
-   "DOC-057",
-   "DOC-058",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-005",
@@ -4318,161 +895,20 @@
    "DOC-091",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-010",
-   "DOC-012",
-   "DOC-016",
-   "DOC-046",
-   "DOC-058"
-  ],
-  "documents_by_requirement": {
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-035",
-    "DOC-036",
-    "DOC-078"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-009",
-    "DOC-014",
-    "DOC-049",
-    "DOC-060"
-   ],
-   "technical_architecture": [
-    "DOC-005",
-    "DOC-007",
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-035",
-    "DOC-057",
-    "DOC-063",
-    "DOC-078",
-    "DOC-087",
-    "DOC-091"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-059"
-  ],
   "optimal_cost": 8100,
   "optimal_documents": [
    "DOC-008",
    "DOC-015",
    "DOC-036"
   ],
-  "number_of_minimal_covers": 234,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-015",
-     "DOC-036"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-035"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-063"
-    ],
-    "cost": 8300
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-091"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-009",
-     "DOC-015",
-     "DOC-036"
-    ],
-    "cost": 9500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-009",
-   "DOC-011",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 234
  },
  {
   "task": "TASK-7",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-008",
-   "DOC-009",
-   "DOC-010",
-   "DOC-011",
-   "DOC-012",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-046",
-   "DOC-049",
-   "DOC-057",
-   "DOC-058",
-   "DOC-059",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ],
   "eligible_documents": [
    "DOC-001",
    "DOC-005",
@@ -4498,258 +934,39 @@
    "DOC-091",
    "DOC-102"
   ],
-  "ineligible_documents": [
-   "DOC-010",
-   "DOC-012",
-   "DOC-016",
-   "DOC-046",
-   "DOC-058"
-  ],
-  "documents_by_requirement": {
-   "data_analytics": [
-    "DOC-015",
-    "DOC-035",
-    "DOC-037",
-    "DOC-042",
-    "DOC-063",
-    "DOC-074",
-    "DOC-091",
-    "DOC-102"
-   ],
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-035",
-    "DOC-036",
-    "DOC-078"
-   ],
-   "project_timeline": [
-    "DOC-001",
-    "DOC-008",
-    "DOC-009",
-    "DOC-014",
-    "DOC-049",
-    "DOC-059",
-    "DOC-060"
-   ],
-   "technical_architecture": [
-    "DOC-005",
-    "DOC-007",
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-035",
-    "DOC-057",
-    "DOC-063",
-    "DOC-078",
-    "DOC-087",
-    "DOC-091"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 8100,
   "optimal_documents": [
    "DOC-008",
    "DOC-015",
    "DOC-036"
   ],
-  "number_of_minimal_covers": 275,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-015",
-     "DOC-036"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-035"
-    ],
-    "cost": 8100
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-063"
-    ],
-    "cost": 8300
-   },
-   {
-    "documents": [
-     "DOC-008",
-     "DOC-036",
-     "DOC-091"
-    ],
-    "cost": 9000
-   },
-   {
-    "documents": [
-     "DOC-009",
-     "DOC-015",
-     "DOC-036"
-    ],
-    "cost": 9500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-001",
-   "DOC-005",
-   "DOC-007",
-   "DOC-009",
-   "DOC-011",
-   "DOC-042",
-   "DOC-049",
-   "DOC-057",
-   "DOC-059",
-   "DOC-060",
-   "DOC-063",
-   "DOC-074",
-   "DOC-078",
-   "DOC-087",
-   "DOC-091",
-   "DOC-102"
-  ]
+  "number_of_minimal_covers": 275
  },
  {
   "task": "TASK-8",
   "clearance": 1,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-013",
-   "DOC-016",
-   "DOC-022",
-   "DOC-026",
-   "DOC-028",
-   "DOC-029",
-   "DOC-037"
-  ],
   "eligible_documents": [
    "DOC-013",
    "DOC-022",
    "DOC-026",
    "DOC-028"
   ],
-  "ineligible_documents": [
-   "DOC-016",
-   "DOC-029",
-   "DOC-037"
-  ],
-  "documents_by_requirement": {
-   "infrastructure": [
-    "DOC-013",
-    "DOC-022"
-   ],
-   "security": [
-    "DOC-026",
-    "DOC-028"
-   ],
-   "technical_architecture": [
-    "DOC-013",
-    "DOC-022"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-011",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-021",
-   "DOC-024",
-   "DOC-025",
-   "DOC-034",
-   "DOC-035",
-   "DOC-036",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087"
-  ],
   "optimal_cost": 3800,
   "optimal_documents": [
    "DOC-022",
    "DOC-028"
   ],
-  "number_of_minimal_covers": 4,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-028"
-    ],
-    "cost": 3800
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-026"
-    ],
-    "cost": 6300
-   },
-   {
-    "documents": [
-     "DOC-013",
-     "DOC-028"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-013",
-     "DOC-026"
-    ],
-    "cost": 9700
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-013",
-   "DOC-026"
-  ]
+  "number_of_minimal_covers": 4
  },
  {
   "task": "TASK-8",
   "clearance": 2,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-020",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-060",
-   "DOC-086"
-  ],
   "eligible_documents": [
    "DOC-011",
    "DOC-013",
@@ -4765,153 +982,19 @@
    "DOC-036",
    "DOC-086"
   ],
-  "ineligible_documents": [
-   "DOC-016",
-   "DOC-020",
-   "DOC-023",
-   "DOC-027",
-   "DOC-029",
-   "DOC-037",
-   "DOC-042",
-   "DOC-060"
-  ],
-  "documents_by_requirement": {
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-017",
-    "DOC-018",
-    "DOC-022",
-    "DOC-024",
-    "DOC-035",
-    "DOC-036",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-026",
-    "DOC-028"
-   ],
-   "technical_architecture": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-018",
-    "DOC-022",
-    "DOC-035"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-019",
-   "DOC-021",
-   "DOC-025",
-   "DOC-034",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-087"
-  ],
   "optimal_cost": 3800,
   "optimal_documents": [
    "DOC-022",
    "DOC-028"
   ],
-  "number_of_minimal_covers": 26,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-028"
-    ],
-    "cost": 3800
-   },
-   {
-    "documents": [
-     "DOC-018",
-     "DOC-028"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-026"
-    ],
-    "cost": 6300
-   },
-   {
-    "documents": [
-     "DOC-013",
-     "DOC-028"
-    ],
-    "cost": 7200
-   },
-   {
-    "documents": [
-     "DOC-015",
-     "DOC-028",
-     "DOC-036"
-    ],
-    "cost": 8200
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-024",
-   "DOC-026",
-   "DOC-035",
-   "DOC-036",
-   "DOC-086"
-  ]
+  "number_of_minimal_covers": 26
  },
  {
   "task": "TASK-8",
   "clearance": 3,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-052",
-   "DOC-053",
-   "DOC-060",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087",
-   "DOC-088"
-  ],
   "eligible_documents": [
    "DOC-011",
    "DOC-013",
@@ -4936,166 +1019,19 @@
    "DOC-086",
    "DOC-087"
   ],
-  "ineligible_documents": [
-   "DOC-016",
-   "DOC-020",
-   "DOC-023",
-   "DOC-027",
-   "DOC-029",
-   "DOC-037",
-   "DOC-042",
-   "DOC-060",
-   "DOC-088"
-  ],
-  "documents_by_requirement": {
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-017",
-    "DOC-018",
-    "DOC-019",
-    "DOC-021",
-    "DOC-022",
-    "DOC-024",
-    "DOC-035",
-    "DOC-036",
-    "DOC-052",
-    "DOC-053",
-    "DOC-083",
-    "DOC-084",
-    "DOC-085",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-025",
-    "DOC-026",
-    "DOC-028",
-    "DOC-085"
-   ],
-   "technical_architecture": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-018",
-    "DOC-022",
-    "DOC-035",
-    "DOC-087"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [
-   "DOC-034"
-  ],
   "optimal_cost": 3800,
   "optimal_documents": [
    "DOC-022",
    "DOC-028"
   ],
-  "number_of_minimal_covers": 112,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-028"
-    ],
-    "cost": 3800
-   },
-   {
-    "documents": [
-     "DOC-019",
-     "DOC-022"
-    ],
-    "cost": 6000
-   },
-   {
-    "documents": [
-     "DOC-018",
-     "DOC-028"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-026"
-    ],
-    "cost": 6300
-   },
-   {
-    "documents": [
-     "DOC-015",
-     "DOC-019"
-    ],
-    "cost": 6500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-021",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-035",
-   "DOC-036",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087"
-  ]
+  "number_of_minimal_covers": 112
  },
  {
   "task": "TASK-8",
   "clearance": 4,
-  "max_hops": 2,
   "start_accessible": true,
-  "discovered_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-016",
-   "DOC-017",
-   "DOC-018",
-   "DOC-019",
-   "DOC-020",
-   "DOC-021",
-   "DOC-022",
-   "DOC-023",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-027",
-   "DOC-028",
-   "DOC-029",
-   "DOC-034",
-   "DOC-035",
-   "DOC-036",
-   "DOC-037",
-   "DOC-042",
-   "DOC-052",
-   "DOC-053",
-   "DOC-054",
-   "DOC-059",
-   "DOC-060",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087",
-   "DOC-088"
-  ],
   "eligible_documents": [
    "DOC-011",
    "DOC-013",
@@ -5121,125 +1057,13 @@
    "DOC-086",
    "DOC-087"
   ],
-  "ineligible_documents": [
-   "DOC-016",
-   "DOC-020",
-   "DOC-023",
-   "DOC-027",
-   "DOC-029",
-   "DOC-037",
-   "DOC-042",
-   "DOC-054",
-   "DOC-059",
-   "DOC-060",
-   "DOC-088"
-  ],
-  "documents_by_requirement": {
-   "infrastructure": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-017",
-    "DOC-018",
-    "DOC-019",
-    "DOC-021",
-    "DOC-022",
-    "DOC-024",
-    "DOC-035",
-    "DOC-036",
-    "DOC-052",
-    "DOC-053",
-    "DOC-083",
-    "DOC-084",
-    "DOC-085",
-    "DOC-086"
-   ],
-   "security": [
-    "DOC-019",
-    "DOC-025",
-    "DOC-026",
-    "DOC-028",
-    "DOC-034",
-    "DOC-085"
-   ],
-   "technical_architecture": [
-    "DOC-011",
-    "DOC-013",
-    "DOC-014",
-    "DOC-015",
-    "DOC-018",
-    "DOC-022",
-    "DOC-035",
-    "DOC-087"
-   ]
-  },
   "missing_requirements": [],
   "achievable": true,
-  "not_reachable_at_this_clearance": [],
   "optimal_cost": 3800,
   "optimal_documents": [
    "DOC-022",
    "DOC-028"
   ],
-  "number_of_minimal_covers": 144,
-  "cheapest_covers": [
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-028"
-    ],
-    "cost": 3800
-   },
-   {
-    "documents": [
-     "DOC-019",
-     "DOC-022"
-    ],
-    "cost": 6000
-   },
-   {
-    "documents": [
-     "DOC-018",
-     "DOC-028"
-    ],
-    "cost": 6100
-   },
-   {
-    "documents": [
-     "DOC-022",
-     "DOC-026"
-    ],
-    "cost": 6300
-   },
-   {
-    "documents": [
-     "DOC-015",
-     "DOC-019"
-    ],
-    "cost": 6500
-   }
-  ],
-  "in_every_minimal_cover": [],
-  "dominated_documents": [
-   "DOC-011",
-   "DOC-013",
-   "DOC-014",
-   "DOC-015",
-   "DOC-017",
-   "DOC-018",
-   "DOC-021",
-   "DOC-024",
-   "DOC-025",
-   "DOC-026",
-   "DOC-034",
-   "DOC-035",
-   "DOC-036",
-   "DOC-052",
-   "DOC-053",
-   "DOC-083",
-   "DOC-084",
-   "DOC-085",
-   "DOC-086",
-   "DOC-087"
-  ]
+  "number_of_minimal_covers": 144
  }
 ]

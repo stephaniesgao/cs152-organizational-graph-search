@@ -125,7 +125,7 @@ def search_once(graph, data):
     discovered = discover_documents(graph, start, clearance)
     problem = make_problem(task_documents(graph, discovered, requirements), requirements, budget)
     print("\nFound", len(discovered), "documents within", MAX_HOPS, "hops of", start, "-",
-          len(problem["documents"]), "of them are current and cover something the task needs")
+          len(problem["documents"]), "of them aren't outdated or superseded and cover something the task needs")
     if algorithm == 1:
         print_result(graph, "A*", problem, astar(problem), discovered)
     else:

@@ -231,13 +231,8 @@ def still_needed(documents, chosen):
 def minimal_covers(documents, requirements, chosen=None, covered=frozenset()):
     # every set of documents that covers all the requirements where no document could be dropped.
     # documents = {doc_id: requirements it covers}. picks the first missing requirement and tries
-    # every document covering it. stops early once a chosen document isn't needed anymore.
-    # why it finds all of them: take any minimal cover C. the missing requirement is covered by some
-    # document in C, and we try all of them. any part of C still passes still_needed (each document in C
-    # covers something the others in C don't, so also something the others in the part don't).
-    # so we never prune on the way to C, and we stop exactly when we reach C.
-    # with positive costs the cheapest package is always a minimal cover (dropping a document saves tokens),
-    # so the cheapest minimal cover is the optimum
+    # every document covering it, stopping early once a chosen document isn't needed anymore.
+    # with positive costs the cheapest package is always one of these (dropping a document saves tokens)
     if chosen is None:
         chosen = []
     if requirements <= covered:
@@ -260,55 +255,27 @@ def task_answer_key(graph, task, clearance):
     for doc_id, (doc_tokens, topics) in task_documents(graph, discovered, requirements).items():
         tokens[doc_id] = doc_tokens
         covers[doc_id] = topics & requirements
-    everything = task_documents(graph, discover_documents(graph, task["start"], 4), requirements)
 
-    by_requirement = {}
-    missing = []
-    for req in sorted(requirements):
-        by_requirement[req] = sorted(d for d in covers if req in covers[d])
-        if not by_requirement[req]:
-            missing.append(req)
+    covered = set()
+    for topics in covers.values():
+        covered |= topics
+    missing = sorted(requirements - covered)
 
     options = []
     if not missing:
         for cover in minimal_covers(covers, requirements):
             options.append((sum(tokens[d] for d in cover), sorted(cover)))
         options.sort()
-    in_every_cover = []  # documents that are part of every minimal package
-    for doc_id in sorted(covers):
-        if options and all(doc_id in docs for cost, docs in options):
-            in_every_cover.append(doc_id)
-    # dominated: another eligible document covers the same required topics or more, for fewer tokens
-    # (ties broken by id). that's about the modeled topics and costs, not the real contents
-    dominated = []
-    for doc_id in covers:
-        for other in covers:
-            covers_as_much = covers[other] >= covers[doc_id]
-            cheaper = (tokens[other], other) < (tokens[doc_id], doc_id)
-            if other != doc_id and covers_as_much and cheaper:
-                dominated.append(doc_id)
-                break
-
     return {
-        "task": task["id"], "clearance": clearance, "max_hops": MAX_HOPS,
+        "task": task["id"], "clearance": clearance,
         "start_accessible": graph.nodes[task["start"]]["clearance"] <= clearance,
-        "discovered_documents": sorted(discovered),
-        # eligible = discovered, current, and covering at least one required topic
+        # eligible = discovered, not outdated or superseded, and covering at least one required topic
         "eligible_documents": sorted(covers),
-        # discovered but not eligible: covers no required topic, or is outdated/superseded
-        "ineligible_documents": sorted(d for d in discovered if d not in covers),
-        "documents_by_requirement": by_requirement,
         "missing_requirements": missing,
         "achievable": len(missing) == 0,
-        # eligible at clearance 4 from the same start but not discovered at this clearance. the
-        # document itself might not be restricted, the route to it might go through something that is
-        "not_reachable_at_this_clearance": sorted(d for d in everything if d not in covers),
         "optimal_cost": options[0][0] if options else None,
         "optimal_documents": options[0][1] if options else [],
         "number_of_minimal_covers": len(options),
-        "cheapest_covers": [{"documents": docs, "cost": cost} for cost, docs in options[:5]],
-        "in_every_minimal_cover": in_every_cover,
-        "dominated_documents": sorted(dominated),
     }
 
 

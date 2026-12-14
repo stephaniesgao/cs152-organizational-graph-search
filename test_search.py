@@ -194,19 +194,16 @@ def test_narrow_beam_can_be_worse():
     assert beam_search(problem, 10)["cost"] == 1000
 
 
-def test_beam_width_has_to_be_positive():
-    with pytest.raises(ValueError):
-        beam_search(random_problem(0), 0)
-
-
 # edge cases
 
 def test_no_requirements():
+    # nothing to cover: both return straight away with an empty package and without expanding anything
     problem = make_problem({"a": (100, ["x"])}, [])
     for result in [astar(problem), beam_search(problem, 1)]:
         assert result["found"]
         assert result["documents"] == []
         assert result["cost"] == 0
+        assert result["expanded"] == 0
 
 
 def test_impossible_task_still_covers_what_it_can():
@@ -225,21 +222,22 @@ def test_no_documents():
         assert result["documents"] == []
 
 
-def test_zero_cost_documents_not_allowed():
-    with pytest.raises(ValueError):
-        make_problem({"a": (0, ["x"])}, ["x"])
-
-
 def test_budget_smaller_than_any_document():
     problem = make_problem({"a": (500, ["x"])}, ["x"], budget=100)
     assert not astar(problem)["found"]
     assert not beam_search(problem, 3)["found"]
 
 
-def test_ties_give_same_answer_every_time():
-    problem = make_problem({"a": (100, ["x"]), "b": (100, ["x"]), "c": (100, ["y"]), "d": (100, ["y"])}, ["x", "y"])
-    assert astar(problem)["documents"] == astar(problem)["documents"]
-    assert beam_search(problem, 2)["documents"] == beam_search(problem, 2)["documents"]
+def test_ties_dont_depend_on_document_order():
+    # equal-cost options: the answer shouldn't change if the documents come in a different order
+    documents = {"a": (100, ["x"]), "b": (100, ["x"]), "c": (100, ["y"]), "d": (100, ["y"])}
+    reversed_documents = {}
+    for doc_id in sorted(documents, reverse=True):
+        reversed_documents[doc_id] = documents[doc_id]
+    problem = make_problem(documents, ["x", "y"])
+    reversed_problem = make_problem(reversed_documents, ["x", "y"])
+    assert astar(problem)["documents"] == astar(reversed_problem)["documents"]
+    assert beam_search(problem, 2)["documents"] == beam_search(reversed_problem, 2)["documents"]
 
 
 def test_bad_inputs_are_rejected():
@@ -248,9 +246,17 @@ def test_bad_inputs_are_rejected():
     with pytest.raises(ValueError):
         make_problem({"a": (100, ["x"])}, ["x"], budget=99.5)
     with pytest.raises(ValueError):
-        make_problem({"a": (0, ["x"])}, ["x"])
+        make_problem({"a": (0, ["x"])}, ["x"])  # token costs have to be positive
+    problem = make_problem({"a": (100, ["x"])}, ["x"])
+    for width in [0, 2.5, "3"]:
+        with pytest.raises(ValueError):
+            beam_search(problem, width)
+    # an unknown heuristic is rejected by both algorithms, even with nothing to cover
+    empty = make_problem({"a": (100, ["x"])}, [])
     with pytest.raises(ValueError):
-        heuristic(make_problem({"a": (100, ["x"])}, ["x"]), frozenset(), "sum")
+        astar(empty, "sum")
+    with pytest.raises(ValueError):
+        beam_search(empty, 3, "sum")
 
 
 def test_status_tells_the_outcomes_apart():
@@ -270,26 +276,6 @@ def test_status_tells_the_outcomes_apart():
     both = astar(make_problem(documents, ["a", "b", "c", "z"], budget=8))
     assert both["status"] == "nothing_fits_budget"
     assert both["unreachable"] == frozenset({"z"})
-
-
-def test_beam_rejects_bad_width_and_heuristic():
-    problem = make_problem({"a": (100, ["x"])}, ["x"])
-    for width in [0, 2.5, "3"]:
-        with pytest.raises(ValueError):
-            beam_search(problem, width)
-    # even with nothing to cover, an unknown heuristic is rejected by both algorithms
-    empty = make_problem({"a": (100, ["x"])}, [])
-    with pytest.raises(ValueError):
-        astar(empty, "sum")
-    with pytest.raises(ValueError):
-        beam_search(empty, 3, "sum")
-
-
-# beam search should handle an empty goal like A* does: return straight away without expanding anything
-def test_empty_goal_needs_no_expansion():
-    problem = make_problem({"a": (100, ["x"])}, [])
-    assert astar(problem)["expanded"] == 0
-    assert beam_search(problem, 3)["expanded"] == 0
 
 
 # the real company

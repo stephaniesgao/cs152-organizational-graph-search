@@ -4,10 +4,8 @@
 # action = add a document that covers at least one requirement not covered yet
 # cost = the document's token count, so path cost = total tokens of the package
 #
-# two packages that cover the same requirements have exactly the same documents left to add and
-# the same costs from there on (costs and coverage are fixed and don't depend on which documents
-# came before), so we only need to keep the cheaper of the two. that's why the state is the covered
-# set and not the list of documents. with R requirements there are at most 2^R states.
+# two packages covering the same requirements have the same options left, so only the cheaper one
+# matters. that's why the state is the covered set, not the list of documents (at most 2^R states)
 
 import heapq  # https://docs.python.org/3/library/heapq.html
 import math
@@ -45,9 +43,8 @@ def make_problem(documents, requirements, budget=None):
 
 
 def get_successors(problem, covered):
-    # only documents that add something new are actions. a document we already have adds nothing,
-    # so it can't be picked twice. skipping documents that add nothing never loses the cheapest
-    # package: they don't change the state and costs are positive, so they'd only add tokens
+    # only documents that add something new are actions, so nothing is picked twice. skipping the rest
+    # never loses the cheapest package: they wouldn't change the state, only add tokens
     result = []
     for doc_id, (tokens, covers) in problem["documents"].items():  # sorted order, so always the same
         new_requirements = covers - covered
@@ -59,11 +56,9 @@ def get_successors(problem, covered):
 
 def heuristic(problem, covered, heuristic_kind="max"):
     # "max": for each requirement still missing from the reachable goal, take its cheapest document,
-    # then take the biggest of those. any way to finish has to include some document covering that
-    # requirement, which costs at least that much, so h never overestimates (admissible).
-    # max not sum, since one document can cover more than one requirement.
-    # consistent: adding document d either covers the requirement r that set h (so cost(d) >= h),
-    # or r is still missing afterwards (so h(next) >= h). either way h <= cost(d) + h(next)
+    # then the biggest of those. we have to pay at least that much to cover that requirement, so h
+    # never overestimates. max not sum, since one document can cover more than one requirement.
+    # it's also consistent (see the README), which is why A* never reopens a closed state
     if heuristic_kind == "zero":
         return 0  # h = 0 turns A* into uniform cost search
     if heuristic_kind != "max":
@@ -96,12 +91,9 @@ def make_result(problem, algorithm, documents, expanded, generated, peak_frontie
             "peak_frontier_size": peak_frontier_size, "runtime": time.perf_counter() - start_time}
 
 
-# stats, the same for both algorithms:
-#   generated = successors returned by get_successors (including ones then skipped)
-#   expanded = states whose successors were generated (goal states are never expanded)
-#   peak_frontier_size = for A*, the most entries in the heap (including old copies);
-#   for beam search, the most states in one level before cutting it down to the beam width.
-#   neither one is the program's total memory
+# stats, the same for both algorithms: generated = successors returned by get_successors,
+# expanded = states whose successors were generated. peak_frontier_size = most heap entries for A*
+# (old copies included), most states in one level before the cut for beam search
 
 
 # A* (Hart, Nilsson and Raphael 1968: https://doi.org/10.1109/TSSC.1968.300136)
@@ -141,8 +133,7 @@ def astar(problem, heuristic_kind="max"):
         for doc_id, new_covered, tokens in get_successors(problem, covered):
             generated += 1
             new_g = g + tokens
-            # h is consistent, so the first time a state is popped it already has its cheapest g,
-            # and a closed state never needs to be opened again
+            # h is consistent, so a closed state already has its cheapest g and never needs reopening
             if new_covered in closed:
                 continue
             if new_covered in best_g and new_g >= best_g[new_covered]:
@@ -199,10 +190,9 @@ def beam_search(problem, width, heuristic_kind="max"):
             if covered == problem["reachable_goal"] and (best_solution is None or g < best_solution[0]):
                 best_solution = (g, documents)
 
-        # rank the rest by f and keep the best `width`. ties go to lower g, then to the document
-        # names, so the result doesn't depend on the order states were generated in.
-        # states with f >= the best complete package are dropped: h never overestimates,
-        # so nothing below them can be cheaper
+        # rank the rest by f and keep the best `width`. ties go to lower g, then to the document names,
+        # so the result is always the same. states with f >= the best complete package are dropped:
+        # h never overestimates, so nothing below them can be cheaper
         ranked = []
         for covered, (g, documents) in next_level.items():
             f = g + heuristic(problem, covered, heuristic_kind)
