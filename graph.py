@@ -1,4 +1,5 @@
 # the company graph, the clearance rules, and the random graphs for experiments
+# graphs are stored with NetworkX (Hagberg, Schult & Swart, 2008)
 
 import random
 

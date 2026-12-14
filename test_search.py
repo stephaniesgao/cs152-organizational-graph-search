@@ -1,5 +1,6 @@
 # tests for graph.py and search.py
 # networkx's shortest path is used as the "right answer" to check our own code against
+# (NetworkX shortest_path_length docs); tests use pytest
 
 import random
 

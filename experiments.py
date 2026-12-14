@@ -30,7 +30,7 @@ FIG_DIR = os.path.join("results", "figures")
 CANONICAL_START = "Authentication Migration Project"
 CANONICAL_GOAL = "Adopt OAuth 2.0 Decision"
 
-# colorblind-friendly colors
+# colorblind-friendly colors from Okabe & Ito (2008)
 CLEARANCE_COLORS = {0: "#0072B2", 1: "#009E73", 2: "#E69F00", 3: "#D55E00"}
 ALGO_COLORS = {"A* (h=0)": "#0072B2", "A* (landmark)": "#56B4E9", "RRT": "#D55E00",
                "RRT tree size": "#D55E00", "RRT BFS visits": "#CC79A7"}
