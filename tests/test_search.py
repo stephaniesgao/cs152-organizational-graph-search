@@ -1,4 +1,4 @@
-# Tests for the search, discovery and access rules. run with: 
+# Tests for the search, discovery and access rules. run with: pytest -q
 # A* is checked against brute force: try every subset of documents and keep the cheapest one that works
 
 import itertools  # https://docs.python.org/3/library/itertools.html#itertools.combinations

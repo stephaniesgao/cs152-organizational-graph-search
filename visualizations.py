@@ -1,16 +1,20 @@
 # Figures for the experiments. Reads the summary CSVs that experiments.py saved in results/data
+# (it doesn't rerun anything) and saves each figure to results/figures as a 300 dpi PNG and a PDF.
+# run with: python visualizations.py
 
-import csv  
+import csv  # https://docs.python.org/3/library/csv.html
 import json
 import os
 
 import matplotlib
 
 matplotlib.use("Agg")  # save figures without opening a window
-import matplotlib.pyplot as plt 
+import matplotlib.pyplot as plt  # https://matplotlib.org/stable/api/pyplot_summary.html
 from matplotlib import ticker  # https://matplotlib.org/stable/api/ticker_api.html
 
 ALGORITHMS = ["A* (h=0)", "A*", "beam k=1", "beam k=3", "beam k=5", "beam k=10"]
+# A* in Okabe-Ito blue (https://jfly.uni-koeln.de/color/), the h=0 baseline in dark gray, and beam search
+# in one orange hue that gets darker as the beam gets wider. markers and line styles tell them apart in gray
 STYLES = {
     "A* (h=0)": {"color": "#555555", "marker": "s", "linestyle": "--"},
     "A*": {"color": "#0072B2", "marker": "o", "linestyle": "-"},
@@ -20,6 +24,7 @@ STYLES = {
     "beam k=10": {"color": "#6B2500", "marker": "P", "linestyle": ":"},
 }
 
+# small fonts, since a 3-panel figure is shrunk to the width of an A4 page
 plt.rcParams.update({
     "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "xtick.labelsize": 7.5,
     "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "axes.spines.top": False, "axes.spines.right": False,
@@ -27,8 +32,8 @@ plt.rcParams.update({
     "lines.linewidth": 1.5, "lines.markersize": 5, "savefig.dpi": 300, "pdf.fonttype": 42,
 })
 
-# What each column shows: (panel heading, axis label, log scale?, multiply by)
-# Ghe heading says which kind of measurement it is, so effort, time, quality and completion don't get mixed up
+# what each column shows: (panel heading, axis label, log scale?, multiply by)
+# the heading says which kind of measurement it is, so effort, time, quality and completion don't get mixed up
 COLUMNS = {
     "median_expanded_feasible": ("Search effort", "median states expanded\n(feasible tasks, log scale)", True, 1),
     "median_expanded_all": ("Search effort", "median states expanded\n(all tasks, log scale)", True, 1),
@@ -124,7 +129,8 @@ def plot(name, x, columns, x_label, labels, title, subtitle, filename):
 
 
 def plot_clearance(name, title, subtitle, filename):
-    # the number of feasible tasks and eligible documents depend only on the task and the clearance, not on the algorithm (every algorithm gets the same candidates), so they get one line each
+    # the number of feasible tasks and eligible documents depend only on the task and the clearance,
+    # not on the algorithm (every algorithm gets the same candidates), so they get one line each
     summary = load_summary(name)
     levels = [1.0, 2.0, 3.0, 4.0]
     one_line = []
