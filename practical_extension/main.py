@@ -1,7 +1,4 @@
-# command line demo: pick your clearance, a task, a starting point and an algorithm,
-# and it finds a set of documents covering what the task needs (A* finds the cheapest one).
-# run from the project folder with: python -m practical_extension.main
-# (or add 100 / 150 / 200 at the end for the bigger companies)
+# CLI demo: Pick your clearance, a task, a starting point and an algorithm, and it finds a set of documents covering what the task needs (A* finds the cheapest one). 
 
 import sys
 import textwrap
@@ -12,13 +9,13 @@ from core.graph import load_dataset, load_graph
 from core.search import astar, beam_search, make_problem
 
 DATASETS = ["base", "100", "150", "200"]
-# short titles for the benchmark tasks, only for the menu (the tasks themselves are in the data)
+# Short titles for the benchmark tasks, only for the menu (the tasks themselves are in the data)
 TASK_TITLES = {"TASK-1": "Prepare a product launch", "TASK-2": "Investigate a security incident",
                "TASK-3": "Plan an infrastructure migration", "TASK-4": "Investigate customer churn",
                "TASK-5": "Review pricing strategy", "TASK-6": "Investigate a failed project",
                "TASK-7": "Evaluate an architecture change", "TASK-8": "Onboard a platform engineer"}
 START_TYPES = ["department", "project", "employee", "decision", "document"]
-# label for the next entity on a discovery path: (if we follow the stored edge, if we walk it backwards)
+# Label for the next entity on a discovery path: (if we follow the stored edge, if we walk it backwards)
 # e.g. a document "authored_by" an employee: walking employee -> document gives "Document authored"
 RELATION_LABELS = {"member_of": ("Member of", "Member"), "contributes_to": ("Contributes to", "Contributor"),
                    "owned_by": ("Owned by", "Owns"), "depends_on": ("Depends on", "Needed by"),
@@ -81,7 +78,7 @@ def choose_clearance():
 
 
 def choose_task(data):
-    # returns (title, suggested start or None, requirements), or None to go back
+    # Returns (title, suggested start or None, requirements), or None to go back
     step(2, "Choose your task")
     tasks = data["tasks"]
     for i in range(len(tasks)):
@@ -129,7 +126,7 @@ def usable_start(graph, node, clearance):
 
 
 def choose_start(graph, start, clearance):
-    # returns the starting entity, or None to go back. only shows what the user is allowed to see
+    # Returns the starting entity, or None to go back. only shows what the user is allowed to see
     step(3, "Select a starting point")
     say("Documents are discovered by following relationships out from here, up to %d steps." % MAX_HOPS)
     print()
@@ -175,7 +172,7 @@ def choose_start(graph, start, clearance):
 
 
 def choose_settings():
-    # returns (width, budget) with width None for A*, or None to go back
+    # Returns (width, budget) with width None for A*, or None to go back
     step(4, "Configure the search")
     print("  1  A*           lowest-cost package among eligible documents")
     print("  2  Beam search  keeps the best few partial packages per step;")
@@ -201,7 +198,7 @@ def choose_settings():
 
 
 def path_lines(graph, route):
-    # one line per relationship on the path discovery took, using the stored relationship and its direction
+    # One line per relationship on the path discovery took, using the stored relationship and its direction
     lines = ["   " + name_of(graph, route[0])]
     if len(route) == 1:
         lines[0] += " (the starting point)"
@@ -361,8 +358,7 @@ def find_documents(graph, data):
 
 
 def compare_clearances(graph, data):
-    # a demonstration for the project, not something a real user could do:
-    # it runs the same task as if the user had each clearance level
+    # a demonstration for the project, not something a real user could do: it runs the same task as if the user had each clearance level
     task = choose_task(data)
     if task is None:
         return

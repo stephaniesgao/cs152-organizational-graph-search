@@ -1,6 +1,9 @@
-# synthetic dataset representing a fictional company (created with AI assistance). the company,
-# people, documents and numbers are all made up. document coverage and token counts are modeled estimates.
-# build_dataset.py turns this into a graph, adds larger versions, ground truth and validation.
+'''
+Synthetic dataset representing a fictional company (created with AI assistance). 
+The company, people, documents and numbers are all made up. document coverage and token counts are modeled estimates.
+
+build_dataset.py turns this into a graph, adds larger versions, ground truth and validation.
+'''
 
 COMPANY = {
     "name": "Kestrel Route Systems",
@@ -14,7 +17,6 @@ COMPANY = {
     ),
 }
 
-# clearance levels used for documents and other entities, and for employees' authorization
 CLEARANCE_LEVELS = {
     1: "General (any employee)",
     2: "Internal (standard team documents)",
@@ -58,7 +60,6 @@ DEPARTMENTS = [
      "description": "Product marketing, launch campaigns, competitive intelligence and sales engineering."},
 ]
 
-# authorization = the highest clearance this person may read. employee nodes themselves are visible to all.
 EMPLOYEES = [
     {"id": "EMP-01", "name": "Priya Raman", "role": "Chief Technology Officer", "department": "DEP-ENG", "authorization": 4,
      "expertise": ["technical_architecture", "infrastructure"], "projects": ["PRJ-02", "PRJ-03", "PRJ-12"]},
@@ -570,11 +571,11 @@ TASKS = [
      "requirements": ["infrastructure", "technical_architecture", "security"]},
 ]
 
+'''
+TEMPLATES FOR THE LARGER VERSIONS (100/150/200 documents). build_dataset.py adds projects of these kinds, staffed by the same departments, with the same document patterns as the base company.
 
-# TEMPLATES FOR THE LARGER VERSIONS (100/150/200 documents). build_dataset.py adds projects of these
-# kinds, staffed by the same departments, with the same document patterns as the base company.
-# each archetype: owning department, base projects it builds on, and its documents as
-# (title, type, author department, topics, token range, usual clearance, summary pattern)
+Each archetype: owning department, base projects it builds on, and its documents as (title, type, author department, topics, token range, usual clearance, summary pattern)
+'''
 
 PROJECT_NAMES = [
     "Proof-of-Delivery Revamp", "Carrier Marketplace Integration", "Fuel Cost Analytics", "Yard Check-in Kiosk",

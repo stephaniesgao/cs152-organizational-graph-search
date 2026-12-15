@@ -1,11 +1,10 @@
-# A* and beam search for picking the cheapest set of documents that covers what a task needs.
-#
-# state = the set of requirements covered so far (a frozenset), starting from the empty set
-# action = add a document that covers at least one requirement not covered yet
-# cost = the document's token count, so path cost = total tokens of the package
-#
-# two packages covering the same requirements have the same options left, so only the cheaper one
-# matters. that's why the state is the covered set, not the list of documents (at most 2^R states)
+'''
+A* and beam search for picking the cheapest set of documents that covers what a task needs.
+    - state = the set of requirements covered so far (a frozenset), starting from the empty set
+    - action = add a document that covers at least one requirement not covered yet
+    - cost = the document's token count, so path cost = total tokens of the package
+'''
+# Two packages covering the same requirements have the same options left, so only the cheaper one matters. that's why the state is the covered set, not the list of documents (at most 2^R states)
 
 import heapq  # https://docs.python.org/3/library/heapq.html
 import math
@@ -13,7 +12,7 @@ import time
 
 
 def make_problem(documents, requirements, budget=None):
-    # documents is {doc_id: (tokens, topics)} with only the eligible documents the user can access
+    # Documents is {doc_id: (tokens, topics)} with only the eligible documents the user can access
     requirements = frozenset(requirements)
     if budget is not None and (not isinstance(budget, int) or budget < 0):
         raise ValueError("budget has to be a whole number of tokens >= 0, or None for no budget")
@@ -26,7 +25,7 @@ def make_problem(documents, requirements, budget=None):
         if covers:  # skip documents that don't help at all
             usable[doc_id] = (tokens, covers)
 
-    # cheapest document for each requirement (for the heuristic)
+    # Cheapest document for each requirement (for the heuristic)
     cheapest = {}
     for tokens, covers in usable.values():
         for requirement in covers:
@@ -35,16 +34,14 @@ def make_problem(documents, requirements, budget=None):
 
     if budget is None:
         budget = math.inf
-    # requirements no document covers can never be covered. the search goal is the rest
-    # (reachable_goal), and the result reports the original task as not complete
+    # Requirements no document covers can never be covered. the search goal is the rest (reachable_goal), and the result reports the original task as not complete
     reachable_goal = frozenset(cheapest)
     return {"requirements": requirements, "documents": usable, "budget": budget, "cheapest": cheapest,
             "reachable_goal": reachable_goal, "unreachable": requirements - reachable_goal}
 
 
 def get_successors(problem, covered):
-    # only documents that add something new are actions, so nothing is picked twice. skipping the rest
-    # never loses the cheapest package: they wouldn't change the state, only add tokens
+    # Only documents that add something new are actions, so nothing is picked twice. skipping the rest never loses the cheapest package: they wouldn't change the state, only add tokens
     result = []
     for doc_id, (tokens, covers) in problem["documents"].items():  # sorted order, so always the same
         new_requirements = covers - covered
@@ -55,10 +52,8 @@ def get_successors(problem, covered):
 
 
 def heuristic(problem, covered, heuristic_kind="max"):
-    # "max": for each requirement still missing from the reachable goal, take its cheapest document,
-    # then the biggest of those. we have to pay at least that much to cover that requirement, so h
-    # never overestimates. max not sum, since one document can cover more than one requirement.
-    # it's also consistent (see the README), which is why A* never reopens a closed state
+    # "max": for each requirement still missing from the reachable goal, take its cheapest document, then the biggest of those. we have to pay at least that much to cover that requirement, so h never overestimates. max not sum, since one document can cover more than one requirement.
+    # it's also consistent, which is why A* never reopens a closed state
     if heuristic_kind == "zero":
         return 0  # h = 0 turns A* into uniform cost search
     if heuristic_kind != "max":
@@ -91,12 +86,10 @@ def make_result(problem, algorithm, documents, expanded, generated, peak_frontie
             "peak_frontier_size": peak_frontier_size, "runtime": time.perf_counter() - start_time}
 
 
-# stats, the same for both algorithms: generated = successors returned by get_successors,
-# expanded = states whose successors were generated. peak_frontier_size = most heap entries for A*
-# (old copies included), most states in one level before the cut for beam search
+# Stats, the same for both algorithms: generated = successors returned by get_successors, expanded = states whose successors were generated. peak_frontier_size = most heap entries for A* (old copies included), most states in one level before the cut for beam search
 
 
-# A* (Hart, Nilsson and Raphael 1968: https://doi.org/10.1109/TSSC.1968.300136)
+# A* search
 def astar(problem, heuristic_kind="max"):
     start_time = time.perf_counter()
     start = frozenset()
@@ -152,7 +145,7 @@ def astar(problem, heuristic_kind="max"):
     return make_result(problem, "astar", [], expanded, generated, peak_frontier_size, start_time)
 
 
-# beam search (Lowerre 1976; AIMA ch. 4: https://aima.cs.berkeley.edu/)
+# Beam search (Lowerre 1976; AIMA ch. 4: https://aima.cs.berkeley.edu/)
 # same successors, costs and f = g + h as A*, but each level only keeps the best `width` states
 def beam_search(problem, width, heuristic_kind="max"):
     if not isinstance(width, int) or width < 1:
@@ -185,14 +178,12 @@ def beam_search(problem, width, heuristic_kind="max"):
                     next_level[new_covered] = (new_g, documents + [doc_id])
         peak_frontier_size = max(peak_frontier_size, len(next_level))
 
-        # the first complete package isn't always the cheapest, so keep the best one and keep going
+        # The first complete package isn't always the cheapest, so keep the best one and keep going
         for covered, (g, documents) in next_level.items():
             if covered == problem["reachable_goal"] and (best_solution is None or g < best_solution[0]):
                 best_solution = (g, documents)
 
-        # rank the rest by f and keep the best `width`. ties go to lower g, then to the document names,
-        # so the result is always the same. states with f >= the best complete package are dropped:
-        # h never overestimates, so nothing below them can be cheaper
+        # Rank the rest by f and keep the best `width`. ties go to lower g, then to the document names, so the result is always the same. states with f >= the best complete package are dropped: h never overestimates, so nothing below them can be cheaper
         ranked = []
         for covered, (g, documents) in next_level.items():
             f = g + heuristic(problem, covered, heuristic_kind)

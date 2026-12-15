@@ -1,6 +1,4 @@
-# builds everything in data/ from company_data.py:
-# the base company, bigger versions (100/150/200 documents), the answer key for every task, and a report.
-# run with: python build_dataset.py
+# Builds everything in data/ from company_data.py: the base company, bigger versions (100/150/200 documents), the answer key for every task, and a report
 
 import copy
 import json
@@ -18,7 +16,7 @@ DOCUMENT_TYPES = ["project_report", "technical_documentation", "meeting_notes", 
                   "decision_record", "security_review", "internal_policy", "incident_postmortem"]
 STATUSES = ["current", "outdated", "superseded", "draft"]
 
-# which types of things each relationship can connect, as (from, to)
+# Which types of things each relationship can connect, as (from, to)
 RELATION_TYPES = {
     "member_of": [("employee", "department")],
     "contributes_to": [("employee", "project"), ("department", "project")],
@@ -37,8 +35,7 @@ RELATION_TYPES = {
 }
 
 
-# relationships
-
+# Relationships
 def add_relation(relations, seen, source, target, kind, reason=None):
     # related_to and collaborates_with go both ways, so A-B and B-A are the same link
     key = (source, target, kind)
@@ -105,7 +102,7 @@ def base_dataset():
     return data
 
 
-# bigger versions: more projects of the same kinds, using the templates in company_data.py
+# Bigger versions: more projects of the same kinds, using the templates in company_data.py
 
 def random_date(rng, year):
     return date(year, rng.randint(1, 12), rng.randint(1, 28)).isoformat()
@@ -157,10 +154,10 @@ def add_project(data, rng, kind, name, project_id):
             doc["references"].append(rng.choice(new_docs)["id"])
         data["documents"].append(doc)
         new_docs.append(doc)
-    # the last one cites the main base document on the same subject
+    # The last one cites the main base document on the same subject
     new_docs[-1]["references"].append(template["cites"])
 
-    # sometimes there's an old draft that got replaced
+    # Sometimes there's an old draft that got replaced
     if rng.random() < 0.3:
         newer = new_docs[0]
         old = dict(newer)
@@ -211,10 +208,11 @@ def scaled_dataset(target, seed):
     return data
 
 
-# answer key: the cheapest package for each task is worked out by brute force, without A* or beam search.
-# it still uses the same discovery (core/candidates.py) to decide which documents are available, so it checks
-# the document selection, not the graph walk. it's about the modeled topics and token costs, not about
-# what the documents would really say
+'''
+Answer key: the cheapest package for each task is worked out by brute force, without A* or beam search. 
+It still uses the same discovery (core/candidates.py) to decide which documents are available, so it checks the document selection, not the graph walk. 
+It's about the modeled topics and token costs, not about what the documents would really say
+'''
 
 def still_needed(documents, chosen):
     # True if every chosen document covers something the others don't
@@ -229,10 +227,11 @@ def still_needed(documents, chosen):
 
 
 def minimal_covers(documents, requirements, chosen=None, covered=frozenset()):
-    # every set of documents that covers all the requirements where no document could be dropped.
-    # documents = {doc_id: requirements it covers}. picks the first missing requirement and tries
-    # every document covering it, stopping early once a chosen document isn't needed anymore.
-    # with positive costs the cheapest package is always one of these (dropping a document saves tokens)
+    '''
+    Every set of documents that covers all the requirements where no document could be dropped.
+        - documents = {doc_id: requirements it covers}. picks the first missing requirement and tries every document covering it, stopping early once a chosen document isn't needed anymore.
+    With positive costs the cheapest package is always one of these (dropping a document saves tokens)
+    '''
     if chosen is None:
         chosen = []
     if requirements <= covered:
@@ -288,8 +287,7 @@ def answer_key(data):
     return result
 
 
-# checking the data
-
+# Checking the data
 # (list, field, what it has to point to). None means anything that exists
 REFERENCES = [
     ("employees", "department", "department"), ("employees", "projects", "project"),
@@ -325,8 +323,7 @@ def validate(data):
                 elif wanted is not None and kind_of[ref] != wanted:
                     problems.append(entity["id"] + " " + field + " should point to a " + wanted)
 
-    # an employee's authorization (what they can see) is a different thing from the clearance
-    # needed to see something, so they're checked separately
+    # An employee's authorization (what they can see) is a different thing from the clearance needed to see something, so they're checked separately
     for emp in data["employees"]:
         if emp["authorization"] not in [1, 2, 3, 4] or "clearance" in emp:
             problems.append(emp["id"] + " has a bad authorization")
@@ -355,15 +352,14 @@ def validate(data):
         if (rel["source"], rel["target"], rel["type"]) in seen:
             problems.append("duplicate relationship " + rel["source"] + " " + rel["type"] + " " + rel["target"])
         seen.add((rel["source"], rel["target"], rel["type"]))
-        # the graph is a DiGraph, which keeps one edge per (source, target). a second relationship
-        # between the same two things in the same direction would silently replace the first
+        # The graph is a DiGraph, which keeps one edge per (source, target). a second relationship between the same two things in the same direction would silently replace the first
         key = (rel["source"], rel["target"])
         if key in type_of_pair and type_of_pair[key] != rel["type"]:
             problems.append(rel["source"] + " -> " + rel["target"] + " has two relationship types")
         type_of_pair[key] = rel["type"]
         if rel["type"] == "covers":
             covers_links.add(key)
-    # the covers links have to match the documents' topic lists
+    # The covers links have to match the documents' topic lists
     topic_pairs = set()
     for doc in data["documents"]:
         for topic in doc["topics"]:
@@ -373,7 +369,7 @@ def validate(data):
     return problems
 
 
-# report
+# Report
 
 def describe(data):
     graph = build_graph(data)

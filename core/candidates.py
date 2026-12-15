@@ -1,12 +1,11 @@
-# finding candidate documents: start at the entity the task is about and follow
-# relationships outwards (BFS), only stepping on things the user is allowed to see
+# Finding candidate documents: start at the entity the task is about and follow
+# Relationships outwards (BFS), only stepping on things the user is allowed to see
 
-from collections import deque  # https://docs.python.org/3/library/collections.html#collections.deque
+from collections import deque  # https://docs.python.org/3/library/collections.html#collections.deque we also covered this in cs110
 
 from core.access import can_access, visible_neighbors
 
-# how far from the start discovery looks. 2 is a design choice: the company is small and well
-# connected, so with more hops discovery starts reaching most of it from almost any start.
+# How far from the start discovery looks. 2 is a design choice: the company is small and well connected, so with more hops discovery starts reaching most of it from almost any start
 # some experiments use 3 hops on the bigger companies
 MAX_HOPS = 2
 OLD_STATUSES = ["superseded", "outdated"]
@@ -26,7 +25,7 @@ def discover_documents(graph, start, user_clearance, max_hops=MAX_HOPS):
         if hops[node] == max_hops:
             continue
         for neighbor in visible_neighbors(graph, node, user_clearance):
-            # don't walk through topics, otherwise every document on a topic is connected to every other one
+            # Don't walk through topics, otherwise every document on a topic is connected to every other one
             if neighbor in came_from or graph.nodes[neighbor]["type"] == "topic":
                 continue
             came_from[neighbor] = node
@@ -45,7 +44,7 @@ def discover_documents(graph, start, user_clearance, max_hops=MAX_HOPS):
 
 
 def task_documents(graph, discovered, requirements, include_old=False):
-    # turns the discovered documents into {doc_id: (tokens, topics)} for the search.
+    # This turns the discovered documents into {doc_id: (tokens, topics)} for the search.
     # old versions are skipped (they're still fine to walk through)
     wanted = set(requirements)
     documents = {}

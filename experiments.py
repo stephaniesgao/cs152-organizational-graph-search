@@ -1,31 +1,28 @@
-# experiments comparing A* and beam search on the same tasks.
-# saves CSV files to results/data and figures to results/figures
-# run with: python experiments.py
+# Experiments comparing A* and beam search on the same tasks.
+# Saves CSV files to results/data and figures to results/figures
 
 import copy
-import csv  # https://docs.python.org/3/library/csv.html
+import csv 
 import os
 import random
 import statistics  # https://docs.python.org/3/library/statistics.html
 
 import matplotlib
 
-matplotlib.use("Agg")  # save figures without opening a window
-import matplotlib.pyplot as plt  # https://matplotlib.org/stable/api/pyplot_summary.html
+matplotlib.use("Agg")  # Save figures without opening a window
+import matplotlib.pyplot as plt  
 
 from build_dataset import build_relationships
 from core.candidates import discover_documents, task_documents
 from core.graph import build_graph, load_dataset
 from core.search import astar, beam_search, make_problem
 
-TASKS = 40  # random tasks per setting
-# searches only take microseconds to milliseconds, so each one is timed 5 times and we keep the median.
-# the time is only the search itself, not discovery or building the problem
+TASKS = 40  # Random tasks per setting
+# searches only take microseconds to milliseconds, so each one is timed 5 times and we keep the median. The time is only the search itself, not discovery or building the problem
 REPEATS = 5
 ALGORITHMS = ["A* (h=0)", "A*", "beam k=1", "beam k=3", "beam k=5", "beam k=10"]
-# Okabe-Ito colorblind-friendly colors: https://jfly.uni-koeln.de/color/
 COLORS = ["#999999", "#0072B2", "#D55E00", "#E69F00", "#009E73", "#CC79A7"]
-# topics a random task can ask for (people_operations is left out, no real task needs it)
+# Topics a random task can ask for (people_operations is left out, no real task needs it)
 TOPICS = ["launch_strategy", "product_strategy", "technical_architecture", "infrastructure", "security",
           "compliance", "incident_history", "customer_feedback", "customer_research", "data_analytics",
           "pricing", "financial_planning", "project_timeline"]
@@ -94,8 +91,7 @@ def run_task(graph, start, requirements, clearance, hops, info, budget_percent=N
 
 
 def random_tasks(graph, count, num_requirements, seed):
-    # random (start, requirements) pairs. the starts are projects, people and departments
-    # that everyone can see, so the same task works at every clearance level.
+    # random (start, requirements) pairs. the starts are projects, people and departments that everyone can see, so the same task works at every clearance level.
     # the requirements come out in a random order, so the first n of them are a smaller version of the task
     rng = random.Random(seed)
     starts = []
@@ -109,9 +105,11 @@ def random_tasks(graph, count, num_requirements, seed):
 
 
 def redundancy_variant(data, variant):
-    # made-up changes to which topics documents cover, only for this experiment (not real contents):
-    # "single": every document only keeps its first topic, so no document covers two requirements
-    # "overlapping": every document also gets one topic from another document in the same project
+    '''
+    Made-up changes to which topics documents cover, only for this experiment (not real contents):
+        - "single": every document only keeps its first topic, so no document covers two requirements
+        - "overlapping": every document also gets one topic from another document in the same project
+    '''
     data = copy.deepcopy(data)
     rng = random.Random(5)
     if variant == "single":
@@ -143,10 +141,11 @@ def median_of(rows, column):
 
 
 def summarize(rows, group_by):
-    # one line per setting and algorithm. what each column is out of:
-    #   success / optimal rate: out of the feasible tasks (A* could do the whole task with no budget)
-    #   cost ratios: out of the runs that found a complete package
-    #   medians ending in _all: every task. ending in _feasible: only feasible tasks
+    '''One line per setting and algorithm. what each column is out of:
+        - success / optimal rate: out of the feasible tasks (A* could do the whole task with no budget)
+        - cost ratios: out of the runs that found a complete package
+        - medians ending in _all: every task. ending in _feasible: only feasible tasks
+    '''
     groups = {}
     for row in rows:
         key = tuple([row[k] for k in group_by] + [row["algorithm"]])
@@ -244,8 +243,8 @@ def main():
               ("mean_cost_ratio", "mean cost / optimal (successful runs)")]
 
     print("A. knowledge base size")
-    # the tasks are picked once from the base company, which is part of every bigger version,
-    # so every size gets exactly the same tasks
+    # The tasks are picked once from the base company, which is part of every bigger version,
+    # So every size gets exactly the same tasks
     rows = []
     tasks = random_tasks(graphs["base"], TASKS, 5, seed=1)
     for name in ["base", "100", "150", "200"]:
@@ -258,7 +257,7 @@ def main():
          "A. Knowledge base size (same 40 tasks, 5 requirements, clearance 3, 2 hops)", "a_size.png")
 
     print("B. number of requirements")
-    # each task gets 8 requirements in a random order. the 2, 4 and 6 versions use the first 2, 4, 6 of them
+    # Each task gets 8 requirements in a random order. the 2, 4 and 6 versions use the first 2, 4, 6 of them
     rows = []
     for start, reqs in random_tasks(graphs["150"], TASKS, 8, seed=2):
         for num in [2, 4, 6, 8]:

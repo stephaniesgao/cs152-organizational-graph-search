@@ -1,10 +1,10 @@
-# tests for the datasets and the answer key. run with: pytest -q
+# Tests for the datasets and the answer key
 
-import itertools
+import itertools  # https://docs.python.org/3/library/itertools.html#itertools.combinations
 import json
 import random
 
-import pytest
+import pytest  # https://docs.pytest.org/en/stable/how-to/parametrize.html
 
 import build_dataset
 from core.graph import build_graph
@@ -89,7 +89,7 @@ def test_minimal_covers_matches_brute_force(seed):
 
 
 def test_answer_key_makes_sense():
-    # the optimal package has to be made of eligible documents, cover every requirement and add up to the cost
+    # The optimal package has to be made of eligible documents, cover every requirement and add up to the cost
     documents = {doc["id"]: doc for doc in BASE["documents"]}
     tasks = {task["id"]: task for task in BASE["tasks"]}
     for t in build_dataset.answer_key(BASE):

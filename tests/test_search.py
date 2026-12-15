@@ -1,12 +1,12 @@
-# tests for the search, discovery and access rules. run with: pytest -q   (https://docs.pytest.org/)
+# Tests for the search, discovery and access rules. run with: 
 # A* is checked against brute force: try every subset of documents and keep the cheapest one that works
 
-import itertools
+import itertools  # https://docs.python.org/3/library/itertools.html#itertools.combinations
 import json
 import math
 import random
 
-import pytest
+import pytest  # https://docs.pytest.org/en/stable/how-to/parametrize.html
 
 from core.access import can_access
 from core.candidates import OLD_STATUSES, discover_documents, task_documents
@@ -25,10 +25,9 @@ def random_problem(seed, num_docs=8, num_reqs=5, budget=None):
         documents["d" + str(i)] = (rng.randint(1, 50) * 100, rng.sample(requirements, rng.randint(1, 3)))
     return make_problem(documents, requirements, budget)
 
-
 def brute_force(problem, covered=frozenset(), target=None):
-    # cheapest way to cover everything in target that isn't in `covered` (inf if there isn't one).
-    # target is the original requirements unless we ask for something else
+    # Cheapest way to cover everything in target that isn't in `covered` (inf if there isn't one)
+    # Target is the original requirements unless we ask for something else
     if target is None:
         target = problem["requirements"]
     best = math.inf
@@ -46,7 +45,7 @@ def brute_force(problem, covered=frozenset(), target=None):
 
 
 def check_package(problem, result):
-    # a package has to be complete, within budget, and every document has to add something new
+    # A package has to be complete, within budget, and every document has to add something new
     covered = frozenset()
     for doc_id in result["documents"]:
         covers = problem["documents"][doc_id][1]
@@ -57,8 +56,7 @@ def check_package(problem, result):
     assert result["cost"] <= problem["budget"]
 
 
-# A*
-
+# A* search
 @pytest.mark.parametrize("seed", range(150))
 def test_astar_matches_brute_force(seed):
     problem = random_problem(seed)
@@ -66,8 +64,7 @@ def test_astar_matches_brute_force(seed):
     for heuristic_kind in ["max", "zero"]:
         result = astar(problem, heuristic_kind)
         if best == math.inf:
-            # the original task can't be done. A* should still find the cheapest package for the
-            # reachable part, and say the task isn't complete
+            # The original task can't be done. A* should still find the cheapest package for the reachable part, and say the task isn't complete
             assert not result["found"]
             assert result["status"] == "reachable_part_only"
             assert result["covered"] == problem["reachable_goal"]
@@ -83,7 +80,7 @@ def test_astar_with_budget(seed):
     best = brute_force(random_problem(seed))
     if best == math.inf:
         return
-    # just under the optimum nothing fits, at or over it A* still finds the optimum
+    # Just under the optimum nothing fits, at or over it A* still finds the optimum
     assert not astar(random_problem(seed, budget=best - 100))["found"]
     for budget in [best, best + 2000]:
         problem = random_problem(seed, budget=budget)
@@ -94,8 +91,7 @@ def test_astar_with_budget(seed):
 
 @pytest.mark.parametrize("seed", range(60))
 def test_heuristic_admissible_and_consistent(seed):
-    # checked against the reachable goal, which is what the search aims for (it's the whole task
-    # when every requirement can be covered)
+    # Checked against the reachable goal, which is what the search aims for (it's the whole task when every requirement can be covered)
     problem = random_problem(seed, num_docs=7)
     goal = problem["reachable_goal"]
     reqs = sorted(goal)
@@ -128,8 +124,7 @@ def test_successors_only_add_new_things():
     assert [s[0] for s in get_successors(problem, frozenset({"x"}))] == ["b"]
 
 
-# beam search
-
+# Beam search
 @pytest.mark.parametrize("seed", range(100))
 def test_beam_search_gives_valid_packages(seed):
     problem = random_problem(seed, num_docs=10, num_reqs=6)
@@ -150,7 +145,7 @@ def test_beam_search_gives_valid_packages(seed):
 
 @pytest.mark.parametrize("seed", range(60))
 def test_huge_beam_is_optimal(seed):
-    # if nothing ever gets thrown away beam search tries everything, so it should match A*
+    # If nothing ever gets thrown away beam search tries everything, so it should match A*
     problem = random_problem(seed, num_docs=9)
     assert beam_search(problem, 1000000)["cost"] == astar(problem)["cost"]
 
@@ -169,7 +164,7 @@ def test_beam_search_respects_budget(seed):
 
 
 def test_beam_can_fail_where_astar_works():
-    # width 1 keeps P (cheapest start) but P + Q + R = 12 doesn't fit in 10. A* finds W + R = 9
+    # Width 1 keeps P (cheapest start) but P + Q + R = 12 doesn't fit in 10. A* finds W + R = 9
     documents = {"P": (2, ["a"]), "Q": (5, ["b"]), "R": (5, ["c"]), "W": (4, ["a", "b"])}
     problem = make_problem(documents, ["a", "b", "c"], budget=10)
     assert astar(problem)["cost"] == 9
@@ -194,8 +189,7 @@ def test_narrow_beam_can_be_worse():
     assert beam_search(problem, 10)["cost"] == 1000
 
 
-# edge cases
-
+# Edge Cases
 def test_no_requirements():
     # nothing to cover: both return straight away with an empty package and without expanding anything
     problem = make_problem({"a": (100, ["x"])}, [])
@@ -278,7 +272,7 @@ def test_status_tells_the_outcomes_apart():
     assert both["unreachable"] == frozenset({"z"})
 
 
-# the real company
+# The real company
 
 graph = load_graph("data/company_base.json")
 data = load_dataset("data/company_base.json")
