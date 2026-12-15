@@ -7,7 +7,7 @@ cleared to see, and it tries to use as few tokens of context as possible.
 
 The project has two parts:
 
-- **Core investigation** (`core/`, `experiments.py`, `tests/`): the search problem, **A\*** and
+- **Core investigation** (`core/`, `experiments.py`, `visualizations.py`, `tests/`): the search problem, **A\*** and
   **beam search** implemented from scratch, and controlled experiments comparing them under access
   (clearance) and resource (token budget) constraints. Beam search is the algorithmic extension beyond
   the course material.
@@ -26,7 +26,8 @@ core/                       core investigation: the algorithms and the constrain
   access.py                 access constraint: clearance levels and the access rule
   candidates.py             BFS discovery from the start entity (respects clearance), documents -> actions
   search.py                 search problem, heuristic, A* and beam search, token-budget constraint
-experiments.py              experiments A-F: writes results/data/*.csv and results/figures/*.png
+experiments.py              experiments A-F: writes the measurements to results/data/*.csv
+visualizations.py           figures from the saved CSVs: results/figures/*.png (300 dpi) and *.pdf
 tests/
   test_search.py            correctness: A* vs brute force, heuristic, beam search, discovery, ground truth
   test_dataset.py           dataset validity and reproducibility
@@ -66,8 +67,14 @@ pytest -q
 python experiments.py
 ```
 
-`experiments.py` overwrites `results/data/*.csv` and `results/figures/*.png`. To keep the saved results,
+`experiments.py` overwrites `results/data/*.csv`. To keep the saved results,
 run it on a copy of the project folder.
+
+Redraw the seven figures from the saved summary CSVs, without rerunning any experiment:
+
+```bash
+python visualizations.py
+```
 
 Rebuild the datasets in `data/` (overwrites them; the output is the same every time):
 
