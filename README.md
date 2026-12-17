@@ -57,6 +57,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+On Windows, activate with `.venv\Scripts\activate` instead.
+
 Core investigation (doesn't use the practical extension):
 
 ```bash
@@ -75,6 +77,8 @@ Redraw the seven figures from the saved summary CSVs, without rerunning any expe
 ```bash
 python visualizations.py
 ```
+
+This overwrites the PNG and PDF files in `results/figures/` (the plotted values come out the same).
 
 Rebuild the datasets in `data/` (overwrites them; the output is the same every time):
 
